@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -13,7 +12,7 @@ import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
-  const mainImage = PlaceHolderImages.find((img) => img.id === scooter.image.id);
+  const mainImage = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
