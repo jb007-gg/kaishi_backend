@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useUser } from '@/firebase/provider';
@@ -17,27 +18,25 @@ export default function ProtectedAdminLayout({
   const isAdmin = user && user.email === 'admin@kaishi.vn';
 
   useEffect(() => {
-    // Wait until authentication status is resolved
+    // This effect handles redirection for non-admin users or unauthenticated users.
+    // It runs only when the auth state is resolved (not loading).
     if (isUserLoading) {
-      return; // Do nothing while loading
+      return; // Don't do anything while loading
     }
 
-    // If not loading and not an admin, decide where to redirect
     if (!isAdmin) {
-       // If a user is logged in but is not the admin, redirect to homepage
+      // If a non-admin user is logged in, send them to the homepage.
       if (user) {
         router.replace('/');
       } else {
-         // If no user is logged in, redirect to the admin login page
+        // If no user is logged in at all, send them to the admin login page.
         router.replace('/admin/login');
       }
     }
-    // If user is admin, do nothing and let the page render
   }, [user, isUserLoading, isAdmin, router]);
 
-  // While checking auth or if the user is not an admin yet, show a loading screen.
-  // This prevents a flash of content before the redirect logic kicks in.
-  if (isUserLoading || !isAdmin) {
+  // If auth is still loading, show a spinner.
+  if (isUserLoading) {
     return (
       <div className="flex items-center justify-center h-screen bg-slate-50">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -45,6 +44,16 @@ export default function ProtectedAdminLayout({
     );
   }
 
-  // If user is an admin, show the admin layout
-  return <AdminLayout>{children}</AdminLayout>;
+  // If the user is a confirmed admin, render the admin layout and its children.
+  if (isAdmin) {
+    return <AdminLayout>{children}</AdminLayout>;
+  }
+
+  // For any other case (e.g., non-admin user before redirect effect runs),
+  // show the loading spinner to prevent flashing content.
+  return (
+    <div className="flex items-center justify-center h-screen bg-slate-50">
+      <Loader2 className="h-8 w-8 animate-spin text-primary" />
+    </div>
+  );
 }
