@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -12,7 +13,6 @@ import { usePathname } from 'next/navigation';
 const navLinks = [
   { href: '/about', label: 'Giới thiệu' },
   { href: '/e-scooters', label: 'Xe máy điện' },
-  { href: '#', label: 'Phụ kiện' },
   { href: '#', label: 'Dịch vụ hậu mãi' },
   { href: '#', label: 'Pin & Trạm sạc' },
 ];
