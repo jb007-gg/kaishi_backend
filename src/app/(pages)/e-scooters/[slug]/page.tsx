@@ -1,6 +1,7 @@
+
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
-import { scooter } from '@/lib/data';
+import { scooters } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
@@ -12,14 +13,16 @@ type Props = {
   params: { slug: string };
 };
 
-// This function can be used if you have multiple scooter models
-// export async function generateStaticParams() {
-//   return [{ slug: scooter.slug }];
-// }
+export async function generateStaticParams() {
+  return scooters.map((scooter) => ({
+    slug: scooter.slug,
+  }));
+}
 
 export default function ScooterDetailPage({ params }: Props) {
-  // In a real app with multiple scooters, you would find the correct one.
-  if (params.slug !== scooter.slug) {
+  const scooter = scooters.find((s) => s.slug === params.slug);
+
+  if (!scooter) {
     notFound();
   }
 
