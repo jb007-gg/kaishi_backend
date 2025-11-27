@@ -29,10 +29,10 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                 }
               )}
               style={{
-                clipPath: 'polygon(0% 0%, calc(100% - 15px) 0%, 100% 50%, calc(100% - 15px) 100%, 0% 100%, 15px 50%)',
-                marginLeft: index > 0 ? '-15px' : '0',
-                paddingLeft: '30px',
-                paddingRight: '20px',
+                clipPath: 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%, 20px 50%)',
+                marginLeft: index > 0 ? '-20px' : '0',
+                paddingLeft: '35px',
+                paddingRight: '25px',
               }}
             >
               {label}
