@@ -14,6 +14,7 @@ import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button }from '@/components/ui/button';
 import { PanelLeftOpen, ShoppingCart } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 function ScooterSelector({
   currentModel,
@@ -139,7 +140,7 @@ export default function BookingPage() {
   return (
     <div className="min-h-[calc(100vh-80px)] bg-gray-50 dark:bg-gray-900/50 flex flex-col lg:flex-row">
       {/* Desktop Scooter Selector */}
-      <div className="hidden lg:block w-64 h-auto">
+      <div className="hidden lg:block lg:w-64 h-auto flex-shrink-0">
         <ScooterSelector
           currentModel={selectedModel}
           onSelectModel={handleSelectModel}
@@ -210,7 +211,7 @@ export default function BookingPage() {
       </div>
 
       {/* Desktop Right Sidebar */}
-      <div className="w-[400px] bg-white dark:bg-black shadow-lg flex-col hidden lg:flex">
+      <div className="w-full max-w-md lg:w-[400px] bg-white dark:bg-black shadow-lg flex-col hidden lg:flex flex-shrink-0">
         <CheckoutStepper currentStep={currentStep} />
         <div className="flex-grow p-6 overflow-y-auto">
             {renderStepContent()}

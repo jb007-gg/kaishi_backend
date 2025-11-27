@@ -36,7 +36,7 @@ import { Separator } from '../ui/separator';
 
 const formSchema = z.object({
   color: z.string().optional(),
-  features: z.array(z.string()).default([]),
+  // features: z.array(z.string()).default([]), // Temporarily commented out as there are no feature inputs
   budget: z.coerce.number().positive().optional(),
 });
 
@@ -54,7 +54,7 @@ export function VehicleConfigurator({ vehicle }: VehicleConfiguratorProps) {
     resolver: zodResolver(formSchema),
     defaultValues: {
       color: vehicle.colors[0].name,
-      features: [],
+      // features: [], // Temporarily commented out
     },
   });
 
@@ -63,7 +63,7 @@ export function VehicleConfigurator({ vehicle }: VehicleConfiguratorProps) {
       const result = await configureVehicle({
         vehicleModel: vehicle.name,
         selectedColor: values.color,
-        selectedFeatures: values.features,
+        // selectedFeatures: values.features,
         budget: values.budget,
       });
       if (result) {
@@ -82,9 +82,9 @@ export function VehicleConfigurator({ vehicle }: VehicleConfiguratorProps) {
     });
   }
 
+  // const selectedFeatures = form.watch('features');
+  const featurePrice = 0; // selectedFeatures.length * 500; // Example price
   const basePrice = vehicle.price;
-  const selectedFeatures = form.watch('features');
-  const featurePrice = selectedFeatures.length * 500; // Example price
   const totalPrice = basePrice + featurePrice;
 
   return (
@@ -147,6 +147,7 @@ export function VehicleConfigurator({ vehicle }: VehicleConfiguratorProps) {
                 </FormItem>
               )}
             />
+            {/*
             <FormField
               control={form.control}
               name="features"
@@ -197,6 +198,7 @@ export function VehicleConfigurator({ vehicle }: VehicleConfiguratorProps) {
                 </FormItem>
               )}
             />
+            */}
             <FormField
               control={form.control}
               name="budget"
