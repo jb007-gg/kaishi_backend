@@ -1,30 +1,45 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Car, Menu, Globe, User, LifeBuoy } from 'lucide-react';
+import { Car, Menu, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
+import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '/vehicles', label: 'Cars' },
+  { href: '/#introduction', label: 'Introduction' },
   { href: '/e-scooters/zgoo', label: 'E-Scooters' },
-  { href: '/financing', label: 'Financing' },
-  { href: '/test-drive', label: 'Test Drive' },
+  { href: '#', label: 'Accessories' },
+  { href: '#', label: 'After-sales Service' },
+  { href: '#', label: 'Battery & Charging' },
 ];
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setHasScrolled(window.scrollY > 10);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur-sm">
+    <header className={cn(
+        "sticky top-0 z-50 w-full border-b border-transparent bg-background transition-shadow",
+        hasScrolled && "shadow-md border-border/40 bg-background/95 backdrop-blur-sm"
+    )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
           <Car className="h-8 w-8 text-primary" />
           <span className="font-bold font-headline text-2xl">
-            Electron
+            V-SCOOTER
           </span>
         </Link>
 
@@ -37,19 +52,16 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Utility Icons */}
+        {/* Right Actions */}
         <div className="hidden lg:flex items-center gap-4">
-            <Button variant="ghost" size="icon">
-                <User />
-                <span className="sr-only">Account</span>
+           <Button variant="ghost" asChild>
+                <Link href="#">
+                    <User className="mr-2" />
+                    Account
+                </Link>
             </Button>
-            <Button variant="ghost" size="icon">
-                <Globe />
-                <span className="sr-only">Language</span>
-            </Button>
-            <Button variant="ghost" size="icon">
-                <LifeBuoy />
-                <span className="sr-only">Support</span>
+            <Button asChild>
+                <Link href="/test-drive">Register for Test Drive</Link>
             </Button>
         </div>
 
@@ -67,13 +79,13 @@ export function Header() {
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] sm:w-[400px]">
-              <SheetTitle className="sr-only">Mobile Menu</SheetTitle>
+                <SheetTitle className="sr-only">Menu</SheetTitle>
               <div className="p-4">
                 <div className="mb-6">
                    <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
                     <Car className="h-6 w-6 text-primary" />
                     <span className="font-bold font-headline text-lg">
-                      Electron
+                      V-SCOOTER
                     </span>
                   </Link>
                 </div>
@@ -89,18 +101,15 @@ export function Header() {
                     </Link>
                   ))}
                   <hr/>
-                   <div className="flex items-center gap-4 pt-4">
-                        <Button variant="ghost" size="icon">
-                            <User />
-                            <span className="sr-only">Account</span>
+                   <div className="flex flex-col gap-4 pt-4">
+                        <Button variant="outline" asChild>
+                            <Link href="#" onClick={() => setIsMobileMenuOpen(false)}>
+                                <User className="mr-2" />
+                                Account
+                            </Link>
                         </Button>
-                        <Button variant="ghost" size="icon">
-                            <Globe />
-                            <span className="sr-only">Language</span>
-                        </Button>
-                        <Button variant="ghost" size="icon">
-                            <LifeBuoy />
-                            <span className="sr-only">Support</span>
+                         <Button asChild>
+                            <Link href="/test-drive" onClick={() => setIsMobileMenuOpen(false)}>Register for Test Drive</Link>
                         </Button>
                     </div>
                 </div>

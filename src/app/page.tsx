@@ -1,6 +1,6 @@
 
 'use client';
-import { useState } from 'react';
+import { useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -14,50 +14,56 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { vehicles } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { ArrowRight, ChevronRight, Zap } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowRight, ChevronRight } from 'lucide-react';
+import { motion } from 'framer-motion';
+import Autoplay from "embla-carousel-autoplay";
+
 
 const heroSlides = [
   {
     id: 1,
-    vehicle: vehicles[0],
-    image: PlaceHolderImages.find((img) => img.id === 'aura-1'),
-    headline: 'Electron Aura: The Pinnacle of Electric Luxury',
-    subheadline:
-      'Experience a new era of performance, sophistication, and sustainable driving.',
+    image: PlaceHolderImages.find((img) => img.id === 'scooter-hero-1'),
+    headline: 'RIDE THE FUTURE',
+    subheadline: 'Effortless commuting with cutting-edge design and performance.',
+    buttonLink: '/e-scooters/zgoo',
   },
   {
     id: 2,
-    vehicle: vehicles[1],
-    image: PlaceHolderImages.find((img) => img.id === 'nebula-1'),
-    headline: 'Electron Nebula: Adventure Redefined',
-    subheadline:
-      'Unleash your spirit of exploration with unparalleled versatility and all-terrain capability.',
+    image: PlaceHolderImages.find((img) => img.id === 'scooter-hero-2'),
+    headline: 'URBAN FREEDOM',
+    subheadline: 'Navigate your city with style, agility, and zero emissions.',
+    buttonLink: '/e-scooters/zgoo',
   },
   {
     id: 3,
-    vehicle: vehicles[2],
-    image: PlaceHolderImages.find((img) => img.id === 'pulse-1'),
-    headline: 'Electron Pulse: Electrify Your City Life',
-    subheadline:
-      'Navigate the urban landscape with agility, style, and zero emissions.',
+    image: PlaceHolderImages.find((img) => img.id === 'scooter-hero-3'),
+    headline: 'POWER IN YOUR HANDS',
+    subheadline: 'Experience smart features and a powerful, silent ride.',
+    buttonLink: '/e-scooters/zgoo',
   },
 ];
 
 export default function Home() {
+  const autoplayPlugin = useRef(
+    Autoplay({ delay: 2000, stopOnInteraction: true })
+  );
+
   return (
     <div className="flex flex-col bg-background">
       {/* Hero Section */}
-      <section className="relative h-screen w-full">
+      <section className="relative h-[calc(100vh-80px)] w-full">
         <Carousel
           className="w-full h-full"
           opts={{ loop: true }}
+          plugins={[autoplayPlugin.current]}
+          onMouseEnter={autoplayPlugin.current.stop}
+          onMouseLeave={autoplayPlugin.current.reset}
           data-ai-hint="image carousel"
         >
           <CarouselContent>
             {heroSlides.map((slide) => (
               <CarouselItem key={slide.id}>
-                <div className="relative h-screen w-full">
+                <div className="relative h-[calc(100vh-80px)] w-full">
                   {slide.image && (
                     <Image
                       src={slide.image.imageUrl}
@@ -68,39 +74,27 @@ export default function Home() {
                       data-ai-hint={slide.image.imageHint}
                     />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
-                  <div className="absolute inset-0 flex flex-col justify-end items-start text-white p-8 md:p-16 lg:p-24">
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
+                  <div className="absolute inset-0 flex flex-col justify-center items-center text-center text-white p-8">
                     <motion.div
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ duration: 0.8 }}
-                      className="max-w-3xl"
+                      className="max-w-4xl"
                     >
-                      <h1 className="text-4xl md:text-5xl lg:text-6xl font-headline font-bold leading-tight">
+                      <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold tracking-tight uppercase">
                         {slide.headline}
                       </h1>
-                      <p className="mt-4 text-lg md:text-xl">
+                      <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
                         {slide.subheadline}
                       </p>
-                      <div className="mt-8 flex gap-4">
-                        <Button
-                          variant="outline"
-                          size="lg"
-                          className="border-white text-white hover:bg-white hover:text-black"
-                          asChild
-                        >
-                          <Link href={`/vehicles/${slide.vehicle.slug}`}>
-                            Explore Model
-                          </Link>
-                        </Button>
-                        <Button
-                          size="lg"
-                          className="bg-primary hover:bg-primary/90"
-                          asChild
-                        >
-                          <Link href="/test-drive">Deposit Now</Link>
-                        </Button>
-                      </div>
+                      <Button
+                        size="lg"
+                        className="mt-8"
+                        asChild
+                      >
+                        <Link href={slide.buttonLink || '#'}>Discover Now</Link>
+                      </Button>
                     </motion.div>
                   </div>
                 </div>
@@ -113,7 +107,7 @@ export default function Home() {
       </section>
 
       {/* Introduction Section */}
-      <section className="py-24" data-ai-hint="company introduction">
+      <section id="introduction" className="py-24" data-ai-hint="company introduction">
         <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-4">
@@ -147,7 +141,7 @@ export default function Home() {
           </div>
           <div className="max-w-xl">
             <h2 className="text-4xl font-headline font-bold text-foreground">
-              The Electron Spirit
+              Intense Vietnamese Spirit
             </h2>
             <p className="mt-6 text-lg text-muted-foreground">
               At Electron Motors, we are driven by a singular vision: to accelerate the world's transition to sustainable energy. We believe that electric vehicles can be more than just transportation; they can be a source of inspiration, a statement of progress, and a testament to the power of human ingenuity.
@@ -217,5 +211,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

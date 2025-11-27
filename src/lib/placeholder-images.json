@@ -65,6 +65,24 @@
       "description": "A modern, sleek e-scooter parked in a stylish urban setting.",
       "imageUrl": "https://images.unsplash.com/photo-1703754191766-851293c170bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlc2Nvb3RlciUyMHVyYmFufGVufDB8fHx8MTc2NDIwODk0NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "escooter urban"
+    },
+    {
+      "id": "scooter-hero-1",
+      "description": "A person riding an e-scooter through a bright, modern city.",
+      "imageUrl": "https://images.unsplash.com/photo-1599232363198-56c52a48a923?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyaWRpbmclMjBlLXNjb290ZXIlMjBjaXR5fGVufDB8fHx8MTcyMjAwMzA1NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter city"
+    },
+    {
+      "id": "scooter-hero-2",
+      "description": "Close-up of an e-scooter with a blurred city background at night.",
+      "imageUrl": "https://images.unsplash.com/photo-1631023851583-35f993f48a47?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlLXNjb290ZXIlMjBjaXR5JTIwbmlnaHR8ZW58MHx8fHwxNzIyMDAzMTMwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter night"
+    },
+    {
+      "id": "scooter-hero-3",
+      "description": "Friends laughing and riding e-scooters together on a sunny day.",
+      "imageUrl": "https://images.unsplash.com/photo-1630165538965-1077884615b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmllbmRzJTIwcmlkaW5nJTIwZXNjb290ZXJzfGVufDB8fHx8MTcyMjAwMzE2NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "friends scooter"
     }
   ]
 }
