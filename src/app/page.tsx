@@ -20,7 +20,6 @@ import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { FeaturedScooterShowcase } from '@/components/vehicles/FeaturedScooterShowcase';
 import { WhyChooseUsSection } from '@/components/layout/WhyChooseUsSection';
-import EScootersPage from './(pages)/e-scooters/page';
 
 
 const heroSlides = [
@@ -147,8 +146,6 @@ export default function Home() {
       <FeaturedScooterShowcase />
 
       <WhyChooseUsSection />
-
-      <EScootersPage />
 
     </div>
   );
