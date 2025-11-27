@@ -46,6 +46,12 @@ export type DetailedSpecs = {
   climbingAbility: string;
 };
 
+export type ScooterImage = {
+  id: string;
+  alt: string;
+  description?: string;
+};
+
 export type Scooter = {
   id: string;
   slug: string;
@@ -54,10 +60,7 @@ export type Scooter = {
   price: number;
   priceCurrency: string;
   tags: string[];
-  image: {
-    id: string;
-    alt: string;
-  };
+  images: ScooterImage[];
   specifications: {
     topSpeed: string;
     range: string;

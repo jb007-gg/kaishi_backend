@@ -164,10 +164,23 @@ export const scooters: Scooter[] = [
     price: 14900000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Urban', 'Commuter'],
-    image: {
-      id: 'e-scooter-zgoo',
-      alt: 'The Zgoo E-Scooter',
-    },
+    images: [
+      {
+        id: 'e-scooter-zgoo-front',
+        alt: 'Front view of Zgoo',
+        description: 'Hệ thống đèn Full LED và đèn pha projector.'
+      },
+      {
+        id: 'e-scooter-zgoo-side',
+        alt: 'Side view of Zgoo',
+        description: 'Thiết kế hiện đại, phù hợp với mọi lứa tuổi.'
+      },
+      {
+        id: 'e-scooter-zgoo-rear',
+        alt: 'Rear view of Zgoo',
+        description: 'Phanh tái sinh giúp thu hồi năng lượng khi giảm ga.'
+      }
+    ],
     specifications: {
       topSpeed: '39 km/h',
       range: '70 km',
@@ -189,10 +202,23 @@ export const scooters: Scooter[] = [
     price: 28800000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Style', 'Premium'],
-    image: {
-      id: 'e-scooter-feliz',
-      alt: 'The Feliz E-Scooter',
-    },
+    images: [
+      {
+        id: 'e-scooter-feliz-front',
+        alt: 'Front view of Feliz',
+        description: 'Hệ thống đèn Full LED và đèn pha projector.'
+      },
+      {
+        id: 'e-scooter-feliz-side',
+        alt: 'Side view of Feliz',
+        description: 'Cốp xe dung tích lớn 22L, tối ưu sức chứa.'
+      },
+      {
+        id: 'e-scooter-feliz-rear',
+        alt: 'Rear view of Feliz',
+        description: 'Phanh tái sinh giúp thu hồi năng lượng hiệu quả.'
+      }
+    ],
     specifications: {
       topSpeed: '60 km/h',
       range: '112 km',
@@ -214,10 +240,23 @@ export const scooters: Scooter[] = [
     price: 22500000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
-    image: {
-      id: 'e-scooter-dragonfly',
-      alt: 'The DragonFly E-Scooter',
-    },
+    images: [
+      {
+        id: 'e-scooter-dragonfly-front',
+        alt: 'Front view of DragonFly',
+        description: 'Thiết kế thể thao, mạnh mẽ và cá tính.'
+      },
+      {
+        id: 'e-scooter-dragonfly-side',
+        alt: 'Side view of DragonFly',
+        description: 'Động cơ mạnh mẽ cho khả năng tăng tốc vượt trội.'
+      },
+      {
+        id: 'e-scooter-dragonfly-rear',
+        alt: 'Rear view of DragonFly',
+        description: 'Hệ thống phanh an toàn, hiệu quả cao.'
+      }
+    ],
     specifications: {
       topSpeed: '75 km/h',
       range: '90 km/1 lần sạc',
@@ -239,10 +278,23 @@ export const scooters: Scooter[] = [
     price: 32500000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
-    image: {
-      id: 'e-scooter-verox',
-      alt: 'The Verox E-Scooter',
-    },
+    images: [
+      {
+        id: 'e-scooter-verox-front',
+        alt: 'Front view of Verox',
+        description: 'Công nghệ tiên tiến, trải nghiệm lái đỉnh cao.'
+      },
+      {
+        id: 'e-scooter-verox-side',
+        alt: 'Side view of Verox',
+        description: 'Thiết kế khí động học tối ưu hiệu suất.'
+      },
+      {
+        id: 'e-scooter-verox-rear',
+        alt: 'Rear view of Verox',
+        description: 'An toàn và ổn định trên mọi cung đường.'
+      }
+    ],
     specifications: {
       topSpeed: '85 km/h',
       range: '110 km/1 lần sạc',

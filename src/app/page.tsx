@@ -186,7 +186,7 @@ export default function Home() {
           >
             <CarouselContent>
               {displayedScooters.map((scooter) => {
-                 const image = PlaceHolderImages.find((img) => img.id === scooter.image.id);
+                 const image = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
                  return (
                     <CarouselItem key={scooter.id} className="md:basis-1/2 lg:basis-1/3">
                         <Card className="overflow-hidden border-none shadow-none bg-transparent">

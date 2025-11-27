@@ -67,10 +67,46 @@
       "imageHint": "zgoo scooter"
     },
     {
+      "id": "e-scooter-zgoo-front",
+      "description": "Front of Zgoo scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1584532710150-c528b96ee7ab?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzY29vdGVyJTIwZnJvbnR8ZW58MHx8fHwxNzY0MjI3NDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter front"
+    },
+    {
+      "id": "e-scooter-zgoo-side",
+      "description": "Side of Zgoo scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1712056357790-6a0cec54b383?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY29vdGVyJTIwc2lkZXxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter side"
+    },
+    {
+      "id": "e-scooter-zgoo-rear",
+      "description": "Rear of Zgoo scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1585135951678-8a407695d7f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY29vdGVyJTIwcmVhcnxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter rear"
+    },
+    {
       "id": "e-scooter-feliz",
       "description": "A stylish, premium e-scooter.",
       "imageUrl": "/images/product/feliz2025_d.webp",
       "imageHint": "feliz scooter"
+    },
+    {
+      "id": "e-scooter-feliz-front",
+      "description": "Front of Feliz scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1760900089595-954cdd95ab76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzY29vdGVyJTIwZnJvbnR8ZW58MHx8fHwxNzY0MjI3NDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter front"
+    },
+    {
+      "id": "e-scooter-feliz-side",
+      "description": "Side of Feliz scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1733753835846-3a4cabf96b49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzY29vdGVyJTIwc2lkZXxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter side"
+    },
+    {
+      "id": "e-scooter-feliz-rear",
+      "description": "Rear of Feliz scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1569425569404-59fa562bf45a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2Nvb3RlciUyMHJlYXJ8ZW58MHx8fHwxNzY0MjI3NDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter rear"
     },
     {
       "id": "e-scooter-dragonfly",
@@ -79,10 +115,46 @@
       "imageHint": "dragonfly scooter"
     },
     {
+      "id": "e-scooter-dragonfly-front",
+      "description": "Front of DragonFly scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1760900089595-954cdd95ab76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzY29vdGVyJTIwZnJvbnR8ZW58MHx8fHwxNzY0MjI3NDcwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter front"
+    },
+    {
+      "id": "e-scooter-dragonfly-side",
+      "description": "Side of DragonFly scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1733753835846-3a4cabf96b49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzY29vdGVyJTIwc2lkZXxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter side"
+    },
+    {
+      "id": "e-scooter-dragonfly-rear",
+      "description": "Rear of DragonFly scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1763702431576-57aed7e19976?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzY29vdGVyJTIwcmVhcnxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter rear"
+    },
+    {
       "id": "e-scooter-verox",
       "description": "A sporty, performance-oriented e-scooter.",
       "imageUrl": "/images/product/verox_d.webp",
       "imageHint": "verox scooter"
+    },
+    {
+      "id": "e-scooter-verox-front",
+      "description": "Front of Verox scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1761115743537-b34aefa3c297?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c2Nvb3RlciUyMGZyb250fGVufDB8fHx8MTc2NDIyNzQ3MHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter front"
+    },
+    {
+      "id": "e-scooter-verox-side",
+      "description": "Side of Verox scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1763702431576-57aed7e19976?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzY29vdGVyJTIwc2lkZXxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter side"
+    },
+    {
+      "id": "e-scooter-verox-rear",
+      "description": "Rear of Verox scooter",
+      "imageUrl": "https://images.unsplash.com/photo-1720536358229-18cac8932475?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzY29vdGVyJTIwcmVhcnxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "scooter rear"
     },
     {
       "id": "scooter-hero-1",
