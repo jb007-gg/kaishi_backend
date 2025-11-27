@@ -1,4 +1,4 @@
-import type { Vehicle } from './types';
+import type { Vehicle, Scooter } from './types';
 
 export const vehicles: Vehicle[] = [
   {
@@ -6,7 +6,7 @@ export const vehicles: Vehicle[] = [
     slug: 'aura',
     name: 'Electron Aura',
     description:
-      'The Electron Aura is a masterpiece of design and engineering, a luxury sedan that redefines the electric driving experience. With its sleek, aerodynamic profile and a serene, spacious interior, the Aura delivers breathtaking performance and unparalleled comfort. It\'s more than a car; it\'s your personal sanctuary on the road.',
+      "The Electron Aura is a masterpiece of design and engineering, a luxury sedan that redefines the electric driving experience. With its sleek, aerodynamic profile and a serene, spacious interior, the Aura delivers breathtaking performance and unparalleled comfort. It's more than a car; it's your personal sanctuary on the road.",
     price: 75900,
     tags: ['Sedan', 'Luxury', 'Performance'],
     images: [
@@ -101,3 +101,28 @@ export const vehicles: Vehicle[] = [
     ],
   },
 ];
+
+export const scooter: Scooter = {
+  id: 'zgoo-1',
+  slug: 'zgoo',
+  name: 'Electron Zgoo',
+  description: 'The Electron Zgoo is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience. Embrace the future of urban mobility with the Zgoo e-scooter.',
+  price: 14900000,
+  priceCurrency: 'VND',
+  tags: ['E-Scooter', 'Urban', 'Commuter'],
+  image: {
+    id: 'e-scooter-promo',
+    alt: 'The Electron Zgoo E-Scooter',
+  },
+  specifications: {
+    topSpeed: '39 km/h',
+    range: '70 km',
+    trunkCapacity: '14 liters',
+  },
+  colors: [
+    { name: 'Arctic White', hex: '#FFFFFF' },
+    { name: 'Stealth Black', hex: '#000000' },
+    { name: 'Cobalt Blue', hex: '#0047AB' },
+    { name: 'Racing Red', hex: '#FF0000' },
+  ],
+};
