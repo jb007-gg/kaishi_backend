@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
@@ -21,19 +22,35 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { Github, Chrome } from 'lucide-react';
+import { Chrome, Loader2 } from 'lucide-react';
 import Link from 'next/link';
+import { useAuth } from '@/firebase/provider';
+import {
+  signInWithEmailAndPassword,
+  signInWithPopup,
+  GoogleAuthProvider,
+  FacebookAuthProvider,
+} from 'firebase/auth';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 const formSchema = z.object({
   email: z.string().email({
     message: 'Please enter a valid email address.',
   }),
-  password: z.string().min(6, {
-    message: 'Password must be at least 6 characters.',
+  password: z.string().min(1, {
+    message: 'Password is required.',
   }),
 });
 
 export default function LoginPage() {
+  const auth = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+  const [isLoading, setIsLoading] = useState(false);
+  const [isOauthLoading, setOauthIsLoading] = useState<string | null>(null);
+
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -42,20 +59,54 @@ export default function LoginPage() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
-    // TODO: Implement Firebase email/password sign-in
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsLoading(true);
+    try {
+      await signInWithEmailAndPassword(auth, values.email, values.password);
+      router.push('/');
+      router.refresh();
+    } catch (error: any) {
+      console.error('Login Error:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Login Failed',
+        description:
+          error.code === 'auth/invalid-credential'
+            ? 'Incorrect email or password. Please try again.'
+            : error.message ||
+              'An unknown error occurred. Please try again later.',
+      });
+    } finally {
+      setIsLoading(false);
+    }
   }
 
-  const handleGoogleSignIn = () => {
-    // TODO: Implement Firebase Google sign-in
-    console.log('Signing in with Google');
+  const handleOAuthSignIn = async (provider: 'google' | 'facebook') => {
+    setOauthIsLoading(provider);
+    try {
+      const authProvider =
+        provider === 'google'
+          ? new GoogleAuthProvider()
+          : new FacebookAuthProvider();
+      await signInWithPopup(auth, authProvider);
+      router.push('/');
+      router.refresh();
+    } catch (error: any) {
+      console.error(`${provider} Sign-In Error:`, error);
+      toast({
+        variant: 'destructive',
+        title: 'Sign-In Failed',
+        description:
+          error.code === 'auth/account-exists-with-different-credential'
+            ? 'An account already exists with the same email address but different sign-in credentials.'
+            : error.message ||
+              `Could not sign in with ${provider}. Please try again.`,
+      });
+    } finally {
+      setOauthIsLoading(null);
+    }
   };
 
-  const handleFacebookSignIn = () => {
-    // TODO: Implement Firebase Facebook sign-in
-    console.log('Signing in with Facebook');
-  };
 
   return (
     <div className="container mx-auto flex items-center justify-center min-h-[calc(100vh-8rem)] py-12">
@@ -80,6 +131,7 @@ export default function LoginPage() {
                         type="email"
                         placeholder="nguyenvana@example.com"
                         {...field}
+                        disabled={isLoading || !!isOauthLoading}
                       />
                     </FormControl>
                     <FormMessage />
@@ -101,14 +153,20 @@ export default function LoginPage() {
                       </Link>
                     </div>
                     <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} />
+                      <Input 
+                        type="password" 
+                        placeholder="••••••••" 
+                        {...field} 
+                        disabled={isLoading || !!isOauthLoading}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full">
-                Đăng nhập
+              <Button type="submit" className="w-full" disabled={isLoading || !!isOauthLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {isLoading ? 'Đang đăng nhập...' : 'Đăng nhập'}
               </Button>
             </form>
           </Form>
@@ -125,24 +183,34 @@ export default function LoginPage() {
           <div className="grid grid-cols-2 gap-4">
             <Button
               variant="outline"
-              onClick={handleGoogleSignIn}
+              onClick={() => handleOAuthSignIn('google')}
+              disabled={isLoading || !!isOauthLoading}
             >
-              <Chrome className="mr-2 h-4 w-4" />
+              {isOauthLoading === 'google' ? (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <Chrome className="mr-2 h-4 w-4" />
+              )}
               Google
             </Button>
             <Button
               variant="outline"
-              onClick={handleFacebookSignIn}
+              onClick={() => handleOAuthSignIn('facebook')}
               className="bg-[#1877F2] text-white hover:bg-[#166fe5] hover:text-white"
+              disabled={isLoading || !!isOauthLoading}
             >
-              <svg
-                className="mr-2 h-4 w-4"
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-              >
-                <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89H8.078v-2.89h2.36V9.62c0-2.344 1.401-3.62 3.531-3.62 1.012 0 1.883.074 2.137.108v2.583h-1.522c-1.136 0-1.355.54-1.355 1.332v1.75h2.87l-.372 2.89h-2.5v7.008C18.343 21.128 22 16.991 22 12z" />
-              </svg>
+              {isOauthLoading === 'facebook' ? (
+                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              ) : (
+                <svg
+                    className="mr-2 h-4 w-4"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                >
+                    <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.879V14.89H8.078v-2.89h2.36V9.62c0-2.344 1.401-3.62 3.531-3.62 1.012 0 1.883.074 2.137.108v2.583h-1.522c-1.136 0-1.355.54-1.355 1.332v1.75h2.87l-.372 2.89h-2.5v7.008C18.343 21.128 22 16.991 22 12z" />
+                </svg>
+              )}
               Facebook
             </Button>
           </div>
