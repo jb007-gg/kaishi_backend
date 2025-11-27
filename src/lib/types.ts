@@ -48,6 +48,7 @@ export type DetailedSpecs = {
 
 export type ScooterImage = {
   id: string;
+  url: string;
   alt: string;
   description?: string;
 };

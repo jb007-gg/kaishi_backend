@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import type { Scooter } from '@/lib/types';
 import { ChevronRight } from 'lucide-react';
 
@@ -45,20 +44,16 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
         <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
           <CarouselContent>
             {scooter.images.map((img, index) => {
-              const placeholder = PlaceHolderImages.find((p) => p.id === img.id);
               return (
                 <CarouselItem key={index}>
                   <div className="aspect-[4/3] relative bg-gray-50 overflow-hidden">
-                    {placeholder && (
-                      <Image
-                        src={placeholder.imageUrl}
-                        alt={img.alt}
-                        fill
-                        className="object-cover"
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        data-ai-hint={placeholder.imageHint}
-                      />
-                    )}
+                    <Image
+                      src={img.url}
+                      alt={img.alt}
+                      fill
+                      className="object-cover"
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                    />
                     {img.description && (
                        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
                             <p className="text-white text-sm font-medium">{img.description}</p>

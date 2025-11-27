@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -8,7 +9,6 @@ import type { Scooter } from '@/lib/types';
 import { Step1_VehicleSelection } from '@/components/booking/Step1_VehicleSelection';
 import { Step2_CustomerInfo } from '@/components/booking/Step2_CustomerInfo';
 import { Step3_Payment } from '@/components/booking/Step3_Payment';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { CheckoutStepper } from '@/components/booking/CheckoutStepper';
 import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
@@ -26,7 +26,7 @@ function ScooterSelector({
     <div className="w-full h-full bg-white dark:bg-black shadow-md p-4 flex flex-col space-y-4 overflow-y-auto">
       <h3 className="font-bold text-lg">Chọn Model</h3>
       {scooters.map((scooter) => {
-        const image = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
+        const image = scooter.images[0];
         const isSelected = scooter.id === currentModel.id;
         return (
           <button
@@ -40,7 +40,7 @@ function ScooterSelector({
             {image && (
               <div className="w-20 h-20 relative flex-shrink-0">
                 <Image
-                  src={image.imageUrl}
+                  src={image.url}
                   alt={scooter.name}
                   fill
                   sizes="80px"
@@ -75,9 +75,7 @@ export default function BookingPage() {
   const [selectedColor, setSelectedColor] = useState(selectedModel.colors[0]);
   const [customerInfo, setCustomerInfo] = useState(null);
 
-  const mainImage = PlaceHolderImages.find(
-    (img) => img.id === selectedModel.images[0].id
-  );
+  const mainImage = selectedModel.images[0];
 
   const handleNextFromStep1 = () => {
     setCurrentStep(2);
@@ -159,7 +157,7 @@ export default function BookingPage() {
         <div className="relative z-10 w-full max-w-sm md:max-w-xl lg:max-w-4xl">
             {mainImage && (
             <Image
-                src={mainImage.imageUrl}
+                src={mainImage.url}
                 alt={`${selectedModel.name} in ${selectedColor.name}`}
                 width={1000}
                 height={1000}

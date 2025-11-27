@@ -14,7 +14,7 @@ import EScootersPage from '@/app/(pages)/e-scooters/page';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
-  const mainImage = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
+  const mainImage = scooter.images[0];
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
@@ -49,13 +49,12 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
             <div className="order-1 lg:order-2 col-span-12 lg:col-span-6">
               {mainImage && (
                 <Image
-                  src={mainImage.imageUrl}
+                  src={mainImage.url}
                   alt={`${scooter.name} in ${selectedColor.name}`}
                   width={1000}
                   height={1000}
                   priority
                   className="object-cover w-full h-auto"
-                  data-ai-hint={mainImage.imageHint}
                 />
               )}
             </div>

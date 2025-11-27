@@ -168,16 +168,19 @@ export const scooters: Scooter[] = [
     images: [
       {
         id: 'e-scooter-zgoo-front',
+        url: '/images/product/zgoo.webp',
         alt: 'Front view of Zgoo',
         description: 'Hệ thống đèn Full LED và đèn pha projector.'
       },
       {
         id: 'e-scooter-zgoo-side',
+        url: '/images/product/zgoo_side.webp',
         alt: 'Side view of Zgoo',
         description: 'Thiết kế hiện đại, phù hợp với mọi lứa tuổi.'
       },
       {
         id: 'e-scooter-zgoo-rear',
+        url: '/images/product/zgoo_rear.webp',
         alt: 'Rear view of Zgoo',
         description: 'Phanh tái sinh giúp thu hồi năng lượng khi giảm ga.'
       }
@@ -207,16 +210,19 @@ export const scooters: Scooter[] = [
     images: [
       {
         id: 'e-scooter-feliz-front',
+        url: '/images/product/feliz2025_d.webp',
         alt: 'Front view of Feliz',
         description: 'Hệ thống đèn Full LED và đèn pha projector.'
       },
       {
         id: 'e-scooter-feliz-side',
+        url: '/images/product/feliz2025_side.webp',
         alt: 'Side view of Feliz',
         description: 'Cốp xe dung tích lớn 22L, tối ưu sức chứa.'
       },
       {
         id: 'e-scooter-feliz-rear',
+        url: '/images/product/feliz2025_rear.webp',
         alt: 'Rear view of Feliz',
         description: 'Phanh tái sinh giúp thu hồi năng lượng hiệu quả.'
       }
@@ -246,16 +252,19 @@ export const scooters: Scooter[] = [
     images: [
       {
         id: 'e-scooter-dragonfly-front',
+        url: '/images/product/VfDrgnFly.webp',
         alt: 'Front view of DragonFly',
         description: 'Thiết kế thể thao, mạnh mẽ và cá tính.'
       },
       {
         id: 'e-scooter-dragonfly-side',
+        url: '/images/product/VfDrgnFly_side.webp',
         alt: 'Side view of DragonFly',
         description: 'Động cơ mạnh mẽ cho khả năng tăng tốc vượt trội.'
       },
       {
         id: 'e-scooter-dragonfly-rear',
+        url: '/images/product/VfDrgnFly_rear.webp',
         alt: 'Rear view of DragonFly',
         description: 'Hệ thống phanh an toàn, hiệu quả cao.'
       }
@@ -285,16 +294,19 @@ export const scooters: Scooter[] = [
     images: [
       {
         id: 'e-scooter-verox-front',
+        url: '/images/product/verox_d.webp',
         alt: 'Front view of Verox',
         description: 'Công nghệ tiên tiến, trải nghiệm lái đỉnh cao.'
       },
       {
         id: 'e-scooter-verox-side',
+        url: '/images/product/verox_side.webp',
         alt: 'Side view of Verox',
         description: 'Thiết kế khí động học tối ưu hiệu suất.'
       },
       {
         id: 'e-scooter-verox-rear',
+        url: '/images/product/verox_rear.webp',
         alt: 'Rear view of Verox',
         description: 'An toàn và ổn định trên mọi cung đường.'
       }
