@@ -14,7 +14,7 @@ import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
-  const mainImage = scooter.images.find(img => img.id.includes('front'));
+  const mainImage = scooter.images.find(img => img.url.includes(scooter.slug));
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
