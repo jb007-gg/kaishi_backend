@@ -168,10 +168,6 @@ export default function Home() {
       {/* Featured E-Scooter Showcase */}
       <FeaturedScooterShowcase />
 
-      {/* Introduction Section */}
-      <section id="introduction" className="py-24" data-ai-hint="company introduction">
-      </section>
-
       <WhyChooseUsSection />
 
       {/* Product Carousel Section */}
