@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { PromotionalPopup } from '@/components/promotional/PromotionalPopup';
+import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 
 export const metadata: Metadata = {
   title: {
@@ -52,6 +53,7 @@ export default function RootLayout({
       <body className={cn('font-body antialiased flex flex-col min-h-screen')}>
         <Header />
         <main className="flex-grow">{children}</main>
+        <NewsletterSignup />
         <Footer />
         <Toaster />
         <PromotionalPopup />
