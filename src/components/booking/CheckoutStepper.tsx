@@ -9,7 +9,7 @@ interface StepperProps {
 const steps = ['Lựa chọn xe', 'Nhập thông tin', 'Thanh toán'];
 
 const stepItemClasses =
-  "relative flex-1 text-center py-3 px-6 font-semibold text-sm transition-all duration-300";
+  "relative flex-1 flex items-center justify-center text-center py-3 px-6 font-semibold text-sm transition-all duration-300 whitespace-nowrap";
 
 const completedClasses = "bg-gray-400 text-white";
 const activeClasses = "bg-primary text-primary-foreground z-10";
