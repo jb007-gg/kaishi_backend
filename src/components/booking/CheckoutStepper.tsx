@@ -40,7 +40,7 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                 clipPath: isLast
                   ? undefined
                   : 'polygon(0% 0%, 100% 0%, calc(100% - 20px) 50%, 100% 100%, 0% 100%)',
-                marginLeft: isFirst ? '0' : '-10px',
+                marginLeft: isFirst ? '0' : '-20px',
               }}
             >
               <div className={cn({ 'pr-5': !isLast })}>
