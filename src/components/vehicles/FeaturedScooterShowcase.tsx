@@ -36,7 +36,7 @@ export function FeaturedScooterShowcase() {
                       <div className="relative text-center pt-12 pb-24 px-8 rounded-lg overflow-hidden">
                         <div className="absolute inset-0 flex items-center justify-center">
                           <h2 className="text-[14rem] font-black text-gray-100 dark:text-gray-800 uppercase leading-none opacity-50 select-none">
-                            {scooter.name.split(' ')[1]}
+                            {scooter.name.split(' ')[0]}
                           </h2>
                         </div>
                         <div className="relative z-10 w-full aspect-video max-w-2xl mx-auto">
@@ -79,9 +79,9 @@ export function FeaturedScooterShowcase() {
                       </div>
                       
                       <div className="mt-8 flex justify-center gap-4">
-                        <Button size="lg" className="w-48">Buy Now</Button>
+                        <Button size="lg" className="w-48">Mua Ngay</Button>
                         <Button size="lg" variant="outline" className="w-48" asChild>
-                            <Link href={`/e-scooters/${scooter.slug}`}>View Details</Link>
+                            <Link href={`/e-scooters/${scooter.slug}`}>Xem Chi Tiết</Link>
                         </Button>
                       </div>
 
