@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Car, Menu, User } from 'lucide-react';
+import { Menu, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
@@ -15,6 +15,39 @@ const navLinks = [
   { href: '#', label: 'After-sales Service' },
   { href: '#', label: 'Battery & Charging' },
 ];
+
+const KaishiLogo = () => (
+    <svg 
+      width="150" 
+      height="40" 
+      viewBox="0 0 240 60"
+      xmlns="http://www.w3.org/2000/svg" 
+      className="h-10 w-auto"
+    >
+        <defs>
+            <path id="hexagon" d="M30 0 L60 15 L60 45 L30 60 L0 45 L0 15 Z" />
+        </defs>
+        
+        <g>
+            <use href="#hexagon" fill="#A41C20" />
+            <text 
+              x="30" y="38" 
+              fontFamily="Georgia, serif" 
+              fontSize="28" 
+              fill="#F0D060" 
+              textAnchor="middle" 
+              fontStyle="italic"
+              fontWeight="bold">
+                KS
+            </text>
+        </g>
+
+        <text x="75" y="40" fontFamily="sans-serif" fontSize="32" fill="currentColor" fontWeight="bold">
+            KAISHI
+        </text>
+    </svg>
+);
+
 
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -37,10 +70,7 @@ export function Header() {
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2">
-          <Car className="h-8 w-8 text-primary" />
-          <span className="font-bold font-headline text-2xl">
-            V-SCOOTER
-          </span>
+          <KaishiLogo />
         </Link>
 
         {/* Desktop Navigation */}
@@ -83,10 +113,7 @@ export function Header() {
               <div className="p-4">
                 <div className="mb-6">
                    <Link href="/" className="flex items-center gap-2" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Car className="h-6 w-6 text-primary" />
-                    <span className="font-bold font-headline text-lg">
-                      V-SCOOTER
-                    </span>
+                    <KaishiLogo />
                   </Link>
                 </div>
                 <div className="flex flex-col gap-4">
