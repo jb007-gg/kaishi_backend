@@ -20,6 +20,7 @@ import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { FeaturedScooterShowcase } from '@/components/vehicles/FeaturedScooterShowcase';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
+import { WhyChooseUsSection } from '@/components/layout/WhyChooseUsSection';
 
 
 const heroSlides = [
@@ -215,6 +216,7 @@ export default function Home() {
         </div>
       </section>
 
+      <WhyChooseUsSection />
 
       {/* Product Carousel Section */}
       <section className="py-24 bg-card" data-ai-hint="product list">
