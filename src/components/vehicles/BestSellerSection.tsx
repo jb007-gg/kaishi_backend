@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button';
 import { Heart, ChevronRight } from 'lucide-react';
 import { scooters } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
+import type { Scooter } from '@/lib/types';
 
 // Mock data for best sellers, using existing scooter data
 const bestSellers = scooters.slice(0, 4);
@@ -65,7 +66,7 @@ export function BestSellerSection() {
         >
           <CarouselContent className="-ml-6">
             {bestSellers.map((scooter) => {
-              const image = PlaceHolderImages.find((img) => img.id === scooter.image.id);
+              const image = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
               return (
                 <CarouselItem key={scooter.id} className="pl-6 md:basis-1/2 lg:basis-1/3">
                   <Card className="group overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300">
@@ -108,7 +109,7 @@ export function BestSellerSection() {
                             size="sm"
                             className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-4 h-8"
                           >
-                            <Link href="/booking">
+                            <Link href={`/booking?model=${scooter.slug}`}>
                               <span className="text-xs font-bold">MUA NGAY</span>
                               <ChevronRight className="ml-1 h-4 w-4" />
                             </Link>

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -9,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
 import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
+import Link from 'next/link';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
@@ -88,8 +90,8 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
           </div>
           
           <div className="mt-16 text-center">
-            <Button size="lg" className="px-10 py-6 text-base">
-                ĐẶT CỌC NGAY
+            <Button size="lg" className="px-10 py-6 text-base" asChild>
+                <Link href={`/booking?model=${scooter.slug}`}>ĐẶT CỌC NGAY</Link>
             </Button>
           </div>
         </div>
