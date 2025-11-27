@@ -29,7 +29,7 @@ const heroSlides = [
         description: 'Zgoo and Flazz e-scooters',
         imageHint: 'e-scooter revolution'
     },
-    headline: 'ZGOO & FLAZZ - GREEN REVOLUTION',
+    headline: '',
     subheadline: '',
     buttonText: 'Explore ZGOO',
     buttonLink: '/e-scooters/zgoo',
@@ -262,8 +262,8 @@ export default function Home() {
                 );
               })}
             </CarouselContent>
-            <CarouselPrevious className="left-4" />
-            <CarouselNext className="right-4" />
+            <CarouselPrevious className="left-[-1rem] md:left-[-2.5rem]" />
+            <CarouselNext className="right-[-1rem] md:right-[-2.5rem]" />
           </Carousel>
            <div className="py-2 mt-4 flex justify-center">
                 {productScrollSnaps.map((_, index) => (

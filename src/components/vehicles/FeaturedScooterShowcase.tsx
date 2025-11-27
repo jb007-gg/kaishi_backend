@@ -81,24 +81,24 @@ export function FeaturedScooterShowcase() {
                          <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
                             <Gauge className="h-7 w-7 text-primary mb-2" />
                             <p className="font-bold text-xl">{scooter.specifications.topSpeed}</p>
-                            <p className="text-xs text-muted-foreground">Max Speed</p>
+                            <p className="text-xs text-muted-foreground">Tốc độ tối đa</p>
                         </div>
                          <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
                             <BatteryCharging className="h-7 w-7 text-primary mb-2" />
                             <p className="font-bold text-xl">{scooter.specifications.range}</p>
-                            <p className="text-xs text-muted-foreground">Range</p>
+                            <p className="text-xs text-muted-foreground">Quãng đường</p>
                         </div>
                          <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
                             <ShoppingBag className="h-7 w-7 text-primary mb-2" />
                             <p className="font-bold text-xl">{scooter.specifications.trunkCapacity}</p>
-                            <p className="text-xs text-muted-foreground">Trunk Capacity</p>
+                            <p className="text-xs text-muted-foreground">Dung tích cốp</p>
                         </div>
                          <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
                             <Tag className="h-7 w-7 text-primary mb-2" />
                             <p className="font-bold text-xl">
                                 {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(scooter.price)}
                             </p>
-                            <p className="text-xs text-muted-foreground">Starting Price</p>
+                            <p className="text-xs text-muted-foreground">Giá khởi điểm</p>
                         </div>
                       </div>
                       
