@@ -226,7 +226,7 @@ export default function Home() {
                     <button
                         key={index}
                         onClick={() => scrollToProduct(index)}
-                        className={`h-2 w-2 rounded-full mx-1 transition-colors ${index === productCurrent ? 'bg-primary' : 'bg-gray-300'}`}
+                        className={`h-3 w-3 rounded-full mx-1 transition-colors ${index === productCurrent ? 'bg-primary' : 'bg-gray-300'}`}
                         aria-label={`Go to slide ${index + 1}`}
                     />
                 ))}
