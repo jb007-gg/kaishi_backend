@@ -67,6 +67,18 @@
       "imageHint": "escooter urban"
     },
     {
+      "id": "e-scooter-klara",
+      "description": "A stylish, white premium e-scooter.",
+      "imageUrl": "https://images.unsplash.com/photo-1699108494392-17e99ca44c65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3aGl0ZSUyMGVzY29vdGVyfGVufDB8fHx8MTc2NDIwOTcwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white escooter"
+    },
+    {
+      "id": "e-scooter-volta",
+      "description": "A sporty, performance-oriented e-scooter in viper green.",
+      "imageUrl": "https://images.unsplash.com/photo-1755949026398-8ba9da4bb5ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncmVlbiUyMGVzY29vdGVyfGVufDB8fHx8MTc2NDIwOTcwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green escooter"
+    },
+    {
       "id": "scooter-hero-1",
       "description": "A person riding an e-scooter through a bright, modern city.",
       "imageUrl": "https://images.unsplash.com/photo-1599232363198-56c52a48a923?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxyaWRpbmclMjBlLXNjb290ZXIlMjBjaXR5fGVufDB8fHx8MTcyMjAwMzA1NXww&ixlib=rb-4.1.0&q=80&w=1080",

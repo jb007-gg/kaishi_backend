@@ -17,6 +17,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
+import { FeaturedScooterShowcase } from '@/components/vehicles/FeaturedScooterShowcase';
 
 
 const heroSlides = [
@@ -105,6 +106,9 @@ export default function Home() {
           <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white" />
         </Carousel>
       </section>
+
+      {/* Featured E-Scooter Showcase */}
+      <FeaturedScooterShowcase />
 
       {/* Introduction Section */}
       <section id="introduction" className="py-24" data-ai-hint="company introduction">

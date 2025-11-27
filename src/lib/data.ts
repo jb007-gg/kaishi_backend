@@ -1,3 +1,4 @@
+
 import type { Vehicle, Scooter } from './types';
 
 export const vehicles: Vehicle[] = [
@@ -102,27 +103,77 @@ export const vehicles: Vehicle[] = [
   },
 ];
 
-export const scooter: Scooter = {
-  id: 'zgoo-1',
-  slug: 'zgoo',
-  name: 'Electron Zgoo',
-  description: 'The Electron Zgoo is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience. Embrace the future of urban mobility with the Zgoo e-scooter.',
-  price: 14900000,
-  priceCurrency: 'VND',
-  tags: ['E-Scooter', 'Urban', 'Commuter'],
-  image: {
-    id: 'e-scooter-promo',
-    alt: 'The Electron Zgoo E-Scooter',
+export const scooters: Scooter[] = [
+  {
+    id: 'zgoo-1',
+    slug: 'zgoo',
+    name: 'Electron Zgoo',
+    description: 'The Electron Zgoo is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience. Embrace the future of urban mobility with the Zgoo e-scooter.',
+    price: 14900000,
+    priceCurrency: 'VND',
+    tags: ['E-Scooter', 'Urban', 'Commuter'],
+    image: {
+      id: 'e-scooter-promo',
+      alt: 'The Electron Zgoo E-Scooter',
+    },
+    specifications: {
+      topSpeed: '39 km/h',
+      range: '70 km',
+      trunkCapacity: '14 Liters',
+    },
+    colors: [
+      { name: 'Arctic White', hex: '#FFFFFF' },
+      { name: 'Stealth Black', hex: '#000000' },
+      { name: 'Cobalt Blue', hex: '#0047AB' },
+      { name: 'Racing Red', hex: '#FF0000' },
+    ],
   },
-  specifications: {
-    topSpeed: '39 km/h',
-    range: '70 km',
-    trunkCapacity: '14 liters',
+  {
+    id: 'klara-1',
+    slug: 'klara',
+    name: 'Electron Klara',
+    description: 'Elegance meets efficiency. The Klara features a timeless design, extended range, and smart features for the discerning urban rider.',
+    price: 28800000,
+    priceCurrency: 'VND',
+    tags: ['E-Scooter', 'Style', 'Premium'],
+    image: {
+      id: 'e-scooter-klara',
+      alt: 'The Electron Klara E-Scooter',
+    },
+    specifications: {
+      topSpeed: '60 km/h',
+      range: '112 km',
+      trunkCapacity: '22 Liters',
+    },
+    colors: [
+      { name: 'Pearl White', hex: '#FDFCF5' },
+      { name: 'Matte Black', hex: '#1C1C1C' },
+      { name: 'Sapphire Blue', hex: '#0F52BA' },
+      { name: 'Titanium Gray', hex: '#808080' },
+    ],
   },
-  colors: [
-    { name: 'Arctic White', hex: '#FFFFFF' },
-    { name: 'Stealth Black', hex: '#000000' },
-    { name: 'Cobalt Blue', hex: '#0047AB' },
-    { name: 'Racing Red', hex: '#FF0000' },
-  ],
-};
+  {
+    id: 'volta-1',
+    slug: 'volta',
+    name: 'Electron Volta',
+    description: 'Unleash the power. The Volta is built for performance, with rapid acceleration and a sporty design that stands out from the crowd.',
+    price: 22500000,
+    priceCurrency: 'VND',
+    tags: ['E-Scooter', 'Performance', 'Sport'],
+    image: {
+      id: 'e-scooter-volta',
+      alt: 'The Electron Volta E-Scooter',
+    },
+    specifications: {
+      topSpeed: '75 km/h',
+      range: '90 km',
+      trunkCapacity: '18 Liters',
+    },
+    colors: [
+      { name: 'Viper Green', hex: '#56F505' },
+      { name: 'Gunmetal Gray', hex: '#53565A' },
+      { name: 'Electric Yellow', hex: '#FFD700' },
+      { name: 'Pure Black', hex: '#000000' },
+    ],
+  },
+];
