@@ -61,22 +61,28 @@
       "imageHint": "car dashboard"
     },
     {
-      "id": "e-scooter-promo",
+      "id": "e-scooter-zgoo",
       "description": "A modern, sleek e-scooter parked in a stylish urban setting.",
-      "imageUrl": "https://images.unsplash.com/photo-1703754191766-851293c170bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlc2Nvb3RlciUyMHVyYmFufGVufDB8fHx8MTc2NDIwODk0NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "escooter urban"
+      "imageUrl": "/images/product/zgoo.webp",
+      "imageHint": "zgoo scooter"
     },
     {
-      "id": "e-scooter-klara",
-      "description": "A stylish, white premium e-scooter.",
-      "imageUrl": "https://images.unsplash.com/photo-1699108494392-17e99ca44c65?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx3aGl0ZSUyMGVzY29vdGVyfGVufDB8fHx8MTc2NDIwOTcwNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "white escooter"
+      "id": "e-scooter-feliz",
+      "description": "A stylish, premium e-scooter.",
+      "imageUrl": "/images/product/feliz2025_d.webp",
+      "imageHint": "feliz scooter"
     },
     {
-      "id": "e-scooter-volta",
-      "description": "A sporty, performance-oriented e-scooter in viper green.",
-      "imageUrl": "https://images.unsplash.com/photo-1755949026398-8ba9da4bb5ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncmVlbiUyMGVzY29vdGVyfGVufDB8fHx8MTc2NDIwOTcwNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "green escooter"
+      "id": "e-scooter-dragonfly",
+      "description": "A sporty, performance-oriented e-scooter.",
+      "imageUrl": "/images/product/VfDrgnFly.webp",
+      "imageHint": "dragonfly scooter"
+    },
+    {
+      "id": "e-scooter-verox",
+      "description": "A sporty, performance-oriented e-scooter.",
+      "imageUrl": "/images/product/verox_d.webp",
+      "imageHint": "verox scooter"
     },
     {
       "id": "scooter-hero-1",
