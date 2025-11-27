@@ -57,10 +57,11 @@ export default function AdminLoginPage() {
       await signInWithEmailAndPassword(auth, values.email, values.password);
       router.push('/admin/dashboard');
     } catch (error: any) {
+      console.error('Login Error:', error);
       toast({
         variant: 'destructive',
         title: 'Login Failed',
-        description: error.message || 'An unknown error occurred.',
+        description: error.message || 'An unknown error occurred. Please check your credentials and try again.',
       });
     } finally {
       setIsLoading(false);
@@ -71,8 +72,8 @@ export default function AdminLoginPage() {
     <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-900">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
-          <Image 
-            src="/images/logo_kaishi.png" 
+          <Image
+            src="/images/logo_kaishi.png"
             alt="Kaishi Logo"
             width={180}
             height={56}
@@ -118,7 +119,7 @@ export default function AdminLoginPage() {
               />
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Sign In
+                {isLoading ? 'Logging in...' : 'Sign In'}
               </Button>
             </form>
           </Form>
