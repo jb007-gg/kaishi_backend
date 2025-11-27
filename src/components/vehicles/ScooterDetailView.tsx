@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -9,8 +8,8 @@ import { cn } from '@/lib/utils';
 import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
 import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 import Link from 'next/link';
-import EScootersPage from '@/app/e-scooters/page';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
+import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
@@ -99,7 +98,7 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
       <ProductSpecsSection specs={scooter.detailedSpecs} />
       <ConsultationForm />
       <div className="bg-white">
-        <EScootersPage />
+        <BestSellerSection />
       </div>
     </div>
   );
