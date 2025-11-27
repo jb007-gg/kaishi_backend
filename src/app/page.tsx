@@ -32,8 +32,8 @@ const heroSlides = [
     },
     headline: '',
     subheadline: '',
-    buttonText: 'Explore ZGOO',
-    buttonLink: '/e-scooters/zgoo',
+    buttonText: '',
+    buttonLink: '',
   },
   {
     id: 2,
@@ -42,10 +42,10 @@ const heroSlides = [
         description: 'Special promotion banner',
         imageHint: 'e-scooter promotion'
     },
-    headline: 'SPECIAL OFFERS THIS MONTH',
-    subheadline: 'Get up to 50% registration fee support when ordering today.',
-    buttonText: 'View Promotions',
-    buttonLink: '#',
+    headline: '',
+    subheadline: '',
+    buttonText: '',
+    buttonLink: '',
   },
   {
     id: 3,
@@ -54,10 +54,10 @@ const heroSlides = [
         description: 'Person riding an e-scooter in a city',
         imageHint: 'e-scooter lifestyle'
     },
-    headline: 'DRIVE THE FUTURE',
-    subheadline: 'Experience the smooth, silent, and eco-friendly ride.',
-    buttonText: 'Book Test Drive',
-    buttonLink: '/test-drive',
+    headline: '',
+    subheadline: '',
+    buttonText: '',
+    buttonLink: '',
   },
 ];
 
@@ -164,9 +164,6 @@ export default function Home() {
 
       {/* Featured E-Scooter Showcase */}
       <FeaturedScooterShowcase />
-
-      {/* Best Seller Section */}
-      <BestSellerSection />
 
       {/* Introduction Section */}
       <section id="introduction" className="py-24" data-ai-hint="company introduction">
