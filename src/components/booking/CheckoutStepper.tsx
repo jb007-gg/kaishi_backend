@@ -37,14 +37,14 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                 [pendingClasses]: !isCompleted && !isActive,
               })}
               style={{
-                paddingLeft: isFirst ? '1.5rem' : `${chevronWidth + 1.5 * 4}px`, // 1.5rem for text, extra for the chevron cut-in
+                paddingLeft: isFirst ? '1.5rem' : `${chevronWidth + 1.5 * 4}px`,
                 paddingRight: isLast ? '1.5rem' : `${chevronWidth + 1.5 * 4}px`,
                 clipPath: isFirst
                   ? `polygon(0% 0%, calc(100% - ${chevronWidth}px) 0%, 100% 50%, calc(100% - ${chevronWidth}px) 100%, 0% 100%)`
                   : isLast
                   ? `polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, ${chevronWidth}px 50%)`
                   : `polygon(0% 0%, calc(100% - ${chevronWidth}px) 0%, 100% 50%, calc(100% - ${chevronWidth}px) 100%, 0% 100%, ${chevronWidth}px 50%)`,
-                marginLeft: isFirst ? 0 : `-${chevronWidth}px`,
+                marginLeft: isFirst ? 0 : `2px`,
               }}
             >
               {label}
