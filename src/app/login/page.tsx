@@ -33,8 +33,6 @@ import {
 } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Terminal } from 'lucide-react';
 
 const formSchema = z.object({
   email: z.string().email({
@@ -127,13 +125,6 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <Alert className="mb-4">
-            <Terminal className="h-4 w-4" />
-            <AlertTitle>Developer Note</AlertTitle>
-            <AlertDescription>
-              Google & Facebook login is disabled here. To enable, go to your Firebase Console -&gt; Authentication -&gt; Sign-in method and enable the providers.
-            </AlertDescription>
-          </Alert>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
