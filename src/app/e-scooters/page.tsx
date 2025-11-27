@@ -1,0 +1,26 @@
+
+import { scooters } from '@/lib/data';
+import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
+
+export default function EScootersPage() {
+  return (
+    <div className="bg-gray-100 dark:bg-gray-900">
+      <div className="container mx-auto px-4 py-12">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl md:text-5xl font-bold">
+            Dòng xe máy điện Kaishi
+          </h1>
+          <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
+            Khám phá các dòng xe máy điện hiện đại, thông minh và thân thiện với môi trường của chúng tôi.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {scooters.map((scooter) => (
+            <ScooterProductCard key={scooter.id} scooter={scooter} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
