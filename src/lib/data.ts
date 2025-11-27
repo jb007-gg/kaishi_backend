@@ -118,8 +118,8 @@ export const scooters: Scooter[] = [
     },
     specifications: {
       topSpeed: '39 km/h',
-      range: '70 km',
-      trunkCapacity: '14 Liters',
+      range: '70 km/1 lần sạc',
+      trunkCapacity: '14 lít',
     },
     colors: [
       { name: 'Arctic White', hex: '#FFFFFF' },
@@ -142,8 +142,8 @@ export const scooters: Scooter[] = [
     },
     specifications: {
       topSpeed: '60 km/h',
-      range: '112 km',
-      trunkCapacity: '22 Liters',
+      range: '112 km/1 lần sạc',
+      trunkCapacity: '22 lít',
     },
     colors: [
       { name: 'Pearl White', hex: '#FDFCF5' },
@@ -166,8 +166,8 @@ export const scooters: Scooter[] = [
     },
     specifications: {
       topSpeed: '75 km/h',
-      range: '90 km',
-      trunkCapacity: '18 Liters',
+      range: '90 km/1 lần sạc',
+      trunkCapacity: '18 lít',
     },
     colors: [
       { name: 'Viper Green', hex: '#56F505' },
@@ -190,8 +190,8 @@ export const scooters: Scooter[] = [
     },
     specifications: {
       topSpeed: '85 km/h',
-      range: '110 km',
-      trunkCapacity: '20 Liters',
+      range: '110 km/1 lần sạc',
+      trunkCapacity: '20 lít',
     },
     colors: [
       { name: 'Viper Green', hex: '#56F505' },
