@@ -122,8 +122,8 @@ export function FeaturedScooterShowcase() {
               );
             })}
           </CarouselContent>
-          <CarouselPrevious className="left-[-1rem] md:left-[-2.5rem]" />
-          <CarouselNext className="right-[-1rem] md:right-[-2.5rem]" />
+          <CarouselPrevious className="absolute left-4 top-[22%] -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-12 w-12 rounded-full z-10" />
+          <CarouselNext className="absolute right-4 top-[22%] -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-12 w-12 rounded-full z-10" />
         </Carousel>
         <div className="py-2 mt-8 flex justify-center">
             {scrollSnaps.map((_, index) => (
