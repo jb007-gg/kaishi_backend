@@ -17,10 +17,9 @@ const pendingClasses = "bg-gray-100 text-gray-500";
 const chevronWidth = 10; // width of the chevron pointy part
 
 export function CheckoutStepper({ currentStep }: StepperProps) {
-
   return (
     <div className="w-full flex justify-center mb-8">
-      <div className="grid grid-cols-3 w-full">
+      <div className="flex w-full">
         {steps.map((label, index) => {
           const stepNumber = index + 1;
           const isCompleted = stepNumber < currentStep;
@@ -31,7 +30,7 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
           return (
             <div
               key={label}
-              className={cn(stepItemClasses, {
+              className={cn(stepItemClasses, 'flex-1', {
                 [completedClasses]: isCompleted,
                 [activeClasses]: isActive,
                 [pendingClasses]: !isCompleted && !isActive,
@@ -45,7 +44,6 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                   ? `polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, ${chevronWidth}px 50%)`
                   : `polygon(0% 0%, calc(100% - ${chevronWidth}px) 0%, 100% 50%, calc(100% - ${chevronWidth}px) 100%, 0% 100%, ${chevronWidth}px 50%)`,
                 marginLeft: isFirst ? 0 : `-${chevronWidth}px`,
-                gridColumn: `${index + 1} / span 1`,
               }}
             >
               <span className="truncate px-2">{label}</span>
