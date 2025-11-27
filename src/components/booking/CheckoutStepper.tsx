@@ -9,7 +9,7 @@ interface StepperProps {
 const steps = ['Lựa chọn xe', 'Nhập thông tin', 'Thanh toán'];
 
 const stepItemClasses =
-  "relative flex-1 flex items-center justify-center text-center py-3 font-semibold text-sm transition-all duration-300 whitespace-nowrap";
+  "relative flex items-center justify-center text-center py-3 font-semibold text-sm transition-all duration-300 whitespace-nowrap";
 
 const completedClasses = "bg-gray-400 text-white";
 const activeClasses = "bg-primary text-primary-foreground z-10";
@@ -35,10 +35,11 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                 [completedClasses]: isCompleted,
                 [activeClasses]: isActive,
                 [pendingClasses]: !isCompleted && !isActive,
+                'flex-1': !isLast,
               })}
               style={{
-                paddingLeft: isFirst ? '1.5rem' : `${chevronWidth + 8}px`,
-                paddingRight: isLast ? '1.5rem' : `${chevronWidth + 8}px`,
+                paddingLeft: isFirst ? '1.5rem' : `${chevronWidth + 12}px`,
+                paddingRight: isLast ? '1.5rem' : `${chevronWidth + 12}px`,
                 clipPath: isFirst
                   ? `polygon(0% 0%, calc(100% - ${chevronWidth}px) 0%, 100% 50%, calc(100% - ${chevronWidth}px) 100%, 0% 100%)`
                   : isLast
