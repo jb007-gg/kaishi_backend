@@ -37,8 +37,8 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                 [pendingClasses]: !isCompleted && !isActive,
               })}
               style={{
-                paddingLeft: isFirst ? '1.5rem' : `${chevronWidth + 1.5 * 4}px`,
-                paddingRight: isLast ? '1.5rem' : `${chevronWidth + 1.5 * 4}px`,
+                paddingLeft: isFirst ? '1.5rem' : `${chevronWidth + 8}px`,
+                paddingRight: isLast ? '1.5rem' : `${chevronWidth + 8}px`,
                 clipPath: isFirst
                   ? `polygon(0% 0%, calc(100% - ${chevronWidth}px) 0%, 100% 50%, calc(100% - ${chevronWidth}px) 100%, 0% 100%)`
                   : isLast
