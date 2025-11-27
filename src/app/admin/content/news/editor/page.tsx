@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
@@ -90,7 +91,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const [isLoading, setIsLoading] = useState(!!articleId);
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-
+  
   const quillRef = useRef<ReactQuill>(null);
 
   const form = useForm<NewsFormValues>({
@@ -103,6 +104,17 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     },
     mode: 'onChange',
   });
+  
+  const contentValue = form.watch('content');
+
+  // Sync form value to Quill editor, only when it's different.
+  useEffect(() => {
+    const editor = quillRef.current?.getEditor();
+    if (editor && editor.getHTML() !== contentValue) {
+      editor.root.innerHTML = contentValue;
+    }
+  }, [contentValue]);
+
 
   const storage = getStorage();
 
@@ -267,6 +279,13 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       setIsSubmitting(false);
     }
   };
+  
+  const handleContentChange = (content: string, delta: any, source: string, editor: any) => {
+    if (source === 'user') {
+      form.setValue('content', content, { shouldValidate: true, shouldDirty: true });
+    }
+  };
+
 
   if (isLoading && articleId) {
     return (
@@ -347,24 +366,18 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                     </FormItem>
                   )}
                 />
-                <FormField
-                  control={form.control}
-                  name="content"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Nội dung</FormLabel>
-                        <DynamicQuill
-                          ref={quillRef}
-                          theme="snow"
-                          value={field.value}
-                          onChange={field.onChange}
-                          modules={modules}
-                          className="bg-white dark:bg-gray-900"
-                        />
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                 <FormItem>
+                    <FormLabel>Nội dung</FormLabel>
+                    <DynamicQuill
+                        ref={quillRef}
+                        theme="snow"
+                        defaultValue={contentValue}
+                        onChange={handleContentChange}
+                        modules={modules}
+                        className="bg-white dark:bg-gray-900"
+                    />
+                    <FormMessage>{form.formState.errors.content?.message}</FormMessage>
+                </FormItem>
               </CardContent>
             </Card>
           </div>
@@ -420,3 +433,5 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
+
+    
