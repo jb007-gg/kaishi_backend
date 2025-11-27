@@ -9,24 +9,6 @@ interface StepperProps {
 
 const steps = ['1. Lựa chọn xe', '2. Nhập thông tin', '3. Thanh toán'];
 
-const ChevronRight = () => (
-  <div
-    className="absolute -right-[14px] top-0 h-full w-[15px] bg-inherit"
-    style={{
-      clipPath: 'polygon(0 0, 100% 50%, 0 100%)',
-    }}
-  />
-);
-
-const ChevronLeft = () => (
-  <div
-    className="absolute -left-px top-0 h-full w-[15px] bg-background"
-    style={{
-      clipPath: 'polygon(100% 0, 0 50%, 100% 100%)',
-    }}
-  />
-);
-
 export function CheckoutStepper({ currentStep }: StepperProps) {
   return (
     <div className="flex w-full justify-center bg-gray-50 dark:bg-gray-900 py-4 mb-4 lg:mb-8 border-b border-border">
