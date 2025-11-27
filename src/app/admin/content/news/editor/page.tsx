@@ -107,7 +107,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const storage = getStorage();
 
   useEffect(() => {
-    if (articleId) {
+    if (articleId && firestore) {
       const fetchArticle = async () => {
         try {
           const docRef = doc(firestore, 'news', articleId);
@@ -268,7 +268,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   };
 
-  if (isLoading) {
+  if (isLoading && articleId) {
     return (
       <div className="space-y-6">
         <Skeleton className="h-8 w-40" />
@@ -353,8 +353,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Nội dung</FormLabel>
-                      <FormControl>
-                         <DynamicQuill
+                        <DynamicQuill
                           ref={quillRef}
                           theme="snow"
                           value={field.value}
@@ -362,7 +361,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                           modules={modules}
                           className="bg-white dark:bg-gray-900"
                         />
-                      </FormControl>
                       <FormMessage />
                     </FormItem>
                   )}
