@@ -18,7 +18,6 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { FeaturedScooterShowcase } from '@/components/vehicles/FeaturedScooterShowcase';
-import { FactoryShowroomSection } from '@/components/layout/FactoryShowroomSection';
 
 
 const heroSlides = [
@@ -229,7 +228,6 @@ export default function Home() {
         </div>
       </section>
 
-      <FactoryShowroomSection />
     </div>
   );
 }
