@@ -1,3 +1,64 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "A sleek electric car on a scenic road at dusk",
+      "imageUrl": "https://images.unsplash.com/photo-1615829386703-e2bb66a7cb7d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxlbGVjdHJpYyUyMGNhcnxlbnwwfHx8fDE3NjQxNTEzNjV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electric car"
+    },
+    {
+      "id": "aura-1",
+      "description": "Front view of the Electron Aura sedan",
+      "imageUrl": "https://images.unsplash.com/photo-1669254382128-9fdc409000d5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHx3aGl0ZSUyMHNlZGFufGVufDB8fHx8MTc2NDE3MDQ3MXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "white sedan"
+    },
+    {
+      "id": "aura-2",
+      "description": "Side profile of the Electron Aura sedan",
+      "imageUrl": "https://images.unsplash.com/photo-1754489818285-4c6eded78ddc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzZWRhbiUyMHNpZGV8ZW58MHx8fHwxNzY0MjA4NDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sedan side"
+    },
+    {
+      "id": "aura-3",
+      "description": "Interior dashboard of the Electron Aura",
+      "imageUrl": "https://images.unsplash.com/photo-1533630217389-3a5e4dff5683?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXIlMjBpbnRlcmlvcnxlbnwwfHx8fDE3NjQxMzgxMzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car interior"
+    },
+    {
+      "id": "nebula-1",
+      "description": "Front view of the Electron Nebula SUV",
+      "imageUrl": "https://images.unsplash.com/photo-1761519609527-423f206313af?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Ymx1ZSUyMHN1dnxlbnwwfHx8fDE3NjQyMDg0Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blue suv"
+    },
+    {
+      "id": "nebula-2",
+      "description": "Electron Nebula SUV in a mountain landscape",
+      "imageUrl": "https://images.unsplash.com/photo-1670878240542-646f11d43e90?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3V2JTIwbW91bnRhaW5zfGVufDB8fHx8MTc2NDIwODQzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "suv mountains"
+    },
+    {
+      "id": "nebula-3",
+      "description": "Spacious interior of the Electron Nebula SUV",
+      "imageUrl": "https://images.unsplash.com/photo-1748214311678-5c080f1f50a0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdXYlMjBpbnRlcmlvcnxlbnwwfHx8fDE3NjQyMDg0Mzd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "suv interior"
+    },
+    {
+      "id": "pulse-1",
+      "description": "Front view of the Electron Pulse hatchback",
+      "imageUrl": "https://images.unsplash.com/photo-1641323989348-633aad2f5f4a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxyZWQlMjBoYXRjaGJhY2t8ZW58MHx8fHwxNzY0MTQ1MTc5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "red hatchback"
+    },
+    {
+      "id": "pulse-2",
+      "description": "Electron Pulse hatchback driving through a city",
+      "imageUrl": "https://images.unsplash.com/photo-1610049465474-ac3943334417?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxoYXRjaGJhY2slMjBjaXR5fGVufDB8fHx8MTc2NDIwODQzN3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "hatchback city"
+    },
+    {
+      "id": "pulse-3",
+      "description": "Compact and modern interior of the Electron Pulse",
+      "imageUrl": "https://images.unsplash.com/photo-1597386601945-8980df52c3dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXIlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY0MjA4NDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car dashboard"
+    }
+  ]
 }
