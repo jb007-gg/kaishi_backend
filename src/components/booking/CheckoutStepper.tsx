@@ -17,46 +17,21 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
           const stepNumber = index + 1;
           const isCompleted = stepNumber < currentStep;
           const isActive = stepNumber === currentStep;
-          const isPending = stepNumber > currentStep;
 
           return (
             <div
               key={label}
               className={cn(
-                'relative flex h-11 items-center justify-center px-8 text-sm font-semibold transition-colors duration-300',
+                'relative flex h-10 items-center justify-center px-6 text-sm font-semibold transition-colors duration-300',
                 {
                   'bg-primary text-primary-foreground': isActive,
-                  'bg-gray-700 text-white': isCompleted,
-                  'bg-gray-200 text-gray-500 dark:bg-gray-800 dark:text-gray-400': isPending,
+                  'bg-slate-500 text-white': isCompleted,
+                  'bg-gray-200 text-gray-600 dark:bg-gray-800 dark:text-gray-400': !isActive && !isCompleted,
                 }
               )}
+              style={{ clipPath: 'polygon(0 0, calc(100% - 15px) 0, 100% 50%, calc(100% - 15px) 100%, 0 100%, 15px 50%)'}}
             >
-              {stepNumber > 1 && (
-                <div
-                    className={cn(
-                        "absolute -left-px top-0 h-full w-[15px] z-0",
-                        isCompleted ? "bg-gray-700" : (isActive ? "bg-primary" : "bg-gray-200 dark:bg-gray-800")
-                    )}
-                    style={{
-                        clipPath: 'polygon(100% 0, 0 50%, 100% 100%)',
-                        transform: 'translateX(-100%)'
-                    }}
-                 />
-              )}
-
-              <span className="relative z-10">{label}</span>
-              
-              {stepNumber < steps.length && (
-                 <div
-                    className={cn(
-                        "absolute -right-px top-0 h-full w-[15px] z-10",
-                        isActive ? "bg-primary" : (isCompleted ? "bg-gray-700" : "bg-gray-200 dark:bg-gray-800")
-                    )}
-                    style={{
-                        clipPath: 'polygon(0 0, 100% 50%, 0 100%)',
-                    }}
-                 />
-              )}
+              <span className="relative z-10 ml-2">{label}</span>
             </div>
           );
         })}
