@@ -7,6 +7,7 @@ import { Menu, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { cn } from '@/lib/utils';
+import { usePathname } from 'next/navigation';
 
 const navLinks = [
   { href: '/#introduction', label: 'Giới thiệu' },
@@ -19,6 +20,8 @@ const navLinks = [
 export function Header() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const pathname = usePathname();
+  const isBookingPage = pathname.startsWith('/booking');
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,8 +34,9 @@ export function Header() {
 
   return (
     <header className={cn(
-        "sticky top-0 z-50 w-full border-b border-transparent bg-background transition-shadow",
-        hasScrolled && "shadow-md border-border/40 bg-background/95 backdrop-blur-sm"
+        "sticky top-0 z-50 w-full",
+        isBookingPage ? 'bg-white shadow-md' : 'border-b border-transparent bg-background transition-shadow',
+        hasScrolled && !isBookingPage && "shadow-md border-border/40 bg-background/95 backdrop-blur-sm"
     )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         {/* Logo */}
@@ -48,7 +52,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8">
+        <nav className={cn("hidden lg:flex items-center gap-8", isBookingPage && "hidden")}>
           {navLinks.map((link) => (
             <Link key={link.label} href={link.href} className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                 {link.label}
@@ -57,14 +61,14 @@ export function Header() {
         </nav>
 
         {/* Right Actions */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="flex items-center gap-4">
            <Button variant="ghost" asChild>
                 <Link href="#">
                     <User className="mr-2" />
                     Tài khoản
                 </Link>
             </Button>
-            <Button asChild>
+            <Button asChild className={cn(isBookingPage && "hidden")}>
                 <Link href="/test-drive">Đăng ký lái thử</Link>
             </Button>
         </div>
