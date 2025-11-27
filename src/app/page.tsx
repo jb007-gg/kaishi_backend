@@ -91,28 +91,6 @@ export default function Home() {
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
-                  <div className="absolute inset-0 flex flex-col justify-center items-center text-center text-white p-8">
-                    <motion.div
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.8 }}
-                      className="max-w-4xl"
-                    >
-                      <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold tracking-tight uppercase">
-                        {slide.headline}
-                      </h1>
-                      <p className="mt-6 text-xl md:text-2xl max-w-2xl mx-auto">
-                        {slide.subheadline}
-                      </p>
-                      <Button
-                        size="lg"
-                        className="mt-8"
-                        asChild
-                      >
-                        <Link href={slide.buttonLink || '#'}>{slide.buttonText}</Link>
-                      </Button>
-                    </motion.div>
-                  </div>
                 </div>
               </CarouselItem>
             ))}
