@@ -38,7 +38,7 @@ export function CheckoutStepper({ currentStep }: { currentStep: number }) {
             <span
               className={cn(
                 'relative',
-                { 'text-primary-foreground': isActive, 'text-gray-500': !isActive }
+                { 'text-primary-foreground': isActive }
               )}
               style={{ zIndex: 2 }}
             >
