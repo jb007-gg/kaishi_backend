@@ -12,7 +12,7 @@ import { scooters } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { cn } from '@/lib/utils';
 
-const PRODUCTS_TO_SHOW = 3;
+const PRODUCTS_PER_VIEW = 3;
 
 export function BestSellerSection() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -23,17 +23,12 @@ export function BestSellerSection() {
 
   const handleNext = () => {
     setCurrentIndex((prevIndex) =>
-      Math.min(prevIndex + 1, scooters.length - PRODUCTS_TO_SHOW)
+      Math.min(prevIndex + 1, scooters.length - PRODUCTS_PER_VIEW)
     );
   };
 
   const canScrollPrev = currentIndex > 0;
-  const canScrollNext = currentIndex < scooters.length - PRODUCTS_TO_SHOW;
-  
-  // Calculate the offset for each item including the gap.
-  // The total width of the container is 100%. The gap is 1.5rem (24px), which we need to account for.
-  // Let's use a simpler percentage-based translation and calc() for sizing.
-  const itemWidthPercent = 100 / PRODUCTS_TO_SHOW;
+  const canScrollNext = currentIndex < scooters.length - PRODUCTS_PER_VIEW;
 
   return (
     <section className="py-16 bg-white" data-ai-hint="best seller section">
@@ -52,14 +47,14 @@ export function BestSellerSection() {
         <div className="relative mt-8">
             <div className="overflow-hidden">
                 <motion.div
-                    className="flex -ml-3" // Negative margin to counteract the padding on items
-                    animate={{ x: `calc(-${currentIndex * itemWidthPercent}% - ${currentIndex * 0.75}rem)` }}
+                    className="flex"
+                    animate={{ x: `calc(-${currentIndex * (100 / PRODUCTS_PER_VIEW)}% - ${currentIndex * 0.75}rem)` }}
                     transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                 >
                     {scooters.map((scooter) => {
                          const image = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
                          return (
-                            <div key={scooter.id} className="flex-shrink-0 w-full md:w-1/3 pl-3">
+                            <div key={scooter.id} className="flex-shrink-0 w-full md:w-1/3 pr-3">
                                 <Card className="group overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
                                     <CardContent className="p-0 flex-grow flex flex-col">
                                         <div className="relative aspect-square">
@@ -112,14 +107,16 @@ export function BestSellerSection() {
                     })}
                 </motion.div>
             </div>
-            
-            {/* Navigation Buttons */}
-             <Button 
+        </div>
+
+        {/* New Centered Navigation */}
+        <div className="flex justify-center items-center gap-4 mt-8">
+            <Button 
                 onClick={handlePrev} 
                 disabled={!canScrollPrev} 
-                variant="default"
+                variant="outline"
                 size="icon" 
-                className="absolute top-1/2 -translate-y-1/2 -left-4 z-10 rounded-full bg-gray-900 text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="rounded-full bg-black text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
             >
                 <ChevronLeft />
                  <span className="sr-only">Previous</span>
@@ -127,9 +124,9 @@ export function BestSellerSection() {
              <Button 
                 onClick={handleNext} 
                 disabled={!canScrollNext} 
-                variant="default" 
+                variant="outline" 
                 size="icon" 
-                className="absolute top-1/2 -translate-y-1/2 -right-4 z-10 rounded-full bg-gray-900 text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
+                className="rounded-full bg-black text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
             >
                 <ChevronRight />
                 <span className="sr-only">Next</span>
