@@ -104,7 +104,7 @@ export const MENU_ITEMS: MenuItem[] = [
       {
         label: 'Tin tức/Blogs',
         icon: FileText,
-        path: '/admin/content/blogs',
+        path: '/admin/content/news',
       },
       {
         label: 'Page Banners',
