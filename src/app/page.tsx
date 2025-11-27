@@ -168,38 +168,8 @@ export default function Home() {
 
       {/* Introduction Section */}
       <section id="introduction" className="py-24" data-ai-hint="company introduction">
-        <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="grid grid-cols-2 gap-4">
-            <div className="space-y-4">
-               <Image
-                src="https://picsum.photos/seed/lifestyle1/600/400"
-                alt="Happy family with their new electric car"
-                width={600}
-                height={400}
-                className="rounded-lg shadow-lg"
-                data-ai-hint="family car"
-              />
-              <Image
-                src="https://picsum.photos/seed/lifestyle2/600/400"
-                alt="Man charging an EV at a charging station"
-                width={600}
-                height={400}
-                className="rounded-lg shadow-lg"
-                data-ai-hint="ev charging"
-              />
-            </div>
-             <div className="space-y-4 pt-12">
-               <Image
-                src="https://picsum.photos/seed/lifestyle3/600/800"
-                alt="Couple enjoying a road trip in an electric vehicle"
-                width={600}
-                height={800}
-                className="rounded-lg shadow-lg"
-                data-ai-hint="couple roadtrip"
-              />
-            </div>
-          </div>
-          <div className="max-w-xl">
+        <div className="container mx-auto px-4 flex justify-center">
+          <div className="max-w-xl text-center">
             <h2 className="text-4xl font-headline font-bold text-foreground">
               Intense Vietnamese Spirit
             </h2>
