@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, forwardRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -47,12 +46,39 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import type ReactQuill from 'react-quill';
 
-// Dynamically import ReactQuill to avoid SSR issues
-const ReactQuill = dynamic(() => import('react-quill'), {
-  ssr: false,
-  loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
-});
+// Define props for the wrapper
+interface QuillWrapperProps {
+  forwardedRef: React.Ref<ReactQuill>;
+  [key: string]: any;
+}
+
+// Create a wrapper for ReactQuill that forwards the ref
+const QuillWrapper = forwardRef<ReactQuill, QuillWrapperProps>(
+  ({ forwardedRef, ...props }, ref) => {
+    const ReactQuill = require('react-quill');
+    return <ReactQuill ref={forwardedRef} {...props} />;
+  }
+);
+QuillWrapper.displayName = 'QuillWrapper';
+
+// Dynamically import the wrapper to avoid SSR issues
+const DynamicQuill = dynamic(
+  () =>
+    new Promise((resolve) =>
+      resolve(
+        ({ forwardedRef, ...props }: QuillWrapperProps) => (
+          <QuillWrapper forwardedRef={forwardedRef as React.Ref<ReactQuill>} {...props} />
+        )
+      )
+    ),
+  {
+    ssr: false,
+    loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
+  }
+);
+
 
 const formSchema = z.object({
   title: z.string().min(3, 'Tiêu đề phải có ít nhất 3 ký tự.'),
@@ -349,7 +375,8 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                     <FormItem>
                       <FormLabel>Nội dung</FormLabel>
                       <FormControl>
-                        <ReactQuill
+                         <DynamicQuill
+                          forwardedRef={field.ref}
                           theme="snow"
                           value={field.value}
                           onChange={field.onChange}
@@ -416,3 +443,5 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
+
+    
