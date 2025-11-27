@@ -9,8 +9,8 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 
 const navLinks = [
   { href: '/vehicles', label: 'Cars' },
-  { href: '#', label: 'E-Scooters' },
-  { href: '#', label: 'Services' },
+  { href: '/financing', label: 'Financing' },
+  { href: '/test-drive', label: 'Test Drive' },
 ];
 
 export function Header() {
@@ -30,7 +30,7 @@ export function Header() {
         {/* Desktop Navigation */}
         <nav className="hidden lg:flex items-center gap-8">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-medium text-foreground hover:text-primary transition-colors">
+            <Link key={link.label} href={link.href} className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                 {link.label}
             </Link>
           ))}
@@ -78,7 +78,7 @@ export function Header() {
                 <div className="flex flex-col gap-4">
                   {navLinks.map((link) => (
                     <Link
-                      key={link.href}
+                      key={link.label}
                       href={link.href}
                       className="block p-3 rounded-md hover:bg-muted font-medium"
                       onClick={() => setIsMobileMenuOpen(false)}
@@ -111,4 +111,3 @@ export function Header() {
   );
 }
 
-    
