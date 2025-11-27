@@ -9,8 +9,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Label } from '@/components/ui/label';
 import { ArrowLeft, Banknote, CreditCard } from 'lucide-react';
+import { CheckoutStepper } from './CheckoutStepper';
 
 interface Step3Props {
+  currentStep: number;
   selectedModel: Scooter;
   selectedColor: { name: string; hex: string };
   customerInfo: any;
@@ -18,6 +20,7 @@ interface Step3Props {
 }
 
 export function Step3_Payment({
+  currentStep,
   selectedModel,
   selectedColor,
   customerInfo,
@@ -27,10 +30,10 @@ export function Step3_Payment({
   const depositAmount = 2000000;
 
   return (
-    <div className="flex flex-col lg:flex-row flex-grow w-full max-w-7xl mx-auto py-8 lg:py-12 px-4 gap-12">
+    <div className="flex flex-col lg:flex-row flex-grow w-full">
       
       {/* Left Column: Order Summary */}
-      <div className="w-full lg:w-2/5 space-y-6">
+      <div className="w-full lg:w-3/5 space-y-6 p-6 lg:p-8 border-r">
         <h1 className="text-2xl font-bold font-headline">Thông tin đơn hàng</h1>
         
         <Card>
@@ -84,8 +87,9 @@ export function Step3_Payment({
       </div>
 
       {/* Right Column: Payment Method */}
-      <div className="w-full lg:w-3/5">
-        <h1 className="text-2xl font-bold font-headline mb-6">Phương thức thanh toán</h1>
+      <div className="w-full lg:w-2/5 p-6 lg:p-8 flex flex-col gap-8">
+        <CheckoutStepper currentStep={currentStep} />
+        <h1 className="text-2xl font-bold font-headline">Phương thức thanh toán</h1>
         <RadioGroup defaultValue="bank-transfer" className="space-y-4">
             <Label htmlFor="bank-transfer" className="flex items-start gap-4 rounded-lg border p-4 cursor-pointer hover:bg-muted/50 has-[:checked]:bg-primary/5 has-[:checked]:border-primary">
                 <RadioGroupItem value="bank-transfer" id="bank-transfer" className="mt-1" />
@@ -119,7 +123,7 @@ export function Step3_Payment({
             </Label>
         </RadioGroup>
 
-        <div className="mt-8 flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
+        <div className="mt-auto flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
             <Button variant="ghost" onClick={onBack} type="button">
                 <ArrowLeft className="mr-2" /> Quay lại
             </Button>

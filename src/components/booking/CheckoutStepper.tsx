@@ -11,7 +11,7 @@ const steps = ['1. Lựa chọn xe', '2. Nhập thông tin', '3. Thanh toán'];
 
 export function CheckoutStepper({ currentStep }: StepperProps) {
   return (
-    <div className="flex w-full justify-center bg-gray-50 dark:bg-gray-900 py-4 mb-4 lg:mb-8 border-b border-border">
+    <div className="flex w-full justify-center">
       <div className="flex items-center">
         {steps.map((label, index) => {
           const stepNumber = index + 1;
@@ -35,7 +35,7 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                 <div
                     className={cn(
                         "absolute -left-px top-0 h-full w-[15px] z-0",
-                        isCompleted || isActive ? "bg-gray-700" : "bg-gray-200 dark:bg-gray-800"
+                        isCompleted ? "bg-gray-700" : (isActive ? "bg-primary" : "bg-gray-200 dark:bg-gray-800")
                     )}
                     style={{
                         clipPath: 'polygon(100% 0, 0 50%, 100% 100%)',
@@ -50,7 +50,7 @@ export function CheckoutStepper({ currentStep }: StepperProps) {
                  <div
                     className={cn(
                         "absolute -right-px top-0 h-full w-[15px] z-10",
-                        isActive ? "bg-primary" : "bg-inherit"
+                        isActive ? "bg-primary" : (isCompleted ? "bg-gray-700" : "bg-gray-200 dark:bg-gray-800")
                     )}
                     style={{
                         clipPath: 'polygon(0 0, 100% 50%, 0 100%)',

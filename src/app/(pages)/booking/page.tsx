@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { scooters } from '@/lib/data';
 import type { Scooter } from '@/lib/types';
-import { CheckoutStepper } from '@/components/booking/CheckoutStepper';
 import { Step1_VehicleSelection } from '@/components/booking/Step1_VehicleSelection';
 import { Step2_CustomerInfo } from '@/components/booking/Step2_CustomerInfo';
 import { Step3_Payment } from '@/components/booking/Step3_Payment';
@@ -38,6 +37,7 @@ export default function BookingPage() {
       case 1:
         return (
           <Step1_VehicleSelection
+            currentStep={currentStep}
             selectedModel={selectedModel}
             setSelectedModel={setSelectedModel}
             selectedColor={selectedColor}
@@ -52,6 +52,7 @@ export default function BookingPage() {
             selectedColor={selectedColor}
             onNext={handleNextFromStep2}
             onBack={handleBack}
+            currentStep={currentStep}
           />
         );
       case 3:
@@ -66,10 +67,12 @@ export default function BookingPage() {
             selectedColor={selectedColor}
             customerInfo={customerInfo}
             onBack={handleBack}
+            currentStep={currentStep}
           />
         );
       default:
         return <Step1_VehicleSelection 
+                  currentStep={currentStep}
                   selectedModel={selectedModel}
                   setSelectedModel={setSelectedModel}
                   selectedColor={selectedColor}
@@ -81,7 +84,6 @@ export default function BookingPage() {
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      <CheckoutStepper currentStep={currentStep} />
       <div className="flex-grow flex">
         {renderStep()}
       </div>

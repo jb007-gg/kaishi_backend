@@ -7,9 +7,9 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Separator } from '@/components/ui/separator';
 import { cn } from '@/lib/utils';
-import { Zap, Gauge, BatteryCharging, Clock } from 'lucide-react';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { scooters } from '@/lib/data';
+import { CheckoutStepper } from './CheckoutStepper';
 
 interface ModelSidebarProps {
   currentModel: Scooter;
@@ -18,7 +18,7 @@ interface ModelSidebarProps {
 
 function ModelSidebar({ currentModel, onSelectModel }: ModelSidebarProps) {
   return (
-    <aside className="hidden lg:block w-64 bg-gray-50 dark:bg-gray-900 p-4 space-y-4">
+    <aside className="hidden lg:block w-64 bg-gray-50 dark:bg-gray-900 p-4 space-y-4 border-r">
       <h3 className="text-sm font-bold uppercase text-muted-foreground tracking-wider">Dòng xe</h3>
       <div className="space-y-2">
         {scooters.map((scooter) => {
@@ -61,6 +61,7 @@ function ModelSidebar({ currentModel, onSelectModel }: ModelSidebarProps) {
 }
 
 interface Step1Props {
+  currentStep: number;
   selectedModel: Scooter;
   setSelectedModel: (scooter: Scooter) => void;
   selectedColor: { name: string; hex: string };
@@ -69,6 +70,7 @@ interface Step1Props {
 }
 
 export function Step1_VehicleSelection({
+  currentStep,
   selectedModel,
   setSelectedModel,
   selectedColor,
@@ -122,47 +124,34 @@ export function Step1_VehicleSelection({
         </div>
       </main>
 
-      <aside className="w-full lg:w-96 bg-card border-l border-border p-6 lg:p-8 flex flex-col">
-        <h1 className="text-lg font-bold">Xin mời Quý khách lựa chọn màu xe, dịch vụ (nếu có).</h1>
-        <Separator className="my-6" />
-
-        <div className="flex-grow">
-          <Tabs defaultValue="exterior" className="w-full">
-            <TabsContent value="exterior" className="pt-2">
-              <div className="space-y-6">
-                <div>
-                  <div className="flex justify-between items-baseline">
-                    <h3 className="text-base font-semibold">Chọn màu xe</h3>
-                    <p className="text-sm text-muted-foreground">{selectedColor.name}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-4 mt-4">
-                    {selectedModel.colors.map((color) => (
-                      <button
-                        key={color.name}
-                        onClick={() => setSelectedColor(color)}
-                        className={cn(
-                          'h-12 w-12 rounded-md border-2 transition-all',
-                          selectedColor.name === color.name
-                            ? 'border-primary ring-2 ring-primary/50 ring-offset-2 ring-offset-background'
-                            : 'border-gray-300 hover:border-gray-400'
-                        )}
-                        style={{ backgroundColor: color.hex }}
-                        aria-label={`Select ${color.name} color`}
-                      />
-                    ))}
-                  </div>
-                </div>
-                 <TabsList className="grid w-full grid-cols-3 bg-transparent p-0 gap-2">
-                    <TabsTrigger value="exterior" className="border data-[state=active]:border-primary data-[state=inactive]:border-gray-200">Ngoại thất</TabsTrigger>
-                    <TabsTrigger value="battery" disabled className="border">Pin</TabsTrigger>
-                    <TabsTrigger value="service" disabled className="border">Dịch vụ</TabsTrigger>
-                </TabsList>
-              </div>
-            </TabsContent>
-          </Tabs>
+      <aside className="w-full lg:w-96 bg-card border-l border-border p-6 lg:p-8 flex flex-col gap-8">
+        <CheckoutStepper currentStep={currentStep} />
+        
+        <div className="space-y-4">
+          <p>Xin mời Quý khách lựa chọn màu xe, dịch vụ (nếu có).</p>
+          <div className="flex justify-between items-baseline">
+            <h3 className="text-base font-semibold">Chọn màu xe</h3>
+            <p className="text-sm text-muted-foreground">{selectedColor.name}</p>
+          </div>
+          <div className="flex flex-wrap gap-4 mt-4">
+            {selectedModel.colors.map((color) => (
+              <button
+                key={color.name}
+                onClick={() => setSelectedColor(color)}
+                className={cn(
+                  'h-12 w-12 rounded-md border-2 transition-all',
+                  selectedColor.name === color.name
+                    ? 'border-primary ring-2 ring-primary/50 ring-offset-2 ring-offset-background'
+                    : 'border-gray-300 hover:border-gray-400'
+                )}
+                style={{ backgroundColor: color.hex }}
+                aria-label={`Select ${color.name} color`}
+              />
+            ))}
+          </div>
         </div>
-
-        <div className="mt-auto pt-6 space-y-4">
+        
+        <div className="mt-auto space-y-4">
             <Separator />
             <div className="flex justify-between items-center">
                 <p className="text-muted-foreground">Giá xe</p>
