@@ -14,7 +14,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { scooters } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Gauge, BatteryCharging, ShoppingBag, Tag } from 'lucide-react';
+import { Gauge, BatteryCharging, ShoppingBag, Tag, Zap, GitCommitHorizontal, ShoppingCart } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 export function FeaturedScooterShowcase() {
@@ -55,15 +55,16 @@ export function FeaturedScooterShowcase() {
               const image = PlaceHolderImages.find((img) => img.id === scooter.image.id);
               return (
                 <CarouselItem key={scooter.id} className="pl-4">
-                  <Card className="bg-white dark:bg-gray-800/50 border-none shadow-none overflow-visible">
-                    <CardContent className="p-0 relative">
-                      <div className="relative text-center pt-12 pb-24 px-8 rounded-lg overflow-hidden">
+                  <Card className="bg-transparent border-none shadow-none overflow-visible">
+                    <CardContent className="p-0 relative text-center">
+                      
+                      <div className="relative text-center pt-12 pb-12 px-8 rounded-lg overflow-hidden">
                         <div className="absolute inset-0 flex items-center justify-center">
-                          <h2 className="text-[14rem] font-black text-gray-100 dark:text-gray-800 uppercase leading-none opacity-50 select-none">
+                          <h2 className="text-[10rem] md:text-[14rem] font-black text-gray-100 dark:text-gray-800 uppercase leading-none opacity-50 select-none">
                             {scooter.name.split(' ')[0]}
                           </h2>
                         </div>
-                        <div className="relative z-10 w-full aspect-video max-w-2xl mx-auto">
+                        <div className="relative z-10 w-full aspect-[16/9] max-w-3xl mx-auto">
                           {image && (
                             <Image
                               src={image.imageUrl}
@@ -77,35 +78,33 @@ export function FeaturedScooterShowcase() {
                         </div>
                       </div>
 
-                      <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-gray-200 dark:bg-gray-700 rounded-lg overflow-hidden -mt-16 relative z-20 shadow-lg">
-                         <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
-                            <Gauge className="h-7 w-7 text-primary mb-2" />
-                            <p className="font-bold text-xl">{scooter.specifications.topSpeed}</p>
-                            <p className="text-xs text-muted-foreground">Tốc độ tối đa</p>
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-8 px-4 mt-8">
+                         <div className="flex flex-col items-center justify-start text-center">
+                            <p className="text-sm text-muted-foreground">Tốc độ tối đa</p>
+                            <p className="font-semibold text-lg mt-1">{scooter.specifications.topSpeed}</p>
                         </div>
-                         <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
-                            <BatteryCharging className="h-7 w-7 text-primary mb-2" />
-                            <p className="font-bold text-xl">{scooter.specifications.range}</p>
-                            <p className="text-xs text-muted-foreground">Quãng đường</p>
+                         <div className="flex flex-col items-center justify-start text-center">
+                            <p className="text-sm text-muted-foreground">Quãng đường</p>
+                            <p className="font-semibold text-lg mt-1">{scooter.specifications.range}</p>
                         </div>
-                         <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
-                            <ShoppingBag className="h-7 w-7 text-primary mb-2" />
-                            <p className="font-bold text-xl">{scooter.specifications.trunkCapacity}</p>
-                            <p className="text-xs text-muted-foreground">Dung tích cốp</p>
+                         <div className="flex flex-col items-center justify-start text-center">
+                            <p className="text-sm text-muted-foreground">Dung tích cốp</p>
+                            <p className="font-semibold text-lg mt-1">{scooter.specifications.trunkCapacity}</p>
                         </div>
-                         <div className="bg-white dark:bg-gray-800 p-4 flex flex-col items-center justify-center text-center">
-                            <Tag className="h-7 w-7 text-primary mb-2" />
-                            <p className="font-bold text-xl">
+                         <div className="flex flex-col items-center justify-start text-center">
+                            <p className="text-sm text-muted-foreground">Giá từ</p>
+                            <p className="font-semibold text-lg mt-1">
                                 {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(scooter.price)}
                             </p>
-                            <p className="text-xs text-muted-foreground">Giá khởi điểm</p>
                         </div>
                       </div>
                       
-                      <div className="mt-8 flex justify-center gap-4">
-                        <Button size="lg" className="w-48">Mua Ngay</Button>
-                        <Button size="lg" variant="outline" className="w-48" asChild>
-                            <Link href={`/e-scooters/${scooter.slug}`}>Xem Chi Tiết</Link>
+                      <div className="mt-12 flex justify-center gap-4">
+                        <Button size="lg" className="w-48 text-base bg-primary text-primary-foreground hover:bg-background hover:text-primary border-2 border-primary transition-colors duration-300">
+                          MUA XE
+                        </Button>
+                        <Button size="lg" variant="outline" className="w-48 text-base border-2 border-primary text-primary bg-background hover:bg-primary hover:text-primary-foreground transition-colors duration-300" asChild>
+                            <Link href={`/e-scooters/${scooter.slug}`}>XEM CHI TIẾT</Link>
                         </Button>
                       </div>
 
@@ -118,12 +117,12 @@ export function FeaturedScooterShowcase() {
           <CarouselPrevious className="left-[-1rem] md:left-[-2.5rem]" />
           <CarouselNext className="right-[-1rem] md:right-[-2.5rem]" />
         </Carousel>
-        <div className="py-2 mt-4 flex justify-center">
+        <div className="py-2 mt-8 flex justify-center">
             {scrollSnaps.map((_, index) => (
                 <button
                     key={index}
                     onClick={() => scrollTo(index)}
-                    className={`h-2 w-2 rounded-full mx-1 transition-colors ${index === current ? 'bg-primary' : 'bg-gray-300'}`}
+                    className={`h-2 w-2 rounded-full mx-1.5 transition-all duration-300 ${index === current ? 'bg-primary scale-125' : 'bg-gray-300'}`}
                     aria-label={`Go to slide ${index + 1}`}
                 />
             ))}
