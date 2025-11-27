@@ -29,7 +29,7 @@ const heroSlides = [
         imageHint: 'e-scooter revolution'
     },
     headline: 'ZGOO & FLAZZ - GREEN REVOLUTION',
-    subheadline: 'The new generation of smart e-scooters. Stylish, Durable, Powerful.',
+    subheadline: '',
     buttonText: 'Explore ZGOO',
     buttonLink: '/e-scooters/zgoo',
   },
