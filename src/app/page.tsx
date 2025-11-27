@@ -168,22 +168,6 @@ export default function Home() {
 
       {/* Introduction Section */}
       <section id="introduction" className="py-24" data-ai-hint="company introduction">
-        <div className="container mx-auto px-4 flex justify-center">
-          <div className="max-w-xl text-center">
-            <h2 className="text-4xl font-headline font-bold text-foreground">
-              Intense Vietnamese Spirit
-            </h2>
-            <p className="mt-6 text-lg text-muted-foreground">
-              At Electron Motors, we are driven by a singular vision: to accelerate the world's transition to sustainable energy. We believe that electric vehicles can be more than just transportation; they can be a source of inspiration, a statement of progress, and a testament to the power of human ingenuity.
-            </p>
-            <p className="mt-4 text-lg text-muted-foreground">
-              Our commitment to innovation is embedded in every vehicle we design, from the sleek lines of the Aura to the rugged capability of the Nebula. We merge cutting-edge technology with timeless design to create cars that are not only thrilling to drive but also a joy to own.
-            </p>
-            <Button asChild variant="link" className="mt-6 text-lg p-0 h-auto">
-              <Link href="/about">Learn More <ArrowRight className="ml-2 h-5 w-5"/></Link>
-            </Button>
-          </div>
-        </div>
       </section>
 
       <WhyChooseUsSection />
