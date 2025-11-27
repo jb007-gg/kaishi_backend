@@ -45,6 +45,13 @@ service cloud.firestore {
     }
 
     /**
+     * Checks if the authenticated user is the designated admin.
+     */
+     function isAdmin() {
+       return isSignedIn() && request.auth.token.email == 'admin@kaishi.vn';
+     }
+
+    /**
      * Checks if the authenticated user's UID matches the provided userId.
      * This is the primary function for enforcing document ownership.
      */
@@ -63,51 +70,42 @@ service cloud.firestore {
     /**
      * @description Publicly readable vehicle catalog. Writes are disabled for clients.
      * @path /vehicles/{vehicleId}
-     * @allow (get) Any user, signed in or not, can read vehicle details.
-     * @deny (create) A signed-in user attempts to create a new vehicle.
-     * @principle Public catalog data should be readable by all, but writable only by a trusted backend.
      */
     match /vehicles/{vehicleId} {
       allow get, list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow write: if false;
     }
 
     /**
      * @description Publicly readable list of optional vehicle features. Writes are disabled for clients.
      * @path /features/{featureId}
-     * @allow (get) Any user, signed in or not, can read feature details.
-     * @deny (create) A signed-in user attempts to add a new feature.
-     * @principle Public catalog data should be readable by all, but writable only by a trusted backend.
      */
     match /features/{featureId} {
       allow get, list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow write: if false;
     }
 
     /**
      * @description Publicly readable list of locations for test drives. Writes are disabled for clients.
      * @path /locations/{locationId}
-     * @allow (get) Any user, signed in or not, can read location details.
-     * @deny (create) A signed-in user attempts to add a new location.
-     * @principle Public catalog data should be readable by all, but writable only by a trusted backend.
      */
     match /locations/{locationId} {
       allow get, list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow write: if false;
+    }
+
+    /**
+     * @description News articles. Publicly readable, but only writable by admins.
+     * @path /news/{articleId}
+     */
+    match /news/{articleId} {
+      allow get, list: if true;
+      allow write: if isAdmin();
     }
 
     /**
      * @description A user can manage their own configurations but not those of others.
      * @path /users/{userId}/vehicle_configurations/{vehicleConfigurationId}
-     * @allow (create) auth.uid=='user1' creates a document at /users/user1/vehicle_configurations/config123.
-     * @deny (get) auth.uid=='user2' tries to read from /users/user1/vehicle_configurations/config123.
-     * @principle Enforces strict user ownership within a user's own data tree. Validates relational integrity by ensuring the document's `userId` field matches the path.
      */
     match /users/{userId}/vehicle_configurations/{vehicleConfigurationId} {
       allow get, list: if isOwner(userId);
@@ -119,9 +117,6 @@ service cloud.firestore {
     /**
      * @description A user can manage their own test drive appointments but not those of others.
      * @path /users/{userId}/test_drive_appointments/{testDriveAppointmentId}
-     * @allow (create) auth.uid=='user1' creates a document at /users/user1/test_drive_appointments/appt123.
-     * @deny (get) auth.uid=='user2' tries to read from /users/user1/test_drive_appointments/appt123.
-     * @principle Enforces strict user ownership within a user's own data tree. Validates relational integrity by ensuring the document's `userId` field matches the path.
      */
     match /users/{userId}/test_drive_appointments/{testDriveAppointmentId} {
       allow get, list: if isOwner(userId);
