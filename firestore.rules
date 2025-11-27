@@ -1,0 +1,133 @@
+/**
+ * This ruleset enforces a hybrid security model designed for a vehicle e-commerce platform.
+ * It provides public, read-only access to catalog data while enforcing strict user ownership
+ * for personal data like vehicle configurations and test drive appointments.
+ *
+ * Core Philosophy:
+ * The security model is "Public Read for Catalog, Private Write for Users." This means that
+ * collections containing general product information (vehicles, features, locations) are
+ * readable by anyone to facilitate browsing, but cannot be modified from the client-side.
+ * All user-specific data is strictly segregated and protected.
+ *
+ * Data Structure:
+ * The data is organized into two main categories:
+ * 1. Top-level public collections: `/vehicles`, `/features`, and `/locations`.
+ * 2. User-specific subcollections: `/users/{userId}/vehicle_configurations` and
+ *    `/users/{userId}/test_drive_appointments`. This structure ensures that a user's
+ *    private data is grouped under their unique ID, enabling simple and secure path-based
+ *    authorization.
+ *
+ * Key Security Decisions:
+ * - Admin-Only Writes on Public Data: Writes to the public catalog collections are disabled
+ *   for all clients. It is assumed these collections are populated and managed by a trusted
+ *   backend service or admin panel, which would use Admin SDKs that bypass these rules.
+ * - Strict Ownership: A user can only access data located under their own `/users/{userId}`
+ *   path. They cannot read, write, or even know about the existence of data belonging
+ *   to other users.
+ * - No User Listing: The rules explicitly prevent the listing of documents in the `/users`
+ *   collection to protect user privacy and prevent data scraping.
+ * - Authorization-Critical Fields: For documents within a user's subcollection, the rules
+ *   mandate the presence of a `userId` field in the document data itself. This field must
+ *   match the `userId` from the path, ensuring relational integrity and preventing data
+ *   from being misplaced or mis-attributed.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for improved readability and reusability.
+
+    /**
+     * Checks if a user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Checks if the authenticated user's UID matches the provided userId.
+     * This is the primary function for enforcing document ownership.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks for ownership on an existing document. Used for safe updates and deletes.
+     * It prevents modifying or deleting a document that doesn't exist.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Publicly readable vehicle catalog. Writes are disabled for clients.
+     * @path /vehicles/{vehicleId}
+     * @allow (get) Any user, signed in or not, can read vehicle details.
+     * @deny (create) A signed-in user attempts to create a new vehicle.
+     * @principle Public catalog data should be readable by all, but writable only by a trusted backend.
+     */
+    match /vehicles/{vehicleId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Publicly readable list of optional vehicle features. Writes are disabled for clients.
+     * @path /features/{featureId}
+     * @allow (get) Any user, signed in or not, can read feature details.
+     * @deny (create) A signed-in user attempts to add a new feature.
+     * @principle Public catalog data should be readable by all, but writable only by a trusted backend.
+     */
+    match /features/{featureId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Publicly readable list of locations for test drives. Writes are disabled for clients.
+     * @path /locations/{locationId}
+     * @allow (get) Any user, signed in or not, can read location details.
+     * @deny (create) A signed-in user attempts to add a new location.
+     * @principle Public catalog data should be readable by all, but writable only by a trusted backend.
+     */
+    match /locations/{locationId} {
+      allow get, list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description A user can manage their own configurations but not those of others.
+     * @path /users/{userId}/vehicle_configurations/{vehicleConfigurationId}
+     * @allow (create) auth.uid=='user1' creates a document at /users/user1/vehicle_configurations/config123.
+     * @deny (get) auth.uid=='user2' tries to read from /users/user1/vehicle_configurations/config123.
+     * @principle Enforces strict user ownership within a user's own data tree. Validates relational integrity by ensuring the document's `userId` field matches the path.
+     */
+    match /users/{userId}/vehicle_configurations/{vehicleConfigurationId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description A user can manage their own test drive appointments but not those of others.
+     * @path /users/{userId}/test_drive_appointments/{testDriveAppointmentId}
+     * @allow (create) auth.uid=='user1' creates a document at /users/user1/test_drive_appointments/appt123.
+     * @deny (get) auth.uid=='user2' tries to read from /users/user1/test_drive_appointments/appt123.
+     * @principle Enforces strict user ownership within a user's own data tree. Validates relational integrity by ensuring the document's `userId` field matches the path.
+     */
+    match /users/{userId}/test_drive_appointments/{testDriveAppointmentId} {
+      allow get, list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+  }
+}

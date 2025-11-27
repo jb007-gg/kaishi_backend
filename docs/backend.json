@@ -1,0 +1,303 @@
+{
+  "entities": {
+    "Vehicle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Vehicle",
+      "type": "object",
+      "description": "Represents an electric vehicle available for sale.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the vehicle."
+        },
+        "model": {
+          "type": "string",
+          "description": "The model name of the vehicle."
+        },
+        "year": {
+          "type": "number",
+          "description": "The manufacturing year of the vehicle."
+        },
+        "price": {
+          "type": "number",
+          "description": "The base price of the vehicle."
+        },
+        "range": {
+          "type": "number",
+          "description": "The estimated driving range of the vehicle on a full charge."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the vehicle's primary image.",
+          "format": "uri"
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed description of the vehicle's features and specifications."
+        },
+        "batteryCapacity": {
+          "type": "number",
+          "description": "The capacity of the vehicle's battery in kWh."
+        },
+        "motorType": {
+          "type": "string",
+          "description": "Type of motor used in the vehicle (e.g., AC induction, Permanent magnet synchronous)."
+        }
+      },
+      "required": [
+        "id",
+        "model",
+        "year",
+        "price",
+        "range",
+        "imageUrl",
+        "description",
+        "batteryCapacity",
+        "motorType"
+      ]
+    },
+    "VehicleConfiguration": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "VehicleConfiguration",
+      "type": "object",
+      "description": "Represents a user's custom configuration of a vehicle.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the vehicle configuration."
+        },
+        "vehicleId": {
+          "type": "string",
+          "description": "Reference to the Vehicle being configured. (Relationship: Vehicle 1:N VehicleConfiguration)"
+        },
+        "color": {
+          "type": "string",
+          "description": "The selected color for the vehicle."
+        },
+        "featureIds": {
+          "type": "array",
+          "description": "References to Features selected for the vehicle. (Relationship: Feature N:N VehicleConfiguration)",
+          "items": {
+            "type": "string"
+          }
+        },
+        "finalPrice": {
+          "type": "number",
+          "description": "The final calculated price of the vehicle with the selected configurations."
+        }
+      },
+      "required": [
+        "id",
+        "vehicleId",
+        "color",
+        "featureIds",
+        "finalPrice"
+      ]
+    },
+    "Feature": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Feature",
+      "type": "object",
+      "description": "Represents a customizable feature for a vehicle.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the feature."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the feature (e.g., 'Premium Sound System', 'Autopilot')."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the feature."
+        },
+        "price": {
+          "type": "number",
+          "description": "The additional cost of the feature."
+        },
+        "isStandard": {
+          "type": "boolean",
+          "description": "Indicates if the feature is included as standard."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "price",
+        "isStandard"
+      ]
+    },
+    "TestDriveAppointment": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TestDriveAppointment",
+      "type": "object",
+      "description": "Represents a scheduled test drive appointment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the appointment."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who scheduled the appointment. (Relationship: User 1:N TestDriveAppointment)"
+        },
+        "vehicleId": {
+          "type": "string",
+          "description": "Reference to the Vehicle for the test drive. (Relationship: Vehicle 1:N TestDriveAppointment)"
+        },
+        "locationId": {
+          "type": "string",
+          "description": "Reference to the Location where the test drive will take place. (Relationship: Location 1:N TestDriveAppointment)"
+        },
+        "appointmentTime": {
+          "type": "string",
+          "description": "Date and time of the test drive appointment.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "vehicleId",
+        "locationId",
+        "appointmentTime"
+      ]
+    },
+    "Location": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Location",
+      "type": "object",
+      "description": "Represents a location where test drives can be scheduled.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the location."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the location (e.g., 'Electron Motors - Downtown')."
+        },
+        "address": {
+          "type": "string",
+          "description": "The physical address of the location."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Latitude coordinate of the location."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Longitude coordinate of the location."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "address",
+        "latitude",
+        "longitude"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/vehicles/{vehicleId}",
+        "definition": {
+          "entityName": "Vehicle",
+          "schema": {
+            "$ref": "#/backend/entities/Vehicle"
+          },
+          "description": "Stores details of electric vehicles available for sale.",
+          "params": [
+            {
+              "name": "vehicleId",
+              "description": "Unique identifier for the vehicle."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/vehicle_configurations/{vehicleConfigurationId}",
+        "definition": {
+          "entityName": "VehicleConfiguration",
+          "schema": {
+            "$ref": "#/backend/entities/VehicleConfiguration"
+          },
+          "description": "Stores user's custom vehicle configurations. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user."
+            },
+            {
+              "name": "vehicleConfigurationId",
+              "description": "Unique identifier for the vehicle configuration."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/features/{featureId}",
+        "definition": {
+          "entityName": "Feature",
+          "schema": {
+            "$ref": "#/backend/entities/Feature"
+          },
+          "description": "Stores customizable features for vehicles.",
+          "params": [
+            {
+              "name": "featureId",
+              "description": "Unique identifier for the feature."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/test_drive_appointments/{testDriveAppointmentId}",
+        "definition": {
+          "entityName": "TestDriveAppointment",
+          "schema": {
+            "$ref": "#/backend/entities/TestDriveAppointment"
+          },
+          "description": "Stores test drive appointments scheduled by users. Includes denormalized 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "Unique identifier for the user."
+            },
+            {
+              "name": "testDriveAppointmentId",
+              "description": "Unique identifier for the test drive appointment."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/locations/{locationId}",
+        "definition": {
+          "entityName": "Location",
+          "schema": {
+            "$ref": "#/backend/entities/Location"
+          },
+          "description": "Stores locations where test drives can be scheduled.",
+          "params": [
+            {
+              "name": "locationId",
+              "description": "Unique identifier for the location."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to support an e-commerce platform for electric vehicles, focusing on vehicle listings, configurations, test drive scheduling, and location management. The design prioritizes authorization independence and efficient querying.  Authorization independence is achieved by denormalizing ownership and membership data where needed, avoiding `get()` calls in security rules. This ensures atomic operations and easier debugging.\n\n1.  **Vehicles Collection:** Stores the details of each vehicle.  No specific ownership or authorization is required here, assuming these are managed by the application.\n2.  **Users Collection:** Stores user-related data, including test drive appointments. The `test_drive_appointments` subcollection ensures path-based ownership and simplifies security rules.\n3.  **Locations Collection:** Stores the location data for test drives.  No specific ownership is required here, assuming these are managed by the application.\n\nThis structure supports the required QAPs (Query-based Access Patterns) as follows:\n\n*   **Secure Listings:** Vehicles are publicly accessible, and listing does not depend on user roles.\n*   **Ownership of Test Drive Appointments:**  Test drive appointments are stored within the user document, enabling easy filtering of appointments owned by a specific user. Path-based ownership (`/users/{userId}/test_drive_appointments/{testDriveAppointmentId}`) simplifies security rules and ensures only the user can access/modify their appointments.\n\nDenormalization is applied to the `TestDriveAppointment` documents by storing the `userId` directly within the document. This eliminates the need for `get()` calls to the parent `user` document during authorization, thus ensuring authorization independence."
+  }
+}
