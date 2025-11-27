@@ -19,6 +19,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { FeaturedScooterShowcase } from '@/components/vehicles/FeaturedScooterShowcase';
+import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 
 
 const heroSlides = [
@@ -163,6 +164,9 @@ export default function Home() {
 
       {/* Featured E-Scooter Showcase */}
       <FeaturedScooterShowcase />
+
+      {/* Best Seller Section */}
+      <BestSellerSection />
 
       {/* Introduction Section */}
       <section id="introduction" className="py-24" data-ai-hint="company introduction">
