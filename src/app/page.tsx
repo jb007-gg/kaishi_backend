@@ -23,24 +23,39 @@ import { FeaturedScooterShowcase } from '@/components/vehicles/FeaturedScooterSh
 const heroSlides = [
   {
     id: 1,
-    image: PlaceHolderImages.find((img) => img.id === 'scooter-hero-1'),
-    headline: 'LÁI THỬ XE MÁY ĐIỆN',
-    subheadline: 'TẠI NHÀ',
+    image: {
+        imageUrl: '/images/banner/zgoo_flazz_d.webp',
+        description: 'Zgoo and Flazz e-scooters',
+        imageHint: 'e-scooter revolution'
+    },
+    headline: 'ZGOO & FLAZZ - GREEN REVOLUTION',
+    subheadline: 'The new generation of smart e-scooters. Stylish, Durable, Powerful.',
+    buttonText: 'Explore ZGOO',
     buttonLink: '/e-scooters/zgoo',
   },
   {
     id: 2,
-    image: PlaceHolderImages.find((img) => img.id === 'scooter-hero-2'),
-    headline: 'URBAN FREEDOM',
-    subheadline: 'Navigate your city with style, agility, and zero emissions.',
-    buttonLink: '/e-scooters/zgoo',
+    image: {
+        imageUrl: '/images/banner/kv-28_10.webp',
+        description: 'Special promotion banner',
+        imageHint: 'e-scooter promotion'
+    },
+    headline: 'SPECIAL OFFERS THIS MONTH',
+    subheadline: 'Get up to 50% registration fee support when ordering today.',
+    buttonText: 'View Promotions',
+    buttonLink: '#',
   },
   {
     id: 3,
-    image: PlaceHolderImages.find((img) => img.id === 'scooter-hero-3'),
-    headline: 'POWER IN YOUR HANDS',
-    subheadline: 'Experience smart features and a powerful, silent ride.',
-    buttonLink: '/e-scooters/zgoo',
+    image: {
+        imageUrl: '/images/banner/banner_2_d.webp',
+        description: 'Person riding an e-scooter in a city',
+        imageHint: 'e-scooter lifestyle'
+    },
+    headline: 'DRIVE THE FUTURE',
+    subheadline: 'Experience the smooth, silent, and eco-friendly ride.',
+    buttonText: 'Book Test Drive',
+    buttonLink: '/test-drive',
   },
 ];
 
@@ -94,7 +109,7 @@ export default function Home() {
                         className="mt-8"
                         asChild
                       >
-                        <Link href={slide.buttonLink || '#'}>Khám Phá Ngay</Link>
+                        <Link href={slide.buttonLink || '#'}>{slide.buttonText}</Link>
                       </Button>
                     </motion.div>
                   </div>
