@@ -2,14 +2,14 @@
 'use client';
 
 import { useState } from 'react';
-import { notFound, useSearchParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { scooters } from '@/lib/data';
-import type { Scooter } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
+import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
 
 export default function ScooterDetailPage({ params }: { params: { slug: string } }) {
   const scooter = scooters.find((s) => s.slug === params.slug);
@@ -21,8 +21,6 @@ export default function ScooterDetailPage({ params }: { params: { slug: string }
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
 
   const mainImage = PlaceHolderImages.find((img) => img.id === scooter.image.id);
-
-  const scooterNameParts = scooter.name.split(' ');
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
@@ -104,8 +102,8 @@ export default function ScooterDetailPage({ params }: { params: { slug: string }
           </div>
         </div>
       </div>
+      <ProductHighlightsSection />
       <BestSellerSection />
     </div>
   );
 }
-
