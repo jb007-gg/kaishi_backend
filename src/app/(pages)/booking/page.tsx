@@ -44,7 +44,7 @@ function ScooterSelector({
                   alt={scooter.name}
                   fill
                   sizes="80px"
-                  className="object-contain"
+                  className="object-cover"
                 />
               </div>
             )}
@@ -164,7 +164,7 @@ export default function BookingPage() {
                 width={1000}
                 height={1000}
                 priority
-                className="object-contain w-full h-auto"
+                className="object-cover w-full h-auto"
             />
             )}
         </div>

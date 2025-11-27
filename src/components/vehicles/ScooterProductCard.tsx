@@ -54,7 +54,7 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
                         src={placeholder.imageUrl}
                         alt={img.alt}
                         fill
-                        className="object-contain"
+                        className="object-cover"
                         sizes="(max-width: 768px) 100vw, 33vw"
                         data-ai-hint={placeholder.imageHint}
                       />

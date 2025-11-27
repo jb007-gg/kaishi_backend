@@ -54,7 +54,7 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
                   width={1000}
                   height={1000}
                   priority
-                  className="object-contain w-full h-auto"
+                  className="object-cover w-full h-auto"
                   data-ai-hint={mainImage.imageHint}
                 />
               )}
