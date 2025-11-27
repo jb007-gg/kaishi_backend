@@ -59,6 +59,12 @@
       "description": "Compact and modern interior of the Electron Pulse",
       "imageUrl": "https://images.unsplash.com/photo-1597386601945-8980df52c3dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxjYXIlMjBkYXNoYm9hcmR8ZW58MHx8fHwxNzY0MjA4NDM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "car dashboard"
+    },
+    {
+      "id": "e-scooter-promo",
+      "description": "A modern, sleek e-scooter parked in a stylish urban setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1703754191766-851293c170bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlc2Nvb3RlciUyMHVyYmFufGVufDB8fHx8MTc2NDIwODk0NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "escooter urban"
     }
   ]
 }

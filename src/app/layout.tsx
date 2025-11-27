@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { PromotionalPopup } from '@/components/promotional/PromotionalPopup';
 
 export const metadata: Metadata = {
   title: {
@@ -41,9 +42,8 @@ export default function RootLayout({
         <main className="flex-grow">{children}</main>
         <Footer />
         <Toaster />
+        <PromotionalPopup />
       </body>
     </html>
   );
 }
-
-    
