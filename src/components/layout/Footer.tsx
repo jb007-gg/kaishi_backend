@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Car, Twitter, Facebook, Instagram } from 'lucide-react';
 
@@ -9,7 +10,7 @@ export function Footer() {
           <div className="col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-4">
               <Car className="h-6 w-6 text-primary" />
-              <span className="font-bold font-headline text-lg">Electron Motors</span>
+              <span className="font-bold font-headline text-lg">Electron</span>
             </Link>
             <p className="text-muted-foreground text-sm">
               Driving the future, sustainably.
@@ -56,3 +57,5 @@ export function Footer() {
     </footer>
   );
 }
+
+    

@@ -1,3 +1,4 @@
+
 import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
@@ -35,7 +36,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className={cn('font-body antialiased min-h-screen flex flex-col')}>
+      <body className={cn('font-body antialiased flex flex-col min-h-screen')}>
         <Header />
         <main className="flex-grow">{children}</main>
         <Footer />
@@ -44,3 +45,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+    
