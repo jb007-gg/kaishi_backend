@@ -38,7 +38,7 @@ export function ProductHighlightsSection() {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* Left Column */}
-          <div className="md:col-span-4 lg:col-span-3 md:text-right space-y-12">
+          <div className="md:col-span-4 lg:col-span-3 text-left md:text-right space-y-12">
             {features.left.map((feature) => (
               <div
                 key={feature.title}
