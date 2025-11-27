@@ -1,17 +1,9 @@
 
-'use client';
-
-import { useState } from 'react';
 import { notFound } from 'next/navigation';
-import Image from 'next/image';
 import { scooters } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Button } from '@/components/ui/button';
-import { cn } from '@/lib/utils';
-import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
-import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
-import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
+import { ScooterDetailView } from '@/components/vehicles/ScooterDetailView';
 
+// This is now a Server Component
 export default function ScooterDetailPage({ params }: { params: { slug: string } }) {
   const scooter = scooters.find((s) => s.slug === params.slug);
   
@@ -19,93 +11,6 @@ export default function ScooterDetailPage({ params }: { params: { slug: string }
     notFound();
   }
 
-  const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
-
-  const mainImage = PlaceHolderImages.find((img) => img.id === scooter.image.id);
-
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
-      <div className="container mx-auto px-4 py-8 relative">
-        <div className="relative flex flex-col items-center justify-center pt-16 pb-20">
-          
-          {/* Background Text */}
-          <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
-            <h1 className="text-[15vw] lg:text-[18vw] font-black text-gray-100 dark:text-gray-800 uppercase leading-none select-none tracking-wider">
-              {scooter.name}
-            </h1>
-          </div>
-          
-          <div className="relative z-10 grid grid-cols-12 gap-8 w-full items-center">
-            {/* Left Specs */}
-            <div className="col-span-12 lg:col-span-3 space-y-10 text-center lg:text-left">
-              <div>
-                <p className="text-4xl font-light">{scooter.specifications.topSpeed}</p>
-                <p className="text-sm text-muted-foreground mt-1">Tốc độ tối đa</p>
-              </div>
-              <div>
-                <p className="text-4xl font-light">{scooter.specifications.range}</p>
-                <p className="text-sm text-muted-foreground mt-1">Quãng đường đi được 1 lần sạc</p>
-              </div>
-              <div>
-                <p className="text-4xl font-light">{scooter.specifications.trunkCapacity}</p>
-                <p className="text-sm text-muted-foreground mt-1">Độ rộng cốp</p>
-              </div>
-            </div>
-
-            {/* Center Image */}
-            <div className="col-span-12 lg:col-span-6">
-              {mainImage && (
-                <Image
-                  src={mainImage.imageUrl}
-                  alt={`${scooter.name} in ${selectedColor.name}`}
-                  width={1000}
-                  height={1000}
-                  priority
-                  className="object-contain w-full h-auto"
-                  data-ai-hint={mainImage.imageHint}
-                />
-              )}
-            </div>
-
-            {/* Right Pricing & Color */}
-            <div className="col-span-12 lg:col-span-3 space-y-10 text-center lg:text-left">
-              <div>
-                  <p className="text-lg font-semibold">Giá niêm yết: {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(scooter.price)}</p>
-                  <p className="text-xs text-muted-foreground mt-1">(Đã gồm VAT, 1 pin 1.2kWh, 1 bộ sạc)</p>
-              </div>
-              
-              <div>
-                <div className="flex justify-center lg:justify-start items-center gap-4">
-                  {scooter.colors.map(color => (
-                    <button
-                      key={color.name}
-                      title={color.name}
-                      onClick={() => setSelectedColor(color)}
-                      className={cn(
-                        'h-8 w-8 rounded-full border-2 transition-all',
-                        selectedColor.name === color.name
-                          ? 'border-primary ring-2 ring-primary/50'
-                          : 'border-gray-300 hover:border-gray-400'
-                      )}
-                      style={{ backgroundColor: color.hex }}
-                      aria-label={`Select ${color.name} color`}
-                    />
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div className="mt-16 text-center">
-            <Button size="lg" className="px-10 py-6 text-base">
-                ĐẶT CỌC NGAY
-            </Button>
-          </div>
-        </div>
-      </div>
-      <ProductHighlightsSection />
-      <ProductSpecsSection specs={scooter.detailedSpecs} />
-      <BestSellerSection />
-    </div>
-  );
+  // We find the scooter on the server and pass it to the client component.
+  return <ScooterDetailView scooter={scooter} />;
 }
