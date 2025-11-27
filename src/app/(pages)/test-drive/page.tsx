@@ -36,17 +36,17 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const formSchema = z.object({
   fullName: z.string().min(2, {
-    message: 'Full name must be at least 2 characters.',
+    message: 'Họ và tên phải có ít nhất 2 ký tự.',
   }),
   email: z.string().email({
-    message: 'Please enter a valid email address.',
+    message: 'Vui lòng nhập một địa chỉ email hợp lệ.',
   }),
   phone: z.string().optional(),
   vehicle: z.string({
-    required_error: 'Please select a vehicle to test drive.',
+    required_error: 'Vui lòng chọn một chiếc xe để lái thử.',
   }),
   date: z.date({
-    required_error: 'A date for your test drive is required.',
+    required_error: 'Yêu cầu có ngày lái thử.',
   }),
 });
 
@@ -65,10 +65,10 @@ export default function TestDrivePage() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: 'Test Drive Scheduled!',
-      description: `We've received your request to test drive the ${
+      title: 'Lịch Lái Thử Đã Được Hẹn!',
+      description: `Chúng tôi đã nhận được yêu cầu lái thử xe ${
         vehicles.find((v) => v.id === values.vehicle)?.name
-      } on ${format(values.date, 'PPP')}. We'll be in touch shortly.`,
+      } vào ngày ${format(values.date, 'PPP')}. Chúng tôi sẽ liên hệ lại sớm.`,
     });
     form.reset();
   }
@@ -77,17 +77,16 @@ export default function TestDrivePage() {
     <div className="container mx-auto max-w-4xl px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-headline font-bold">
-          Schedule a Test Drive
+          Đăng Ký Lái Thử
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
-          The best way to experience an Electron is to get behind the wheel. Fill
-          out the form below to book your appointment.
+          Cách tốt nhất để trải nghiệm một chiếc xe điện là ngồi sau tay lái. Điền vào biểu mẫu dưới đây để đặt lịch hẹn.
         </p>
       </div>
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>Your Information</CardTitle>
+          <CardTitle>Thông Tin Của Bạn</CardTitle>
         </CardHeader>
         <CardContent>
           <Form {...form}>
@@ -97,9 +96,9 @@ export default function TestDrivePage() {
                 name="fullName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Full Name</FormLabel>
+                    <FormLabel>Họ và Tên</FormLabel>
                     <FormControl>
-                      <Input placeholder="Jane Doe" {...field} />
+                      <Input placeholder="Nguyễn Văn A" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -113,7 +112,7 @@ export default function TestDrivePage() {
                     <FormItem>
                       <FormLabel>Email</FormLabel>
                       <FormControl>
-                        <Input placeholder="jane.doe@example.com" {...field} />
+                        <Input placeholder="nguyenvana@example.com" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -124,9 +123,9 @@ export default function TestDrivePage() {
                   name="phone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Phone Number (Optional)</FormLabel>
+                      <FormLabel>Số Điện Thoại (Tùy chọn)</FormLabel>
                       <FormControl>
-                        <Input placeholder="(555) 123-4567" {...field} />
+                        <Input placeholder="(+84) 123-456-789" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -139,14 +138,14 @@ export default function TestDrivePage() {
                   name="vehicle"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Preferred Vehicle</FormLabel>
+                      <FormLabel>Xe Ưa Thích</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Select a model" />
+                            <SelectValue placeholder="Chọn một mẫu xe" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -166,7 +165,7 @@ export default function TestDrivePage() {
                   name="date"
                   render={({ field }) => (
                     <FormItem className="flex flex-col">
-                      <FormLabel>Preferred Date</FormLabel>
+                      <FormLabel>Ngày Ưa Thích</FormLabel>
                       <Popover>
                         <PopoverTrigger asChild>
                           <FormControl>
@@ -180,7 +179,7 @@ export default function TestDrivePage() {
                               {field.value ? (
                                 format(field.value, 'PPP')
                               ) : (
-                                <span>Pick a date</span>
+                                <span>Chọn một ngày</span>
                               )}
                               <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                             </Button>
@@ -204,7 +203,7 @@ export default function TestDrivePage() {
                 />
               </div>
               <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90">
-                Submit Request
+                Gửi Yêu Cầu
               </Button>
             </form>
           </Form>

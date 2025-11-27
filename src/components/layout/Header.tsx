@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -10,11 +9,11 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from '@/components/ui/s
 import { cn } from '@/lib/utils';
 
 const navLinks = [
-  { href: '/#introduction', label: 'Introduction' },
-  { href: '/e-scooters/zgoo', label: 'E-Scooters' },
-  { href: '#', label: 'Accessories' },
-  { href: '#', label: 'After-sales Service' },
-  { href: '#', label: 'Battery & Charging' },
+  { href: '/#introduction', label: 'Giới thiệu' },
+  { href: '/e-scooters/zgoo', label: 'Xe máy điện' },
+  { href: '#', label: 'Phụ kiện' },
+  { href: '#', label: 'Dịch vụ hậu mãi' },
+  { href: '#', label: 'Pin & Trạm sạc' },
 ];
 
 export function Header() {
@@ -62,11 +61,11 @@ export function Header() {
            <Button variant="ghost" asChild>
                 <Link href="#">
                     <User className="mr-2" />
-                    Account
+                    Tài khoản
                 </Link>
             </Button>
             <Button asChild>
-                <Link href="/test-drive">Register for Test Drive</Link>
+                <Link href="/test-drive">Đăng ký lái thử</Link>
             </Button>
         </div>
 
@@ -113,11 +112,11 @@ export function Header() {
                         <Button variant="outline" asChild>
                             <Link href="#" onClick={() => setIsMobileMenuOpen(false)}>
                                 <User className="mr-2" />
-                                Account
+                                Tài khoản
                             </Link>
                         </Button>
                          <Button asChild>
-                            <Link href="/test-drive" onClick={() => setIsMobileMenuOpen(false)}>Register for Test Drive</Link>
+                            <Link href="/test-drive" onClick={() => setIsMobileMenuOpen(false)}>Đăng ký lái thử</Link>
                         </Button>
                     </div>
                 </div>

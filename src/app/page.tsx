@@ -24,8 +24,8 @@ const heroSlides = [
   {
     id: 1,
     image: PlaceHolderImages.find((img) => img.id === 'scooter-hero-1'),
-    headline: 'RIDE THE FUTURE',
-    subheadline: 'Effortless commuting with cutting-edge design and performance.',
+    headline: 'LÁI THỬ XE MÁY ĐIỆN',
+    subheadline: 'TẠI NHÀ',
     buttonLink: '/e-scooters/zgoo',
   },
   {
@@ -94,7 +94,7 @@ export default function Home() {
                         className="mt-8"
                         asChild
                       >
-                        <Link href={slide.buttonLink || '#'}>Discover Now</Link>
+                        <Link href={slide.buttonLink || '#'}>Khám Phá Ngay</Link>
                       </Button>
                     </motion.div>
                   </div>
