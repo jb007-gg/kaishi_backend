@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -63,7 +62,7 @@ export function Header() {
         {/* Right Actions */}
         <div className="flex items-center gap-2">
            <Button variant="ghost" asChild>
-                <Link href="#">
+                <Link href="/login">
                     <User className="mr-2" />
                     <span className="hidden sm:inline">Tài khoản</span>
                 </Link>
@@ -114,7 +113,7 @@ export function Header() {
                   <hr/>
                    <div className="flex flex-col gap-4 pt-4">
                         <Button variant="outline" asChild>
-                            <Link href="#" onClick={() => setIsMobileMenuOpen(false)}>
+                            <Link href="/login" onClick={() => setIsMobileMenuOpen(false)}>
                                 <User className="mr-2" />
                                 Tài khoản
                             </Link>
