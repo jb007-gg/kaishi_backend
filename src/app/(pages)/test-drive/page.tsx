@@ -30,7 +30,7 @@ import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
-import { vehicles } from '@/lib/data';
+import { scooters } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
@@ -67,7 +67,7 @@ export default function TestDrivePage() {
     toast({
       title: 'Lịch Lái Thử Đã Được Hẹn!',
       description: `Chúng tôi đã nhận được yêu cầu lái thử xe ${
-        vehicles.find((v) => v.id === values.vehicle)?.name
+        scooters.find((v) => v.id === values.vehicle)?.name
       } vào ngày ${format(values.date, 'PPP')}. Chúng tôi sẽ liên hệ lại sớm.`,
     });
     form.reset();
@@ -76,7 +76,7 @@ export default function TestDrivePage() {
   return (
     <div className="container mx-auto max-w-4xl px-4 py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold">
+        <h1 className="text-4xl md:text-5xl font-bold">
           Đăng Ký Lái Thử
         </h1>
         <p className="mt-4 text-lg text-muted-foreground">
@@ -149,7 +149,7 @@ export default function TestDrivePage() {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {vehicles.map((vehicle) => (
+                          {scooters.map((vehicle) => (
                             <SelectItem key={vehicle.id} value={vehicle.id}>
                               {vehicle.name}
                             </SelectItem>

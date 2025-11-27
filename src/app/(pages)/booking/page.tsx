@@ -1,222 +1,214 @@
-
 'use client';
 
-import { useState } from 'react';
-import { useSearchParams } from 'next/navigation';
-import Image from 'next/image';
-import { scooters } from '@/lib/data';
-import type { Scooter } from '@/lib/types';
-import { Step1_VehicleSelection } from '@/components/booking/Step1_VehicleSelection';
-import { Step2_CustomerInfo } from '@/components/booking/Step2_CustomerInfo';
-import { Step3_Payment } from '@/components/booking/Step3_Payment';
-import { CheckoutStepper } from '@/components/booking/CheckoutStepper';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { Calendar as CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
-import { Button }from '@/components/ui/button';
-import { PanelLeftOpen, ShoppingCart } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { format } from 'date-fns';
+import { scooters } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
-function ScooterSelector({
-  currentModel,
-  onSelectModel,
-}: {
-  currentModel: Scooter;
-  onSelectModel: (scooter: Scooter) => void;
-}) {
+const formSchema = z.object({
+  fullName: z.string().min(2, {
+    message: 'Họ và tên phải có ít nhất 2 ký tự.',
+  }),
+  email: z.string().email({
+    message: 'Vui lòng nhập một địa chỉ email hợp lệ.',
+  }),
+  phone: z.string().optional(),
+  vehicle: z.string({
+    required_error: 'Vui lòng chọn một chiếc xe để lái thử.',
+  }),
+  date: z.date({
+    required_error: 'Yêu cầu có ngày lái thử.',
+  }),
+});
+
+export default function TestDrivePage() {
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      phone: '',
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log(values);
+    toast({
+      title: 'Lịch Lái Thử Đã Được Hẹn!',
+      description: `Chúng tôi đã nhận được yêu cầu lái thử xe ${
+        scooters.find((v) => v.id === values.vehicle)?.name
+      } vào ngày ${format(values.date, 'PPP')}. Chúng tôi sẽ liên hệ lại sớm.`,
+    });
+    form.reset();
+  }
+
   return (
-    <div className="w-full h-full bg-white dark:bg-black shadow-md p-4 flex flex-col space-y-4 overflow-y-auto">
-      <h3 className="font-bold text-lg">Chọn Model</h3>
-      {scooters.map((scooter) => {
-        const image = scooter.images[0];
-        const isSelected = scooter.id === currentModel.id;
-        return (
-          <button
-            key={scooter.id}
-            onClick={() => onSelectModel(scooter)}
-            className={cn(
-              'w-full p-2 rounded-lg text-left flex items-center gap-4 transition-colors',
-              isSelected ? 'bg-primary/10' : 'hover:bg-gray-100 dark:hover:bg-gray-800'
-            )}
-          >
-            {image && (
-              <div className="w-20 h-20 relative flex-shrink-0">
-                <Image
-                  src={image.url}
-                  alt={scooter.name}
-                  fill
-                  sizes="80px"
-                  className="object-cover"
+    <div className="container mx-auto max-w-4xl px-4 py-12">
+      <div className="text-center mb-12">
+        <h1 className="text-4xl md:text-5xl font-bold">
+          Đăng Ký Lái Thử
+        </h1>
+        <p className="mt-4 text-lg text-muted-foreground">
+          Cách tốt nhất để trải nghiệm một chiếc xe điện là ngồi sau tay lái. Điền vào biểu mẫu dưới đây để đặt lịch hẹn.
+        </p>
+      </div>
+
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle>Thông Tin Của Bạn</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <FormField
+                control={form.control}
+                name="fullName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Họ và Tên</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Nguyễn Văn A" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="nguyenvana@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Số Điện Thoại (Tùy chọn)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="(+84) 123-456-789" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
                 />
               </div>
-            )}
-            <p
-              className={cn(
-                'font-semibold',
-                isSelected ? 'text-primary' : 'text-foreground'
-              )}
-            >
-              {scooter.name}
-            </p>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-
-export default function BookingPage() {
-  const searchParams = useSearchParams();
-  const initialModelSlug = searchParams.get('model') || scooters[0].slug;
-  const initialModel =
-    scooters.find((s) => s.slug === initialModelSlug) || scooters[0];
-
-  const [currentStep, setCurrentStep] = useState(1);
-  const [selectedModel, setSelectedModel] = useState<Scooter>(initialModel);
-  const [selectedColor, setSelectedColor] = useState(selectedModel.colors[0]);
-  const [customerInfo, setCustomerInfo] = useState(null);
-
-  const mainImage = selectedModel.images[0];
-
-  const handleNextFromStep1 = () => {
-    setCurrentStep(2);
-  };
-
-  const handleNextFromStep2 = (data: any) => {
-    setCustomerInfo(data);
-    setCurrentStep(3);
-  };
-
-  const handleBack = () => {
-    setCurrentStep((prev) => Math.max(1, prev - 1));
-  };
-
-  const handleSelectModel = (scooter: Scooter) => {
-    setSelectedModel(scooter);
-    setSelectedColor(scooter.colors[0]);
-  };
-
-  const renderStepContent = () => {
-    switch (currentStep) {
-      case 1:
-        return (
-          <Step1_VehicleSelection
-            selectedModel={selectedModel}
-            selectedColor={selectedColor}
-            setSelectedColor={setSelectedColor}
-            onNext={handleNextFromStep1}
-          />
-        );
-      case 2:
-        return (
-          <Step2_CustomerInfo onNext={handleNextFromStep2} onBack={handleBack} />
-        );
-      case 3:
-        if (!customerInfo) {
-          // Fallback, should not happen in normal flow
-          setCurrentStep(2);
-          return null;
-        }
-        return (
-          <Step3_Payment
-            selectedModel={selectedModel}
-            selectedColor={selectedColor}
-            customerInfo={customerInfo}
-            onBack={handleBack}
-          />
-        );
-      default:
-        return (
-          <Step1_VehicleSelection
-            selectedModel={selectedModel}
-            selectedColor={selectedColor}
-            setSelectedColor={setSelectedColor}
-            onNext={handleNextFromStep1}
-          />
-        );
-    }
-  };
-
-  return (
-    <div className="min-h-[calc(100vh-80px)] bg-gray-50 dark:bg-gray-900/50 flex flex-col lg:flex-row">
-      {/* Desktop Scooter Selector */}
-      <div className="hidden lg:block lg:w-64 h-auto flex-shrink-0">
-        <ScooterSelector
-          currentModel={selectedModel}
-          onSelectModel={handleSelectModel}
-        />
-      </div>
-
-      {/* Main Content */}
-      <div className="flex-grow relative flex flex-col items-center justify-center p-4 md:p-8">
-         <div className="absolute inset-0 flex items-center justify-center z-0">
-            <h1 className="text-[20vw] sm:text-[15vw] font-black text-gray-100 dark:text-gray-800 uppercase leading-none select-none">
-                {selectedModel.name}
-            </h1>
-        </div>
-
-        <div className="relative z-10 w-full max-w-sm md:max-w-xl lg:max-w-4xl">
-            {mainImage && (
-            <Image
-                src={mainImage.url}
-                alt={`${selectedModel.name} in ${selectedColor.name}`}
-                width={1000}
-                height={1000}
-                priority
-                className="object-cover w-full h-auto"
-            />
-            )}
-        </div>
-
-        <div className="relative z-10 grid grid-cols-3 gap-4 md:gap-8 text-center mt-8 md:mt-12 w-full max-w-sm md:max-w-4xl">
-            <div className="flex flex-col items-center gap-1">
-                <p className="text-xs md:text-sm text-muted-foreground">Tốc độ tối đa</p>
-                <p className="text-2xl md:text-4xl font-light">{selectedModel.specifications.topSpeed}</p>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-                <p className="text-xs md:text-sm text-muted-foreground">Quãng đường</p>
-                <p className="text-2xl md:text-4xl font-light">{selectedModel.specifications.range}</p>
-            </div>
-            <div className="flex flex-col items-center gap-1">
-                <p className="text-xs md:text-sm text-muted-foreground">Độ rộng cốp</p>
-                <p className="text-2xl md:text-4xl font-light">{selectedModel.specifications.trunkCapacity}</p>
-            </div>
-        </div>
-      </div>
-
-      {/* Mobile Header for Drawers */}
-      <div className="lg:hidden sticky bottom-0 z-40 bg-background/80 backdrop-blur-sm border-t p-2 flex justify-between items-center">
-        <Sheet>
-            <SheetTrigger asChild>
-                <Button variant="outline"><PanelLeftOpen className="mr-2"/> Model</Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="w-[300px] p-0">
-                <ScooterSelector currentModel={selectedModel} onSelectModel={handleSelectModel} />
-            </SheetContent>
-        </Sheet>
-        <Sheet>
-            <SheetTrigger asChild>
-                <Button><ShoppingCart className="mr-2"/> Giỏ hàng</Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-full sm:w-[450px] p-0 flex flex-col">
-                <SheetHeader className="p-4 border-b">
-                    <SheetTitle>Đặt xe</SheetTitle>
-                </SheetHeader>
-                <CheckoutStepper currentStep={currentStep} />
-                <div className="flex-grow p-6 overflow-y-auto">
-                    {renderStepContent()}
-                </div>
-            </SheetContent>
-        </Sheet>
-      </div>
-
-      {/* Desktop Right Sidebar */}
-      <div className="w-full max-w-md lg:w-[400px] bg-white dark:bg-black shadow-lg flex-col hidden lg:flex flex-shrink-0">
-        <CheckoutStepper currentStep={currentStep} />
-        <div className="flex-grow p-6 overflow-y-auto">
-            {renderStepContent()}
-        </div>
-      </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField
+                  control={form.control}
+                  name="vehicle"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Xe Ưa Thích</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Chọn một mẫu xe" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {scooters.map((vehicle) => (
+                            <SelectItem key={vehicle.id} value={vehicle.id}>
+                              {vehicle.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="date"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel>Ngày Ưa Thích</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={'outline'}
+                              className={cn(
+                                'w-full pl-3 text-left font-normal',
+                                !field.value && 'text-muted-foreground'
+                              )}
+                            >
+                              {field.value ? (
+                                format(field.value, 'PPP')
+                              ) : (
+                                <span>Chọn một ngày</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                              date < new Date() || date < new Date('1900-01-01')
+                            }
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90">
+                Gửi Yêu Cầu
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
     </div>
   );
 }

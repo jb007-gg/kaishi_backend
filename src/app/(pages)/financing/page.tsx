@@ -1,84 +1,214 @@
-import FinancingCalculator from '@/components/financing/FinancingCalculator';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle } from 'lucide-react';
+'use client';
 
-export default function FinancingPage() {
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm } from 'react-hook-form';
+import * as z from 'zod';
+import { Button } from '@/components/ui/button';
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
+import { Input } from '@/components/ui/input';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from '@/components/ui/popover';
+import { Calendar } from '@/components/ui/calendar';
+import { Calendar as CalendarIcon } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { format } from 'date-fns';
+import { scooters } from '@/lib/data';
+import { useToast } from '@/hooks/use-toast';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+const formSchema = z.object({
+  fullName: z.string().min(2, {
+    message: 'Họ và tên phải có ít nhất 2 ký tự.',
+  }),
+  email: z.string().email({
+    message: 'Vui lòng nhập một địa chỉ email hợp lệ.',
+  }),
+  phone: z.string().optional(),
+  vehicle: z.string({
+    required_error: 'Vui lòng chọn một chiếc xe để lái thử.',
+  }),
+  date: z.date({
+    required_error: 'Yêu cầu có ngày lái thử.',
+  }),
+});
+
+export default function TestDrivePage() {
+  const { toast } = useToast();
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      fullName: '',
+      email: '',
+      phone: '',
+    },
+  });
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    console.log(values);
+    toast({
+      title: 'Lịch Lái Thử Đã Được Hẹn!',
+      description: `Chúng tôi đã nhận được yêu cầu lái thử xe ${
+        scooters.find((v) => v.id === values.vehicle)?.name
+      } vào ngày ${format(values.date, 'PPP')}. Chúng tôi sẽ liên hệ lại sớm.`,
+    });
+    form.reset();
+  }
+
   return (
-    <div className="container mx-auto max-w-7xl px-4 py-12">
+    <div className="container mx-auto max-w-4xl px-4 py-12">
       <div className="text-center mb-12">
-        <h1 className="text-4xl md:text-5xl font-headline font-bold">
-          Financing Your Electron
+        <h1 className="text-4xl md:text-5xl font-bold">
+          Đăng Ký Lái Thử
         </h1>
-        <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-          We offer flexible and competitive financing options to help you get behind
-          the wheel of your new electric vehicle. Explore your options and find a
-          plan that works for you.
+        <p className="mt-4 text-lg text-muted-foreground">
+          Cách tốt nhất để trải nghiệm một chiếc xe điện là ngồi sau tay lái. Điền vào biểu mẫu dưới đây để đặt lịch hẹn.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
-        <div className="lg:col-span-3">
-          <Card className="shadow-lg">
-            <CardHeader>
-              <CardTitle>Payment Calculator</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-muted-foreground mb-6">
-                Use our calculator to estimate your monthly payment. This is an
-                estimate only and does not include taxes or fees.
-              </p>
-              <FinancingCalculator />
-            </CardContent>
-          </Card>
-        </div>
-        <div className="lg:col-span-2 space-y-8">
-          <h2 className="text-2xl font-bold font-headline lg:hidden">
-            Why Finance with Us?
-          </h2>
-          <ul className="space-y-6">
-            <li className="flex items-start gap-4">
-              <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-              <div>
-                <h3 className="font-semibold">Competitive Rates</h3>
-                <p className="text-muted-foreground text-sm">
-                  We work with a network of trusted lenders to secure the best
-                  possible rates for your loan.
-                </p>
+      <Card className="shadow-lg">
+        <CardHeader>
+          <CardTitle>Thông Tin Của Bạn</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+              <FormField
+                control={form.control}
+                name="fullName"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Họ và Tên</FormLabel>
+                    <FormControl>
+                      <Input placeholder="Nguyễn Văn A" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input placeholder="nguyenvana@example.com" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="phone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Số Điện Thoại (Tùy chọn)</FormLabel>
+                      <FormControl>
+                        <Input placeholder="(+84) 123-456-789" {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
-            </li>
-            <li className="flex items-start gap-4">
-              <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-              <div>
-                <h3 className="font-semibold">Simple Application</h3>
-                <p className="text-muted-foreground text-sm">
-                  Our online application is fast, easy, and secure. Get a decision
-                  in minutes.
-                </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <FormField
+                  control={form.control}
+                  name="vehicle"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Xe Ưa Thích</FormLabel>
+                      <Select
+                        onValueChange={field.onChange}
+                        defaultValue={field.value}
+                      >
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Chọn một mẫu xe" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {scooters.map((vehicle) => (
+                            <SelectItem key={vehicle.id} value={vehicle.id}>
+                              {vehicle.name}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+                <FormField
+                  control={form.control}
+                  name="date"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel>Ngày Ưa Thích</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant={'outline'}
+                              className={cn(
+                                'w-full pl-3 text-left font-normal',
+                                !field.value && 'text-muted-foreground'
+                              )}
+                            >
+                              {field.value ? (
+                                format(field.value, 'PPP')
+                              ) : (
+                                <span>Chọn một ngày</span>
+                              )}
+                              <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-auto p-0" align="start">
+                          <Calendar
+                            mode="single"
+                            selected={field.value}
+                            onSelect={field.onChange}
+                            disabled={(date) =>
+                              date < new Date() || date < new Date('1900-01-01')
+                            }
+                            initialFocus
+                          />
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
               </div>
-            </li>
-            <li className="flex items-start gap-4">
-              <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-              <div>
-                <h3 className="font-semibold">Flexible Terms</h3>
-                <p className="text-muted-foreground text-sm">
-                  Choose from a variety of loan terms to find a monthly payment
-                  that fits your budget.
-                </p>
-              </div>
-            </li>
-            <li className="flex items-start gap-4">
-              <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
-              <div>
-                <h3 className="font-semibold">Personalized Support</h3>
-                <p className="text-muted-foreground text-sm">
-                  Our finance specialists are here to guide you through every step
-                  of the process.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </div>
+              <Button type="submit" size="lg" className="w-full bg-primary hover:bg-primary/90">
+                Gửi Yêu Cầu
+              </Button>
+            </form>
+          </Form>
+        </CardContent>
+      </Card>
     </div>
   );
 }
