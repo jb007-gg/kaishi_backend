@@ -18,6 +18,14 @@ export const metadata: Metadata = {
   },
 };
 
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "url": "https://www.electron-motors.com", // Replace with your actual domain
+  "logo": "https://www.electron-motors.com/images/logo_kaishi.png", // Replace with your actual domain
+  "name": "Electron Motors"
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -26,6 +34,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
