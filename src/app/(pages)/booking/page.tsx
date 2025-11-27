@@ -23,7 +23,7 @@ function ScooterSelector({
   return (
     <div className="w-64 h-full bg-white dark:bg-black shadow-md p-4 flex flex-col space-y-4 overflow-y-auto">
       {scooters.map((scooter) => {
-        const image = PlaceHolderImages.find((img) => img.id === scooter.image.id);
+        const image = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
         const isSelected = scooter.id === currentModel.id;
         return (
           <button
@@ -73,7 +73,7 @@ export default function BookingPage() {
   const [customerInfo, setCustomerInfo] = useState(null);
 
   const mainImage = PlaceHolderImages.find(
-    (img) => img.id === selectedModel.image.id
+    (img) => img.id === selectedModel.images[0].id
   );
 
   const handleNextFromStep1 = () => {
