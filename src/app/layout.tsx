@@ -3,10 +3,6 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { PromotionalPopup } from '@/components/promotional/PromotionalPopup';
-import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 import { FirebaseClientProvider } from '@/firebase';
 
 export const metadata: Metadata = {
@@ -53,12 +49,8 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased flex flex-col min-h-screen')}>
         <FirebaseClientProvider>
-          <Header />
-          <main className="flex-grow">{children}</main>
-          <NewsletterSignup />
-          <Footer />
+          {children}
           <Toaster />
-          <PromotionalPopup />
         </FirebaseClientProvider>
       </body>
     </html>
