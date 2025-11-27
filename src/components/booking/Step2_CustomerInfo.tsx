@@ -1,18 +1,14 @@
-
 'use client';
 
-import Image from 'next/image';
 import type { Scooter } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import * as z from 'zod';
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -29,7 +25,6 @@ import {
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ArrowLeft } from 'lucide-react';
-import { CheckoutStepper } from './CheckoutStepper';
 
 const formSchema = z.object({
   customerType: z.enum(['personal', 'business'], {
@@ -48,22 +43,11 @@ const formSchema = z.object({
 type FormData = z.infer<typeof formSchema>;
 
 interface Step2Props {
-  currentStep: number;
-  selectedModel: Scooter;
-  selectedColor: { name: string; hex: string };
   onNext: (data: FormData) => void;
   onBack: () => void;
 }
 
-export function Step2_CustomerInfo({
-  currentStep,
-  selectedModel,
-  selectedColor,
-  onNext,
-  onBack,
-}: Step2Props) {
-  const mainImage = PlaceHolderImages.find((img) => img.id === selectedModel.image.id);
-
+export function Step2_CustomerInfo({ onNext, onBack }: Step2Props) {
   const form = useForm<FormData>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -77,44 +61,16 @@ export function Step2_CustomerInfo({
   };
 
   return (
-    <div className="flex flex-col lg:flex-row flex-grow w-full">
-       <div className="w-full lg:w-1/2 xl:w-3/5 border-r">
-         <main className="flex flex-col items-center justify-center p-4 lg:p-12 h-full">
-            <div className="w-full max-w-md sticky top-24">
-            <h2 className="text-2xl font-bold mb-4">Thông tin xe</h2>
-            {mainImage && (
-                <Image
-                src={mainImage.imageUrl}
-                alt={`${selectedModel.name} in ${selectedColor.name}`}
-                width={600}
-                height={450}
-                className="object-contain w-full"
-                />
-            )}
-            <div className="mt-6 space-y-3">
-                <div className="flex justify-between text-lg">
-                    <span className="font-semibold">{selectedModel.name}</span>
-                    <span className="font-bold">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(selectedModel.price)}</span>
-                </div>
-                <div className="flex justify-between text-sm text-muted-foreground">
-                    <span>Màu sắc</span>
-                    <span>{selectedColor.name}</span>
-                </div>
-            </div>
-            </div>
-        </main>
-      </div>
-
-      <aside className="w-full lg:w-1/2 xl:w-2/5 bg-card p-6 lg:p-8 flex flex-col gap-8">
-        <CheckoutStepper currentStep={currentStep} />
-        <h1 className="text-2xl font-bold font-headline">Thông tin khách hàng</h1>
+    <div className="flex flex-col h-full">
+      <div className="flex-grow">
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <FormField
+             <FormField
               control={form.control}
               name="customerType"
               render={({ field }) => (
                 <FormItem className="space-y-3">
+                  <FormLabel className="font-semibold">Loại khách hàng</FormLabel>
                   <FormControl>
                     <RadioGroup
                       onValueChange={field.onChange}
@@ -258,9 +214,9 @@ export function Step2_CustomerInfo({
               )}
             />
 
-            <div className="mt-8 flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
+             <div className="mt-8 pt-6 border-t flex flex-col-reverse sm:flex-row justify-between items-center gap-4">
                <Button variant="ghost" onClick={onBack} type="button">
-                 <ArrowLeft className="mr-2" /> Quay lại
+                 <ArrowLeft className="mr-2 h-4 w-4" /> Quay lại
                </Button>
                <Button type="submit" size="lg" className="w-full sm:w-auto text-base h-12">
                 TIẾP THEO
@@ -268,7 +224,7 @@ export function Step2_CustomerInfo({
             </div>
           </form>
         </Form>
-      </aside>
+      </div>
     </div>
   );
 }
