@@ -10,30 +10,22 @@ const steps = ['Lựa chọn xe', 'Nhập thông tin', 'Thanh toán'];
 
 export function CheckoutStepper({ currentStep }: StepperProps) {
   return (
-    <div className="w-full flex justify-center mb-6">
-      <div className="flex items-center">
+    <div className="w-full flex justify-center mb-8">
+      <div className="w-full flex items-center justify-between rounded-full bg-gray-100 dark:bg-gray-800 p-1">
         {steps.map((label, index) => {
           const stepNumber = index + 1;
-          const isCompleted = stepNumber < currentStep;
           const isActive = stepNumber === currentStep;
 
           return (
             <div
               key={label}
               className={cn(
-                'relative flex items-center justify-center h-10 px-6 text-sm font-semibold whitespace-nowrap',
+                'flex-1 text-center py-2 px-4 rounded-full text-sm font-semibold transition-all duration-300',
                 {
-                  'bg-primary text-primary-foreground': isActive,
-                  'bg-slate-500 text-white': isCompleted,
-                  'bg-gray-200 text-gray-600 dark:bg-gray-800 dark:text-gray-400': !isActive && !isCompleted,
+                  'bg-primary text-primary-foreground shadow-md': isActive,
+                  'text-muted-foreground': !isActive,
                 }
               )}
-              style={{
-                clipPath: 'polygon(0% 0%, calc(100% - 20px) 0%, 100% 50%, calc(100% - 20px) 100%, 0% 100%, 20px 50%)',
-                marginLeft: index > 0 ? '-10px' : '0',
-                paddingLeft: '35px',
-                paddingRight: '25px',
-              }}
             >
               {label}
             </div>
