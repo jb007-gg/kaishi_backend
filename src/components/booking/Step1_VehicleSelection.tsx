@@ -151,7 +151,7 @@ export function Step1_VehicleSelection({
           </div>
         </div>
         
-        <div className="mt-auto space-y-4">
+        <div className="space-y-4">
             <Separator />
             <div className="flex justify-between items-center">
                 <p className="text-muted-foreground">Giá xe</p>
