@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import { Leaf, LayoutGrid, Cog, Cpu } from 'lucide-react';
 
 const features = {
@@ -32,17 +35,40 @@ const features = {
   ],
 };
 
+const viewportConfig = { once: true, amount: 0.3 };
+
+const leftVariant = {
+  hidden: { opacity: 0, x: -50 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const rightVariant = {
+  hidden: { opacity: 0, x: 50 },
+  visible: { opacity: 1, x: 0 },
+};
+
+const imageVariant = {
+    hidden: { opacity: 0, scale: 0.8 },
+    visible: { opacity: 1, scale: 1, transition: { duration: 0.8, ease: "easeOut" } },
+};
+
+
 export function ProductHighlightsSection() {
   return (
-    <section className="py-20 bg-white dark:bg-gray-900/50">
+    <section className="py-20 bg-white dark:bg-gray-900/50 overflow-x-hidden">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* Left Column */}
           <div className="md:col-span-4 lg:col-span-3 text-left md:text-right space-y-12">
-            {features.left.map((feature) => (
-              <div
+            {features.left.map((feature, index) => (
+              <motion.div
                 key={feature.title}
                 className="flex flex-row-reverse md:flex-row items-start gap-4"
+                variants={leftVariant}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportConfig}
+                transition={{ duration: 0.8, ease: 'easeOut', delay: index * 0.2 }}
               >
                 <div className="text-left md:text-right flex-grow">
                   <h3 className="text-base font-bold uppercase text-gray-800 dark:text-gray-200">
@@ -55,12 +81,18 @@ export function ProductHighlightsSection() {
                 <div className="flex-shrink-0">
                   <feature.icon className="h-8 w-8 text-gray-400 dark:text-gray-500" strokeWidth={1.5} />
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
           {/* Center Image */}
-          <div className="md:col-span-4 lg:col-span-6 order-first md:order-none">
+          <motion.div 
+            className="md:col-span-4 lg:col-span-6 order-first md:order-none"
+            variants={imageVariant}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewportConfig}
+          >
             <Image
               src="/images/product/zgoo.webp"
               alt="Zgoo E-Scooter"
@@ -68,12 +100,20 @@ export function ProductHighlightsSection() {
               height={800}
               className="object-contain w-full h-auto"
             />
-          </div>
+          </motion.div>
 
           {/* Right Column */}
           <div className="md:col-span-4 lg:col-span-3 text-left space-y-12">
-            {features.right.map((feature) => (
-              <div key={feature.title} className="flex items-start gap-4">
+            {features.right.map((feature, index) => (
+              <motion.div 
+                key={feature.title} 
+                className="flex items-start gap-4"
+                variants={rightVariant}
+                initial="hidden"
+                whileInView="visible"
+                viewport={viewportConfig}
+                transition={{ duration: 0.8, ease: 'easeOut', delay: index * 0.2 }}
+              >
                  <div className="flex-shrink-0">
                   <feature.icon className="h-8 w-8 text-gray-400 dark:text-gray-500" strokeWidth={1.5} />
                 </div>
@@ -85,7 +125,7 @@ export function ProductHighlightsSection() {
                     {feature.description}
                   </p>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
