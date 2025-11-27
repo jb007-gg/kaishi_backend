@@ -125,7 +125,7 @@ export function Step1_VehicleSelection({
       <aside className="w-full lg:w-96 bg-card border-l border-border p-6 lg:p-8 flex flex-col gap-8">
         <CheckoutStepper currentStep={currentStep} />
         
-        <div className="flex-grow space-y-8">
+        <div className="space-y-8">
             <div className="space-y-4">
             <p className="text-sm text-muted-foreground">Xin mời Quý khách lựa chọn màu xe, dịch vụ (nếu có).</p>
             <div className="flex justify-between items-baseline">
@@ -164,11 +164,10 @@ export function Step1_VehicleSelection({
                     <p className="font-semibold">2.000.000 VNĐ</p>
                 </div>
             </div>
+             <Button size="lg" className="w-full text-base h-12 bg-primary hover:bg-primary/90" onClick={onNext}>
+                TIẾP THEO
+            </Button>
         </div>
-
-        <Button size="lg" className="w-full text-base h-12 bg-primary hover:bg-primary/90" onClick={onNext}>
-            TIẾP THEO
-        </Button>
       </aside>
     </div>
   );
