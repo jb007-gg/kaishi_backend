@@ -214,6 +214,7 @@ export default function Home() {
                                      <p className="text-muted-foreground mt-1">Starting at ${vehicle.price.toLocaleString()}</p>
                                      <Button asChild variant="link" className="p-0 mt-2 h-auto text-primary">
                                         <Link href={`/vehicles/${vehicle.slug}`}>View Details <ChevronRight className="ml-1 h-4 w-4" /></Link>
+
                                      </Button>
                                 </div>
                             </CardContent>
