@@ -18,7 +18,7 @@ export function Footer() {
   return (
     <footer className="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-300">
       <div className="container mx-auto max-w-7xl px-4 pt-16 pb-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
           {/* Column 1: Company Info */}
           <div className="space-y-4">
              <Link href="/">
@@ -62,33 +62,7 @@ export function Footer() {
             </ul>
           </div>
           
-          {/* Column 4: Newsletter */}
-          <div>
-             <h3 className="font-bold text-base mb-4">ĐĂNG KÝ NHẬN THÔNG TIN</h3>
-             <p className="text-sm text-gray-600 dark:text-gray-400 mb-4">Đăng ký nhận thông tin chương trình khuyến mãi, dịch vụ Kaishi.</p>
-             <form className="space-y-4">
-                <div className="flex gap-2">
-                    <Input
-                        type="email"
-                        placeholder="Nhập email của quý khách"
-                        className="bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-700 h-11 flex-grow"
-                        aria-label="Email for newsletter"
-                    />
-                    <Button type="submit" size="default" style={{ backgroundColor: '#1A73E8' }} className="h-11 shrink-0">
-                        <Send className="h-4 w-4" />
-                    </Button>
-                </div>
-                <div className="flex items-start space-x-2">
-                    <Checkbox id="terms" className="mt-1" />
-                    <label
-                        htmlFor="terms"
-                        className="text-xs text-gray-500 dark:text-gray-400 leading-snug"
-                    >
-                        Tôi đồng ý cho phép Kaishi Việt Nhật xử lý dữ liệu cá nhân của tôi để gửi các thông tin marketing và quảng cáo.
-                    </label>
-                </div>
-             </form>
-          </div>
+          
 
         </div>
 
