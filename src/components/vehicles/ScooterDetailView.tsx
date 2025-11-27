@@ -7,10 +7,10 @@ import type { Scooter } from '@/lib/types';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
 import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 import Link from 'next/link';
+import EScootersPage from '@/app/(pages)/e-scooters/page';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
@@ -98,7 +98,7 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
       </div>
       <ProductHighlightsSection />
       <ProductSpecsSection specs={scooter.detailedSpecs} />
-      <BestSellerSection />
+      <EScootersPage />
     </div>
   );
 }

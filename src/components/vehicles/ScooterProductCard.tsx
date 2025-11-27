@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useCallback, useEffect } from 'react';
 import Image from 'next/image';
@@ -39,7 +40,7 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
   const scrollTo = useCallback((index: number) => api?.scrollTo(index), [api]);
 
   return (
-    <Card className="border-none shadow-none">
+    <Card className="border-none shadow-none bg-white">
       <CardContent className="p-0">
         <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
           <CarouselContent>
@@ -47,7 +48,7 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
               const placeholder = PlaceHolderImages.find((p) => p.id === img.id);
               return (
                 <CarouselItem key={index}>
-                  <div className="aspect-[4/3] relative bg-gray-50 rounded-lg overflow-hidden">
+                  <div className="aspect-[4/3] relative bg-gray-50 overflow-hidden">
                     {placeholder && (
                       <Image
                         src={placeholder.imageUrl}
@@ -59,8 +60,8 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
                       />
                     )}
                     {img.description && (
-                       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/50 to-transparent">
-                            <p className="text-white text-xs">{img.description}</p>
+                       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                            <p className="text-white text-sm font-medium">{img.description}</p>
                        </div>
                     )}
                   </div>
@@ -68,32 +69,32 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
               );
             })}
           </CarouselContent>
-          <CarouselPrevious className="left-2 bg-white/50 hover:bg-white border-none" />
-          <CarouselNext className="right-2 bg-white/50 hover:bg-white border-none" />
+          <CarouselPrevious className="left-2 bg-white/50 hover:bg-white border-none text-gray-800" />
+          <CarouselNext className="right-2 bg-white/50 hover:bg-white border-none text-gray-800" />
         </Carousel>
-        <div className="flex justify-center mt-3">
+        <div className="flex justify-center mt-3 space-x-2">
           {Array.from({ length: count }).map((_, index) => (
             <button
                 key={index}
                 onClick={() => scrollTo(index)}
-                className={`h-1.5 mx-1 rounded-full transition-all duration-300 ${
-                current === index ? 'w-4 bg-primary' : 'w-1.5 bg-gray-300'
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                current === index ? 'w-4 bg-blue-600' : 'w-1.5 bg-gray-300'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
             />
             ))}
         </div>
 
-        <div className="mt-4">
+        <div className="mt-4 text-left">
           <h3 className="text-base font-medium text-gray-800">{`Xe máy điện ${scooter.name}`}</h3>
           <div className="flex justify-between items-center mt-2">
-            <p className="font-bold text-lg">
+            <p className="font-bold text-lg text-gray-900">
               {new Intl.NumberFormat('vi-VN', {
                 style: 'currency',
                 currency: 'VND',
               }).format(scooter.price)}
             </p>
-            <Button asChild size="sm" className="rounded-full px-4 py-2 text-xs h-auto">
+            <Button asChild size="sm" className="rounded-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs h-auto">
               <Link href={`/booking?model=${scooter.slug}`}>
                 MUA NGAY <ChevronRight className="ml-1 h-3 w-3" />
               </Link>
