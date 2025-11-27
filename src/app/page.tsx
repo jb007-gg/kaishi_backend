@@ -101,9 +101,6 @@ export default function Home() {
                       <h1 className="text-4xl md:text-6xl lg:text-7xl font-headline font-bold tracking-tight uppercase">
                         {slide.headline}
                       </h1>
-                      <p className="mt-4 text-lg md:text-xl max-w-2xl mx-auto">
-                        {slide.subheadline}
-                      </p>
                       <Button
                         size="lg"
                         className="mt-8"
