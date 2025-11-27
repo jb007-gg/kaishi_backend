@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback, forwardRef } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -48,31 +48,8 @@ import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import type ReactQuill from 'react-quill';
 
-// Define props for the wrapper
-interface QuillWrapperProps {
-  forwardedRef: React.Ref<ReactQuill>;
-  [key: string]: any;
-}
-
-// Create a wrapper for ReactQuill that forwards the ref
-const QuillWrapper = forwardRef<ReactQuill, QuillWrapperProps>(
-  ({ forwardedRef, ...props }, ref) => {
-    const ReactQuill = require('react-quill');
-    return <ReactQuill ref={forwardedRef} {...props} />;
-  }
-);
-QuillWrapper.displayName = 'QuillWrapper';
-
-// Dynamically import the wrapper to avoid SSR issues
 const DynamicQuill = dynamic(
-  () =>
-    new Promise((resolve) =>
-      resolve(
-        ({ forwardedRef, ...props }: QuillWrapperProps) => (
-          <QuillWrapper forwardedRef={forwardedRef as React.Ref<ReactQuill>} {...props} />
-        )
-      )
-    ),
+  () => import('react-quill'),
   {
     ssr: false,
     loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
@@ -113,6 +90,8 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const [isLoading, setIsLoading] = useState(!!articleId);
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+
+  const quillRef = useRef<ReactQuill>(null);
 
   const form = useForm<NewsFormValues>({
     resolver: zodResolver(formSchema),
@@ -215,16 +194,16 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       const file = input.files?.[0];
       if (file) {
         const url = await handleFileUpload(file);
-        if (url) {
-          const quill = (form.control as any)._fields.content._f.ref;
-          if (quill) {
-            const range = quill.getEditorSelection();
-            quill.getEditor().insertEmbed(range.index, 'image', url);
+        const editor = quillRef.current?.getEditor();
+        if (url && editor) {
+          const range = editor.getSelection();
+          if (range) {
+            editor.insertEmbed(range.index, 'image', url);
           }
         }
       }
     };
-  }, [form.control, handleFileUpload]);
+  }, [handleFileUpload]);
 
 
   const modules = useMemo(() => ({
@@ -376,7 +355,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                       <FormLabel>Nội dung</FormLabel>
                       <FormControl>
                          <DynamicQuill
-                          forwardedRef={field.ref}
+                          ref={quillRef}
                           theme="snow"
                           value={field.value}
                           onChange={field.onChange}
@@ -443,5 +422,3 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
-
-    
