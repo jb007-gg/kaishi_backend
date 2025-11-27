@@ -16,7 +16,7 @@ const activeClasses = "bg-primary text-primary-foreground z-10";
 const pendingClasses = "bg-gray-100 text-gray-500";
 
 export function CheckoutStepper({ currentStep }: StepperProps) {
-  const chevronWidth = 20; // Width of the arrow part
+  const chevronWidth = 20; 
 
   return (
     <div className="w-full flex justify-center mb-8">
