@@ -164,6 +164,7 @@ export const scooters: Scooter[] = [
     price: 14900000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Urban', 'Commuter'],
+    showcaseImageId: 'e-scooter-zgoo',
     images: [
       {
         id: 'e-scooter-zgoo-front',
@@ -202,6 +203,7 @@ export const scooters: Scooter[] = [
     price: 28800000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Style', 'Premium'],
+    showcaseImageId: 'e-scooter-feliz',
     images: [
       {
         id: 'e-scooter-feliz-front',
@@ -240,6 +242,7 @@ export const scooters: Scooter[] = [
     price: 22500000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
+    showcaseImageId: 'e-scooter-dragonfly',
     images: [
       {
         id: 'e-scooter-dragonfly-front',
@@ -278,6 +281,7 @@ export const scooters: Scooter[] = [
     price: 32500000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
+    showcaseImageId: 'e-scooter-verox',
     images: [
       {
         id: 'e-scooter-verox-front',

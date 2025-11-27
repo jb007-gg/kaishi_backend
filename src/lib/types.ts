@@ -60,6 +60,7 @@ export type Scooter = {
   price: number;
   priceCurrency: string;
   tags: string[];
+  showcaseImageId: string;
   images: ScooterImage[];
   specifications: {
     topSpeed: string;

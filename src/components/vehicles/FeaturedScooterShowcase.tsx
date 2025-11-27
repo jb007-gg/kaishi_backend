@@ -51,7 +51,7 @@ export function FeaturedScooterShowcase() {
         >
           <CarouselContent className="-ml-4">
             {scooters.map((scooter) => {
-              const image = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
+              const image = PlaceHolderImages.find((img) => img.id === scooter.showcaseImageId);
               return (
                 <CarouselItem key={scooter.id} className="pl-4">
                   <Card className="bg-transparent border-none shadow-none overflow-visible">
