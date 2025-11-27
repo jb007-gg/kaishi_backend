@@ -3,7 +3,7 @@
 import { cn } from '@/lib/utils';
 
 const steps = ['Lựa chọn xe', 'Nhập thông tin', 'Thanh toán'];
-const chevronWidth = 12; // width of the chevron pointy part in px
+const chevronWidth = 20; // width of the chevron pointy part in px
 
 export function CheckoutStepper({ currentStep }: { currentStep: number }) {
   return (
@@ -19,7 +19,7 @@ export function CheckoutStepper({ currentStep }: { currentStep: number }) {
           <div
             key={label}
             className={cn(
-              'relative flex-1 flex items-center justify-center text-center py-3 font-semibold text-sm transition-all duration-300 whitespace-nowrap',
+              'relative flex-1 flex items-center justify-center text-center py-4 font-semibold text-sm transition-all duration-300',
               {
                 'bg-primary text-primary-foreground z-10': isActive,
                 'bg-gray-200 text-gray-700': isCompleted,
@@ -27,29 +27,15 @@ export function CheckoutStepper({ currentStep }: { currentStep: number }) {
               }
             )}
             style={{
-              paddingLeft: isFirst ? '0.75rem' : `${chevronWidth}px`,
-              paddingRight: isLast ? '0.75rem' : `${chevronWidth}px`,
+              paddingLeft: isFirst ? '1rem' : `${chevronWidth}px`,
+              paddingRight: isLast ? '1rem' : `${chevronWidth}px`,
               clipPath: isLast
-                ? 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 100% 50%)'
+                ? 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)'
                 : `polygon(0% 0%, calc(100% - ${chevronWidth}px) 0%, 100% 50%, calc(100% - ${chevronWidth}px) 100%, 0% 100%)`,
-              marginLeft: isFirst ? 0 : `-${chevronWidth}px`,
+              marginLeft: isFirst ? 0 : `2px`,
             }}
           >
-            <span
-              className={cn(
-                'relative',
-                { 'text-primary-foreground': isActive }
-              )}
-              style={{ zIndex: 2 }}
-            >
-              {label}
-            </span>
-             {!isLast && (
-              <div
-                className="absolute top-0 right-0 h-full w-px bg-white z-20"
-                style={{ transform: `translateX(${chevronWidth}px) skewX(-20deg)` }}
-              ></div>
-            )}
+            <span className="whitespace-nowrap">{label}</span>
           </div>
         );
       })}
