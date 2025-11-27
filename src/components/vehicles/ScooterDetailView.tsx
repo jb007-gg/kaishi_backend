@@ -4,17 +4,17 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import type { Scooter } from '@/lib/types';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
 import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 import Link from 'next/link';
 import EScootersPage from '@/app/(pages)/e-scooters/page';
+import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const [selectedColor, setSelectedColor] = useState(scooter.colors[0]);
-  const mainImage = scooter.images[0];
+  const mainImage = scooter.images.find(img => img.id.includes('front'));
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
@@ -97,6 +97,7 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
       </div>
       <ProductHighlightsSection />
       <ProductSpecsSection specs={scooter.detailedSpecs} />
+      <ConsultationForm />
       <div className="bg-white">
         <EScootersPage />
       </div>
