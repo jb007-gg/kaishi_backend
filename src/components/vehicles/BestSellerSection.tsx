@@ -117,9 +117,9 @@ export function BestSellerSection() {
              <Button 
                 onClick={handlePrev} 
                 disabled={!canScrollPrev} 
-                variant="outline" 
+                variant="default"
                 size="icon" 
-                className="absolute top-1/2 -translate-y-1/2 -left-4 z-10 rounded-full bg-white shadow-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="absolute top-1/2 -translate-y-1/2 -left-4 z-10 rounded-full bg-gray-900 text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
             >
                 <ChevronLeft />
                  <span className="sr-only">Previous</span>
@@ -127,9 +127,9 @@ export function BestSellerSection() {
              <Button 
                 onClick={handleNext} 
                 disabled={!canScrollNext} 
-                variant="outline" 
+                variant="default" 
                 size="icon" 
-                className="absolute top-1/2 -translate-y-1/2 -right-4 z-10 rounded-full bg-white shadow-md hover:bg-gray-100 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="absolute top-1/2 -translate-y-1/2 -right-4 z-10 rounded-full bg-gray-900 text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
             >
                 <ChevronRight />
                 <span className="sr-only">Next</span>
