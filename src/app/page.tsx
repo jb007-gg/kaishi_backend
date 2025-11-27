@@ -13,7 +13,7 @@ import {
   type CarouselApi,
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
-import { vehicles } from '@/lib/data';
+import { scooters } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -117,6 +117,8 @@ export default function Home() {
   const scrollToHero = useCallback((index: number) => heroApi?.scrollTo(index), [heroApi]);
   const scrollToProduct = useCallback((index: number) => productApi?.scrollTo(index), [productApi]);
 
+  const displayedScooters = scooters.filter(s => s.slug === 'zgoo' || s.slug === 'feliz');
+
   return (
     <div className="flex flex-col bg-background">
       {/* Hero Section */}
@@ -187,13 +189,13 @@ export default function Home() {
             className="w-full mt-12"
           >
             <CarouselContent>
-              {vehicles.map((vehicle) => {
-                 const image = PlaceHolderImages.find((img) => img.id === vehicle.images[0].id);
+              {displayedScooters.map((scooter) => {
+                 const image = PlaceHolderImages.find((img) => img.id === scooter.image.id);
                  return (
-                    <CarouselItem key={vehicle.id} className="md:basis-1/2 lg:basis-1/3">
+                    <CarouselItem key={scooter.id} className="md:basis-1/2 lg:basis-1/3">
                         <Card className="overflow-hidden border-none shadow-none bg-transparent">
                             <CardContent className="p-0 relative">
-                                <Link href={`/vehicles/${vehicle.slug}`}>
+                                <Link href={`/e-scooters/${scooter.slug}`}>
                                     {image && (
                                         <Image
                                         src={image.imageUrl}
@@ -206,11 +208,12 @@ export default function Home() {
                                     )}
                                 </Link>
                                 <div className="mt-4 text-left">
-                                     <h3 className="text-2xl font-bold font-headline">{vehicle.name}</h3>
-                                     <p className="text-muted-foreground mt-1">Starting at ${vehicle.price.toLocaleString()}</p>
+                                     <h3 className="text-2xl font-bold font-headline">{scooter.name}</h3>
+                                     <p className="text-muted-foreground mt-1">
+                                        Starting at {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(scooter.price)}
+                                     </p>
                                      <Button asChild variant="link" className="p-0 mt-2 h-auto text-primary">
-                                        <Link href={`/vehicles/${vehicle.slug}`}>View Details <ChevronRight className="ml-1 h-4 w-4" /></Link>
-
+                                        <Link href={`/e-scooters/${scooter.slug}`}>View Details <ChevronRight className="ml-1 h-4 w-4" /></Link>
                                      </Button>
                                 </div>
                             </CardContent>
