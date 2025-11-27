@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
+import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 
 export default function ScooterDetailPage({ params }: { params: { slug: string } }) {
   const scooter = scooters.find((s) => s.slug === params.slug);
@@ -103,6 +104,7 @@ export default function ScooterDetailPage({ params }: { params: { slug: string }
         </div>
       </div>
       <ProductHighlightsSection />
+      <ProductSpecsSection specs={scooter.detailedSpecs} />
       <BestSellerSection />
     </div>
   );

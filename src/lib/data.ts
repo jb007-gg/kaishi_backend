@@ -1,5 +1,57 @@
 
-import type { Vehicle, Scooter } from './types';
+import type { Vehicle, Scooter, DetailedSpecs } from './types';
+
+const zgooSpecs: DetailedSpecs = {
+  colors: 'Đỏ tươi, Đen nhám, Đen bóng, Xanh rêu, Trắng ngọc trai',
+  nominalPower: '600 W',
+  maxPower: '1100 W',
+  motorType: 'Inhub',
+  batteryType: 'LFP',
+  batteryCapacity: '1,2 kWh',
+  batteryWeight: '10 +/- 1 kg',
+  chargerType: '210W',
+  chargingTime: 'Khoảng 6h30 phút (0-100%)',
+  batteryPosition: 'Dưới sàn để chân',
+  motorWaterproofing: 'IP67',
+  shockAbsorber: 'Ống lồng-giảm chấn thủy lực; giảm xóc đôi, giảm chấn thủy lực',
+  brake: 'Phanh Cơ / Cơ',
+  wheelbase: '1230 mm',
+  trunkVolume: '14L',
+  dimensions: '1720 x 700 x 1050 mm',
+  groundClearance: '137 mm',
+  tireSize: '10 x 3.0',
+  payload: '130 kg',
+  headlight: 'LED Projector',
+  topSpeedSport: '39 km/h',
+  topSpeedEco: '30 km/h',
+  rangePerCharge: 'Khoảng 70 km',
+  climbingAbility: '4~5 km/h (20%)',
+};
+
+const felizSpecs: DetailedSpecs = {
+  ...zgooSpecs,
+  trunkVolume: '22L',
+  rangePerCharge: 'Khoảng 112 km',
+  topSpeedSport: '60 km/h',
+  topSpeedEco: '40 km/h',
+};
+
+const dragonflySpecs: DetailedSpecs = {
+    ...zgooSpecs,
+    trunkVolume: '18L',
+    rangePerCharge: 'Khoảng 90 km',
+    topSpeedSport: '75 km/h',
+    topSpeedEco: '50 km/h',
+};
+
+const veroxSpecs: DetailedSpecs = {
+    ...zgooSpecs,
+    trunkVolume: '20L',
+    rangePerCharge: 'Khoảng 110 km',
+    topSpeedSport: '85 km/h',
+    topSpeedEco: '55 km/h',
+};
+
 
 export const vehicles: Vehicle[] = [
   {
@@ -118,7 +170,7 @@ export const scooters: Scooter[] = [
     },
     specifications: {
       topSpeed: '39 km/h',
-      range: '70 km/1 lần sạc',
+      range: '70 km',
       trunkCapacity: '14 lít',
     },
     colors: [
@@ -127,6 +179,7 @@ export const scooters: Scooter[] = [
       { name: 'Cobalt Blue', hex: '#0047AB' },
       { name: 'Racing Red', hex: '#FF0000' },
     ],
+    detailedSpecs: zgooSpecs,
   },
   {
     id: 'feliz-1',
@@ -142,7 +195,7 @@ export const scooters: Scooter[] = [
     },
     specifications: {
       topSpeed: '60 km/h',
-      range: '112 km/1 lần sạc',
+      range: '112 km',
       trunkCapacity: '22 lít',
     },
     colors: [
@@ -151,6 +204,7 @@ export const scooters: Scooter[] = [
       { name: 'Sapphire Blue', hex: '#0F52BA' },
       { name: 'Titanium Gray', hex: '#808080' },
     ],
+    detailedSpecs: felizSpecs,
   },
   {
     id: 'dragonfly-1',
@@ -175,6 +229,7 @@ export const scooters: Scooter[] = [
       { name: 'Electric Yellow', hex: '#FFD700' },
       { name: 'Pure Black', hex: '#000000' },
     ],
+    detailedSpecs: dragonflySpecs,
   },
     {
     id: 'verox-1',
@@ -199,5 +254,6 @@ export const scooters: Scooter[] = [
       { name: 'Electric Yellow', hex: '#FFD700' },
       { name: 'Pure Black', hex: '#000000' },
     ],
+    detailedSpecs: veroxSpecs,
   },
 ];

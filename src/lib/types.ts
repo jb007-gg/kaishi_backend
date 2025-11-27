@@ -19,6 +19,33 @@ export type Vehicle = {
   colors: { name: string; hex: string }[];
 };
 
+export type DetailedSpecs = {
+  colors: string;
+  nominalPower: string;
+  maxPower: string;
+  motorType: string;
+  batteryType: string;
+  batteryCapacity: string;
+  batteryWeight: string;
+  chargerType: string;
+  chargingTime: string;
+  batteryPosition: string;
+  motorWaterproofing: string;
+  shockAbsorber: string;
+  brake: string;
+  wheelbase: string;
+  trunkVolume: string;
+  dimensions: string;
+  groundClearance: string;
+  tireSize: string;
+  payload: string;
+  headlight: string;
+  topSpeedSport: string;
+  topSpeedEco: string;
+  rangePerCharge: string;
+  climbingAbility: string;
+};
+
 export type Scooter = {
   id: string;
   slug: string;
@@ -37,4 +64,5 @@ export type Scooter = {
     trunkCapacity: string;
   };
   colors: { name: string; hex: string }[];
+  detailedSpecs: DetailedSpecs;
 };
