@@ -107,10 +107,10 @@ export function FeaturedScooterShowcase() {
                             </Link>
                         </Button>
                         
-                        <Button asChild size="lg" variant="outline" className="group relative w-48 text-base overflow-hidden border-2 border-primary text-primary bg-background hover:text-primary-foreground transition-colors duration-300">
+                        <Button asChild size="lg" variant="outline" className="group relative w-48 text-base overflow-hidden border-2 border-primary text-primary bg-transparent hover:bg-primary">
                            <Link href={`/e-scooters/${scooter.slug}`}>
                               <span className="absolute inset-0 bg-primary transition-transform duration-300 ease-out transform translate-x-full group-hover:translate-x-0"></span>
-                              <span className="relative z-10 group-hover:text-primary-foreground transition-colors duration-300">XEM CHI TIẾT</span>
+                              <span className="relative z-10 text-primary group-hover:text-primary-foreground transition-colors duration-300">XEM CHI TIẾT</span>
                             </Link>
                         </Button>
 
