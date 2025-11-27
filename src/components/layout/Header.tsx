@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 
 const navLinks = [
-  { href: '/#introduction', label: 'Giới thiệu' },
+  { href: '/about', label: 'Giới thiệu' },
   { href: '/e-scooters', label: 'Xe máy điện' },
   { href: '#', label: 'Phụ kiện' },
   { href: '#', label: 'Dịch vụ hậu mãi' },

@@ -2,6 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 import { Cog, Lightbulb, Tag } from 'lucide-react';
+import Link from 'next/link';
 
 const features = [
   {
@@ -58,9 +59,10 @@ export function WhyChooseUsSection() {
 
         <div className="text-center mt-16">
           <Button 
+            asChild
             className="bg-[#D0021B] text-white rounded-full px-8 py-6 text-base font-bold hover:bg-[#a70014]"
           >
-            Về chúng tôi
+            <Link href="/about">Về chúng tôi</Link>
           </Button>
         </div>
       </div>

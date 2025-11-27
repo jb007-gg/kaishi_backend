@@ -39,8 +39,8 @@ export function Footer() {
           <div>
             <h3 className="font-bold text-base mb-4">VỀ KAISHI</h3>
             <ul className="space-y-3 text-sm">
-              <li><Link href="#" className="hover:text-primary transition-colors">Giới thiệu</Link></li>
-              <li><Link href="/e-scooters/zgoo" className="hover:text-primary transition-colors">Xe máy điện</Link></li>
+              <li><Link href="/about" className="hover:text-primary transition-colors">Giới thiệu</Link></li>
+              <li><Link href="/e-scooters" className="hover:text-primary transition-colors">Xe máy điện</Link></li>
               <li><Link href="#" className="hover:text-primary transition-colors">Tin tức</Link></li>
               <li><Link href="#" className="hover:text-primary transition-colors">Showroom & Đại lý</Link></li>
               <li><Link href="#" className="hover:text-primary transition-colors">Điều khoản chính sách</Link></li>
