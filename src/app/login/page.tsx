@@ -33,6 +33,8 @@ import {
 } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Terminal } from 'lucide-react';
 
 const formSchema = z.object({
   email: z.string().email({
@@ -91,16 +93,23 @@ export default function LoginPage() {
       await signInWithPopup(auth, authProvider);
       router.push('/');
       router.refresh();
-    } catch (error: any) {
+    } catch (error: any)
+    {
       console.error(`${provider} Sign-In Error:`, error);
+      
+      let description = `Could not sign in with ${provider}. Please try again.`;
+      if (error.code === 'auth/operation-not-allowed') {
+        description = `Sign-in with ${provider} is not enabled. Please enable it in your Firebase project's console.`;
+      } else if (error.code === 'auth/account-exists-with-different-credential') {
+        description = 'An account already exists with the same email address but different sign-in credentials.';
+      } else if (error.message) {
+        description = error.message;
+      }
+
       toast({
         variant: 'destructive',
         title: 'Sign-In Failed',
-        description:
-          error.code === 'auth/account-exists-with-different-credential'
-            ? 'An account already exists with the same email address but different sign-in credentials.'
-            : error.message ||
-              `Could not sign in with ${provider}. Please try again.`,
+        description: description,
       });
     } finally {
       setOauthIsLoading(null);
@@ -118,6 +127,13 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          <Alert className="mb-4">
+            <Terminal className="h-4 w-4" />
+            <AlertTitle>Developer Note</AlertTitle>
+            <AlertDescription>
+              Google & Facebook login is disabled here. To enable, go to your Firebase Console -&gt; Authentication -&gt; Sign-in method and enable the providers.
+            </AlertDescription>
+          </Alert>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
               <FormField
@@ -184,7 +200,7 @@ export default function LoginPage() {
             <Button
               variant="outline"
               onClick={() => handleOAuthSignIn('google')}
-              disabled={isLoading || !!isOauthLoading}
+              disabled={true || isLoading || !!isOauthLoading}
             >
               {isOauthLoading === 'google' ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -197,7 +213,7 @@ export default function LoginPage() {
               variant="outline"
               onClick={() => handleOAuthSignIn('facebook')}
               className="bg-[#1877F2] text-white hover:bg-[#166fe5] hover:text-white"
-              disabled={isLoading || !!isOauthLoading}
+              disabled={true || isLoading || !!isOauthLoading}
             >
               {isOauthLoading === 'facebook' ? (
                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
