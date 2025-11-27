@@ -15,7 +15,7 @@ export default function EScootersPage() {
             </h1>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {scooters.map((scooter) => (
+          {scooters.slice(0, 3).map((scooter) => (
             <ScooterProductCard key={scooter.id} scooter={scooter} />
           ))}
         </div>
