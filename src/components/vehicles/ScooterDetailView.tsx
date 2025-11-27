@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
 import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
 import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 import Link from 'next/link';
-import EScootersPage from '@/app/(pages)/e-scooters/page';
+import EScootersPage from '@/app/e-scooters/page';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
