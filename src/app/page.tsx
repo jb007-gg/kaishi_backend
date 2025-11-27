@@ -1,6 +1,6 @@
 
 'use client';
-import { useRef } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -10,6 +10,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from '@/components/ui/carousel';
 import { Card, CardContent } from '@/components/ui/card';
 import { vehicles } from '@/lib/data';
@@ -59,16 +60,67 @@ const heroSlides = [
   },
 ];
 
+const DotButton = ({ selected, onClick }: { selected: boolean, onClick: () => void }) => (
+  <button
+    className={`h-3 w-3 rounded-full mx-1 transition-colors ${selected ? 'bg-white' : 'bg-white/50'}`}
+    onClick={onClick}
+    type="button"
+  />
+);
+
 export default function Home() {
   const autoplayPlugin = useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: true })
+    Autoplay({ delay: 5000, stopOnInteraction: true })
   );
+
+  const [heroApi, setHeroApi] = useState<CarouselApi>();
+  const [heroCurrent, setHeroCurrent] = useState(0);
+  const [heroScrollSnaps, setHeroScrollSnaps] = useState<number[]>([]);
+
+  const [productApi, setProductApi] = useState<CarouselApi>();
+  const [productCurrent, setProductCurrent] = useState(0);
+  const [productScrollSnaps, setProductScrollSnaps] = useState<number[]>([]);
+
+  const onHeroSelect = useCallback((api: CarouselApi) => {
+    if (!api) return;
+    setHeroCurrent(api.selectedScrollSnap());
+  }, []);
+
+  const onProductSelect = useCallback((api: CarouselApi) => {
+    if (!api) return;
+    setProductCurrent(api.selectedScrollSnap());
+  }, []);
+
+  useEffect(() => {
+    if (!heroApi) return;
+    setHeroScrollSnaps(heroApi.scrollSnapList());
+    heroApi.on('select', onHeroSelect);
+    onHeroSelect(heroApi);
+    return () => {
+      heroApi.off('select', onHeroSelect);
+    };
+  }, [heroApi, onHeroSelect]);
+  
+  useEffect(() => {
+    if (!productApi) return;
+    setProductScrollSnaps(productApi.scrollSnapList());
+    productApi.on('select', onProductSelect);
+    onProductSelect(productApi);
+    return () => {
+      productApi.off('select', onProductSelect);
+    };
+  }, [productApi, onProductSelect]);
+
+
+  const scrollToHero = useCallback((index: number) => heroApi?.scrollTo(index), [heroApi]);
+  const scrollToProduct = useCallback((index: number) => productApi?.scrollTo(index), [productApi]);
 
   return (
     <div className="flex flex-col bg-background">
       {/* Hero Section */}
       <section className="relative h-[calc(100vh-80px)] w-full">
         <Carousel
+          setApi={setHeroApi}
           className="w-full h-full"
           opts={{ loop: true }}
           plugins={[autoplayPlugin.current]}
@@ -98,6 +150,15 @@ export default function Home() {
           <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-12 w-12" />
           <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-12 w-12" />
         </Carousel>
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center">
+            {heroScrollSnaps.map((_, index) => (
+                <DotButton
+                key={index}
+                selected={index === heroCurrent}
+                onClick={() => scrollToHero(index)}
+                />
+            ))}
+        </div>
       </section>
 
       {/* Featured E-Scooter Showcase */}
@@ -161,6 +222,7 @@ export default function Home() {
             Discover Your Electron
           </h2>
           <Carousel
+            setApi={setProductApi}
             opts={{
               align: 'start',
               loop: true,
@@ -203,6 +265,16 @@ export default function Home() {
             <CarouselPrevious className="left-4" />
             <CarouselNext className="right-4" />
           </Carousel>
+           <div className="py-2 mt-4 flex justify-center">
+                {productScrollSnaps.map((_, index) => (
+                    <button
+                        key={index}
+                        onClick={() => scrollToProduct(index)}
+                        className={`h-2 w-2 rounded-full mx-1 transition-colors ${index === productCurrent ? 'bg-primary' : 'bg-gray-300'}`}
+                        aria-label={`Go to slide ${index + 1}`}
+                    />
+                ))}
+            </div>
         </div>
       </section>
 

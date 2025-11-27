@@ -1,5 +1,6 @@
 
 'use client';
+import { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -8,6 +9,7 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
+  type CarouselApi,
 } from '@/components/ui/carousel';
 import { Button } from '@/components/ui/button';
 import { scooters } from '@/lib/data';
@@ -16,10 +18,32 @@ import { Gauge, BatteryCharging, ShoppingBag, Tag } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 export function FeaturedScooterShowcase() {
+  const [api, setApi] = useState<CarouselApi>();
+  const [current, setCurrent] = useState(0);
+  const [scrollSnaps, setScrollSnaps] = useState<number[]>([]);
+
+  const onSelect = useCallback((api: CarouselApi) => {
+    if (!api) return;
+    setCurrent(api.selectedScrollSnap());
+  }, []);
+
+  useEffect(() => {
+    if (!api) return;
+    setScrollSnaps(api.scrollSnapList());
+    api.on('select', onSelect);
+    onSelect(api);
+    return () => {
+      api.off('select', onSelect);
+    };
+  }, [api, onSelect]);
+
+  const scrollTo = useCallback((index: number) => api?.scrollTo(index), [api]);
+
   return (
     <section className="py-24 bg-gray-50 dark:bg-gray-900" data-ai-hint="e-scooter showcase">
       <div className="container mx-auto px-4">
         <Carousel
+          setApi={setApi}
           opts={{
             align: 'start',
             loop: true,
@@ -94,6 +118,16 @@ export function FeaturedScooterShowcase() {
           <CarouselPrevious className="left-[-1rem] md:left-[-2.5rem]" />
           <CarouselNext className="right-[-1rem] md:right-[-2.5rem]" />
         </Carousel>
+        <div className="py-2 mt-4 flex justify-center">
+            {scrollSnaps.map((_, index) => (
+                <button
+                    key={index}
+                    onClick={() => scrollTo(index)}
+                    className={`h-2 w-2 rounded-full mx-1 transition-colors ${index === current ? 'bg-primary' : 'bg-gray-300'}`}
+                    aria-label={`Go to slide ${index + 1}`}
+                />
+            ))}
+        </div>
       </div>
     </section>
   );
