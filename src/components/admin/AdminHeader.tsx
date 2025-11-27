@@ -13,6 +13,9 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import Link from 'next/link';
+import { useAuth } from '@/firebase/provider';
+import { signOut } from 'firebase/auth';
+import { useRouter } from 'next/navigation';
 
 // Placeholder for breadcrumbs
 const Breadcrumbs = () => (
@@ -26,6 +29,18 @@ const Breadcrumbs = () => (
 );
 
 export function AdminHeader({ onMenuClick }: { onMenuClick: () => void }) {
+  const auth = useAuth();
+  const router = useRouter();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(auth);
+      router.push('/admin/login');
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
+  };
+
   return (
     <header className="flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-200">
       <div className="flex items-center gap-4">
@@ -69,7 +84,9 @@ export function AdminHeader({ onMenuClick }: { onMenuClick: () => void }) {
             <DropdownMenuItem>Billing</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>Log out</DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">
+              Log out
+            </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>
