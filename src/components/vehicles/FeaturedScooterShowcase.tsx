@@ -14,7 +14,6 @@ import {
 import { Button } from '@/components/ui/button';
 import { scooters } from '@/lib/data';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Gauge, BatteryCharging, ShoppingBag, Tag, Zap, GitCommitHorizontal, ShoppingCart } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 export function FeaturedScooterShowcase() {
@@ -100,12 +99,21 @@ export function FeaturedScooterShowcase() {
                       </div>
                       
                       <div className="mt-12 flex justify-center gap-4">
-                        <Button size="lg" className="w-48 text-base bg-primary text-primary-foreground hover:bg-background hover:text-primary border-2 border-primary transition-colors duration-300">
-                          MUA XE
+                        
+                        <Button asChild size="lg" className="group relative w-48 text-base overflow-hidden border-2 border-primary bg-primary text-primary-foreground hover:bg-transparent transition-colors duration-300">
+                           <Link href="#">
+                              <span className="absolute inset-0 bg-background transition-transform duration-300 ease-out transform -translate-x-full group-hover:translate-x-0"></span>
+                              <span className="relative z-10 group-hover:text-primary transition-colors duration-300">MUA XE</span>
+                            </Link>
                         </Button>
-                        <Button size="lg" variant="outline" className="w-48 text-base border-2 border-primary text-primary bg-background hover:bg-primary hover:text-primary-foreground transition-colors duration-300" asChild>
-                            <Link href={`/e-scooters/${scooter.slug}`}>XEM CHI TIẾT</Link>
+                        
+                        <Button asChild size="lg" variant="outline" className="group relative w-48 text-base overflow-hidden border-2 border-primary text-primary bg-background hover:text-primary-foreground transition-colors duration-300">
+                           <Link href={`/e-scooters/${scooter.slug}`}>
+                              <span className="absolute inset-0 bg-primary transition-transform duration-300 ease-out transform translate-x-full group-hover:translate-x-0"></span>
+                              <span className="relative z-10 group-hover:text-primary-foreground transition-colors duration-300">XEM CHI TIẾT</span>
+                            </Link>
                         </Button>
+
                       </div>
 
                     </CardContent>
