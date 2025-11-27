@@ -16,7 +16,7 @@ export default function FinancingPage() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
         <div className="lg:col-span-3">
           <Card className="shadow-lg">
             <CardHeader>
@@ -31,8 +31,8 @@ export default function FinancingPage() {
             </CardContent>
           </Card>
         </div>
-        <div className="lg:col-span-2">
-          <h2 className="text-2xl font-bold font-headline mb-6">
+        <div className="lg:col-span-2 space-y-8">
+          <h2 className="text-2xl font-bold font-headline lg:hidden">
             Why Finance with Us?
           </h2>
           <ul className="space-y-6">

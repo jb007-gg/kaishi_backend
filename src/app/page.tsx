@@ -128,8 +128,8 @@ export default function Home() {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-12 w-12" />
-          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-12 w-12" />
+          <CarouselPrevious className="absolute left-4 top-1/2 -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-10 w-10 md:h-12 md:w-12" />
+          <CarouselNext className="absolute right-4 top-1/2 -translate-y-1/2 text-white bg-white/20 hover:bg-white/30 border-none h-10 w-10 md:h-12 md:w-12" />
         </Carousel>
         <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex items-center">
             {heroScrollSnaps.map((_, index) => (

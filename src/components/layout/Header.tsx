@@ -44,15 +44,15 @@ export function Header() {
             <Image 
                 src="/images/logo_kaishi.png" 
                 alt="Kaishi Electric Vehicles"
-                width={150}
-                height={48}
-                className="h-12 w-auto object-contain"
+                width={120}
+                height={38}
+                className="h-10 w-auto object-contain"
                 priority
             />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className={cn("hidden lg:flex items-center gap-8", isBookingPage && "hidden")}>
+        <nav className={cn("hidden lg:flex items-center gap-6", isBookingPage && "hidden")}>
           {navLinks.map((link) => (
             <Link key={link.label} href={link.href} className="text-sm font-medium text-foreground hover:text-primary transition-colors">
                 {link.label}
@@ -61,11 +61,11 @@ export function Header() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
            <Button variant="ghost" asChild>
                 <Link href="#">
                     <User className="mr-2" />
-                    Tài khoản
+                    <span className="hidden sm:inline">Tài khoản</span>
                 </Link>
             </Button>
             <Button asChild className={cn(isBookingPage && "hidden")}>
@@ -74,8 +74,8 @@ export function Header() {
         </div>
 
 
-        {/* Mobile Navigation */}
-        <div className="lg:hidden">
+        {/* Mobile Navigation Trigger */}
+        <div className={cn("lg:hidden", isBookingPage ? 'hidden' : 'flex')}>
           <Sheet
             open={isMobileMenuOpen}
             onOpenChange={setIsMobileMenuOpen}
