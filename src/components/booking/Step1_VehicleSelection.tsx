@@ -1,4 +1,3 @@
-
 'use client';
 
 import Image from 'next/image';
@@ -124,7 +123,7 @@ export function Step1_VehicleSelection({
         </div>
       </main>
 
-      <aside className="w-full lg:w-96 bg-card border-l border-border p-6 lg:p-8 flex flex-col gap-8">
+      <aside className="w-full lg:w-96 bg-card border-l border-border p-6 lg:p-8 flex flex-col gap-6">
         <CheckoutStepper currentStep={currentStep} />
         
         <div className="space-y-4">
