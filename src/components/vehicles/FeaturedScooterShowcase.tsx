@@ -101,7 +101,7 @@ export function FeaturedScooterShowcase() {
                       <div className="mt-12 flex justify-center gap-4">
                         
                         <Button asChild size="lg" className="group relative w-48 text-base overflow-hidden border-2 border-primary bg-primary text-primary-foreground hover:bg-transparent transition-colors duration-300">
-                           <Link href="#">
+                           <Link href="/booking">
                               <span className="absolute inset-0 bg-background transition-transform duration-300 ease-out transform -translate-x-full group-hover:translate-x-0"></span>
                               <span className="relative z-10 group-hover:text-primary transition-colors duration-300">MUA XE</span>
                             </Link>
@@ -122,8 +122,8 @@ export function FeaturedScooterShowcase() {
               );
             })}
           </CarouselContent>
-          <CarouselPrevious className="absolute left-4 top-[22%] -translate-y-1/2 text-foreground bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 border-none h-12 w-12 rounded-full z-10" />
-          <CarouselNext className="absolute right-4 top-[22%] -translate-y-1/2 text-foreground bg-black/10 hover:bg-black/20 dark:bg-white/10 dark:hover:bg-white/20 border-none h-12 w-12 rounded-full z-10" />
+           <CarouselPrevious className="absolute left-4 top-[35%] -translate-y-1/2 text-foreground bg-black/10 hover:bg-black/20 dark:text-background dark:bg-white/10 dark:hover:bg-white/20 border-none h-12 w-12 rounded-full z-10" />
+           <CarouselNext className="absolute right-4 top-[35%] -translate-y-1/2 text-foreground bg-black/10 hover:bg-black/20 dark:text-background dark:bg-white/10 dark:hover:bg-white/20 border-none h-12 w-12 rounded-full z-10" />
         </Carousel>
         <div className="py-2 mt-8 flex justify-center">
             {scrollSnaps.map((_, index) => (

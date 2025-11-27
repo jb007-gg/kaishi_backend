@@ -108,7 +108,7 @@ export function BestSellerSection() {
                             size="sm"
                             className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-4 h-8"
                           >
-                            <Link href="#">
+                            <Link href="/booking">
                               <span className="text-xs font-bold">MUA NGAY</span>
                               <ChevronRight className="ml-1 h-4 w-4" />
                             </Link>
@@ -121,12 +121,12 @@ export function BestSellerSection() {
               );
             })}
           </CarouselContent>
-          <div className="hidden lg:block">
-            <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
-            <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
-          </div>
-          {/* Bottom Navigation */}
-          <div className="flex justify-center items-center gap-4 mt-8 lg:hidden">
+            <div className="hidden lg:block">
+                <CarouselPrevious className="absolute left-[-1.5rem] top-1/2 -translate-y-1/2" />
+                <CarouselNext className="absolute right-[-1.5rem] top-1/2 -translate-y-1/2" />
+            </div>
+           
+            <div className="flex justify-center items-center gap-4 mt-8 lg:hidden">
               <CarouselPrevious className="static -translate-y-0" />
               <div className="flex items-center gap-2">
                   {Array.from({ length: count }).map((_, index) => (
