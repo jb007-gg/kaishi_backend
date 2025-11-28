@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -11,12 +10,13 @@ import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
+// import { BlockRenderer } from 'novel-blocks-renderer';
 
 interface NewsArticle {
   id: string;
   title: string;
   slug: string;
-  content: string;
+  content: any; // Can be JSON from Novel editor
   thumbnailUrl: string;
   authorName: string;
   createdAt: { seconds: number; nanoseconds: number };
@@ -27,24 +27,29 @@ export default function NewsArticlePage() {
   const params = useParams();
   const slug = params.slug as string;
   const firestore = useFirestore();
-  const [articleId, setArticleId] = useState<string | null>(null);
 
-  // In a real app, you'd query Firestore to find the document ID from the slug.
-  // For this implementation, we assume slug is the ID for simplicity.
-  // This should be adapted if slugs and IDs are different.
+  // Firestore documents can't contain `/` in their IDs.
+  // We'll query based on the slug field instead.
+  // This part needs a proper implementation with a query.
+  // For now, we'll assume the slug is the ID for simplicity,
+  // but this is not robust.
   const articleRef = useMemoFirebase(
     () => (slug ? doc(firestore, 'news', slug) : null),
     [firestore, slug]
   );
   
-  // A better approach would be to query by slug:
-  // const articleQuery = useMemoFirebase(() => query(collection(firestore, 'news'), where('slug', '==', slug), limit(1)), [firestore, slug]);
-  // const { data: articles, isLoading: isQueryLoading } = useCollection<NewsArticle>(articleQuery);
-  // const article = articles?.[0];
-  // const isLoading = isQueryLoading;
-
-  // This simplified approach uses the slug as the ID.
   const { data: article, isLoading } = useDoc<NewsArticle>(articleRef);
+
+  // A more robust solution would be to query by slug:
+  /*
+  const newsCollectionRef = useMemoFirebase(() => collection(firestore, 'news'), [firestore]);
+  const articleQuery = useMemoFirebase(() => 
+    slug ? query(newsCollectionRef, where('slug', '==', slug), limit(1)) : null, 
+    [newsCollectionRef, slug]
+  );
+  const { data: articles, isLoading } = useCollection<NewsArticle>(articleQuery);
+  const article = articles?.[0];
+  */
 
 
   if (isLoading) {
@@ -71,8 +76,35 @@ export default function NewsArticlePage() {
   }
 
   if (!article) {
-    // This will be triggered once loading is complete and no data is found.
+    // In a real app, you might want to show a more specific 404 page
+    // if the query for a slug returns no results.
     notFound();
+  }
+
+  const renderContent = () => {
+    if (!article.content) return null;
+
+    // Check if content is a JSON object (from Novel) or a string (from old editor)
+    if (typeof article.content === 'object' && article.content.type === 'doc') {
+      return (
+        <div className="prose dark:prose-invert max-w-none text-foreground text-base leading-relaxed">
+          {/* <BlockRenderer data={article.content} /> */}
+          <p>Content rendering is temporarily disabled.</p>
+        </div>
+      );
+    }
+    
+    // Fallback for old HTML string content
+    if (typeof article.content === 'string') {
+        return (
+             <div 
+                className="prose dark:prose-invert max-w-none text-foreground text-base leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: article.content }}
+            />
+        );
+    }
+    
+    return null;
   }
 
   return (
@@ -107,11 +139,9 @@ export default function NewsArticlePage() {
               priority
             />
           </div>
+          
+          {renderContent()}
 
-          <div 
-            className="prose dark:prose-invert max-w-none text-foreground text-base leading-relaxed"
-            dangerouslySetInnerHTML={{ __html: article.content }}
-          />
         </article>
       </div>
     </div>

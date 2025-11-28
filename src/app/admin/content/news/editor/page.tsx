@@ -1,15 +1,13 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
 import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { v4 as uuidv4 } from 'uuid';
-
 import {
   getStorage,
   ref,
@@ -25,8 +23,6 @@ import {
   addDoc,
 } from 'firebase/firestore';
 import { useFirestore, useUser } from '@/firebase';
-
-import 'react-quill/dist/quill.snow.css';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -46,24 +42,14 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import ReactQuill, { Quill } from 'react-quill';
-
-const QuillWrapper = dynamic(
-  async () => {
-    const { default: RQ } = await import('react-quill');
-    // eslint-disable-next-line react/display-name
-    return ({ forwardedRef, ...props }: any) => <RQ ref={forwardedRef} {...props} />;
-  },
-  { ssr: false,
-    loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
-   }
-);
-
+import { Editor } from 'novel';
+import type { JSONContent } from 'novel';
+import { toast as sonnerToast } from 'sonner';
 
 const formSchema = z.object({
   title: z.string().min(3, 'Tiêu đề phải có ít nhất 3 ký tự.'),
   slug: z.string().min(3, 'Slug phải có ít nhất 3 ký tự.'),
-  content: z.string().min(50, 'Nội dung phải có ít nhất 50 ký tự.'),
+  content: z.any().optional(),
   thumbnailUrl: z.string().url('Phải có một ảnh bìa hợp lệ.'),
 });
 
@@ -78,9 +64,9 @@ function slugify(text: string): string {
     .toString()
     .toLowerCase()
     .trim()
-    .replace(/\s+/g, '-') // Replace spaces with -
-    .replace(/[^\w\-]+/g, '') // Remove all non-word chars
-    .replace(/\-\-+/g, '-'); // Replace multiple - with single -
+    .replace(/\s+/g, '-')
+    .replace(/[^\w\-]+/g, '')
+    .replace(/\-\-+/g, '-');
 }
 
 export function NewsEditor({ articleId }: NewsEditorProps) {
@@ -88,21 +74,21 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const firestore = useFirestore();
   const { user } = useUser();
   const { toast } = useToast();
-  const quillRef = useRef<ReactQuill>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(!!articleId);
-  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(
-    null
-  );
+  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
+  const [initialContent, setInitialContent] = useState<
+    JSONContent | undefined
+  >(undefined);
 
   const form = useForm<NewsFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       title: '',
       slug: '',
-      content: '',
+      content: undefined,
       thumbnailUrl: '',
     },
     mode: 'onChange',
@@ -117,10 +103,23 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           const docRef = doc(firestore, 'news', articleId);
           const docSnap = await getDoc(docRef);
           if (docSnap.exists()) {
-            const data = docSnap.data() as NewsFormValues;
-            form.reset(data);
+            const data = docSnap.data();
+            const formData = {
+              title: data.title,
+              slug: data.slug,
+              thumbnailUrl: data.thumbnailUrl,
+              content: data.content, // This will be JSON
+            };
+            form.reset(formData);
             if (data.thumbnailUrl) {
               setThumbnailPreview(data.thumbnailUrl);
+            }
+            if (data.content) {
+              setInitialContent(
+                typeof data.content === 'string'
+                  ? JSON.parse(data.content)
+                  : data.content
+              );
             }
           } else {
             toast({
@@ -192,47 +191,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   };
 
-  const imageHandler = useCallback(() => {
-    const input = document.createElement('input');
-    input.setAttribute('type', 'file');
-    input.setAttribute('accept', 'image/*');
-    input.click();
-
-    input.onchange = async () => {
-      if (!input.files) return;
-      const file = input.files[0];
-      if (file && quillRef.current) {
-        setIsUploading(true);
-        const url = await handleFileUpload(file);
-        if (url) {
-            const editor = quillRef.current.getEditor() as Quill;
-            const range = editor.getSelection(true);
-            editor.insertEmbed(range.index, 'image', url);
-        }
-        setIsUploading(false);
-      }
-    };
-  }, [handleFileUpload]);
-
-
-  const modules = useMemo(
-    () => ({
-      toolbar: {
-        container: [
-          [{ header: [1, 2, 3, 4, 5, 6, false] }],
-          ['bold', 'italic', 'underline', 'strike'],
-          [{ list: 'ordered' }, { list: 'bullet' }],
-          ['link', 'image', 'video'],
-          ['clean'],
-        ],
-        handlers: {
-          image: imageHandler,
-        },
-      },
-    }),
-    [imageHandler]
-  );
-
   const onSubmit = async (values: NewsFormValues) => {
     if (!user) {
       toast({
@@ -242,6 +200,11 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       });
       return;
     }
+     if (!values.content || Object.keys(values.content).length === 0) {
+      sonnerToast.error('Nội dung không được để trống.');
+      return;
+    }
+
 
     setIsSubmitting(true);
     try {
@@ -362,14 +325,20 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                     <FormItem>
                       <FormLabel>Nội dung</FormLabel>
                       <FormControl>
-                        <QuillWrapper
-                          forwardedRef={quillRef}
-                          theme="snow"
-                          value={field.value}
-                          onChange={field.onChange}
-                          modules={modules}
-                          className="bg-white dark:bg-gray-900"
-                        />
+                        <div className="relative w-full rounded-md border border-input bg-background min-h-[500px]">
+                           <Editor
+                            onUpdate={(editor) => {
+                                field.onChange(editor?.getJSON());
+                            }}
+                            editorProps={{
+                                attributes: {
+                                class: `prose prose-lg dark:prose-invert prose-headings:font-title font-default focus:outline-none max-w-full`,
+                                },
+                            }}
+                            initialValue={initialContent}
+                            disableLocalStorage
+                           />
+                        </div>
                       </FormControl>
                       <FormMessage />
                     </FormItem>

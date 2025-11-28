@@ -10,6 +10,8 @@ import { Footer } from '@/components/layout/Footer';
 import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 import { LeadGenPopup } from '@/components/promotional/LeadGenPopup';
 import { ChatbotWidget } from '@/components/layout/ChatbotWidget';
+import { Toaster as SonnerToaster } from 'sonner';
+
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -83,6 +85,7 @@ export default function RootLayout({
             </>
           )}
           <Toaster />
+          <SonnerToaster />
         </FirebaseClientProvider>
       </body>
     </html>
