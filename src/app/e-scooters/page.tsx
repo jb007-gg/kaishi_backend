@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
@@ -12,6 +13,7 @@ import {
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
 import { scooters } from '@/lib/data';
 import { cn } from '@/lib/utils';
+import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 
 
 const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefined, className?: string }) => {
@@ -37,10 +39,22 @@ const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefi
             setCurrent(api.selectedScrollSnap());
         });
     }, [api]);
+    
+    // Hide controls if not needed
+    if (count <= 3 && className?.includes('best-seller-controls')) {
+        return null;
+    }
+     if (count <= 4 && className?.includes('all-scooters-controls')) {
+        return null;
+    }
+
 
     return (
         <div className={cn("flex items-center justify-center gap-3 mt-8", className)}>
-            <CarouselPrevious onClick={scrollPrev} className="static translate-y-0 w-10 h-10 rounded-full bg-white hover:bg-gray-100 shadow-md text-gray-800 border" />
+            <Button onClick={scrollPrev} variant="outline" size="icon" className="rounded-full w-10 h-10 bg-white hover:bg-gray-100 shadow-md text-gray-800 border">
+              <span className="sr-only">Previous</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 18L9 12L15 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </Button>
             
             <div className="flex items-center gap-2">
                 {Array.from({ length: count }).map((_, index) => (
@@ -56,7 +70,10 @@ const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefi
                 ))}
             </div>
 
-            <CarouselNext onClick={scrollNext} className="static translate-y-0 w-10 h-10 rounded-full bg-white hover:bg-gray-100 shadow-md text-gray-800 border" />
+            <Button onClick={scrollNext} variant="outline" size="icon" className="rounded-full w-10 h-10 bg-white hover:bg-gray-100 shadow-md text-gray-800 border">
+                 <span className="sr-only">Next</span>
+                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            </Button>
         </div>
     );
 };
@@ -98,7 +115,7 @@ export default function EScootersPage() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <ProductCarouselControls api={bestSellersApi} />
+            <ProductCarouselControls api={bestSellersApi} className="best-seller-controls"/>
           </Carousel>
         </div>
 
@@ -109,15 +126,16 @@ export default function EScootersPage() {
           <Carousel setApi={setAllScootersApi} opts={{ align: 'start', loop: true }} className="w-full">
             <CarouselContent className="-ml-4">
               {allScooters.map((scooter) => (
-                <CarouselItem key={scooter.id} className="pl-4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                <CarouselItem key={scooter.id} className="pl-4 sm:basis-1/2 lg:basis-1/4">
                   <ScooterProductCard scooter={scooter} autoplay={false}/>
                 </CarouselItem>
               ))}
             </CarouselContent>
-             <ProductCarouselControls api={allScootersApi} />
+             <ProductCarouselControls api={allScootersApi} className="all-scooters-controls" />
           </Carousel>
         </div>
       </div>
+       <ConsultationForm />
     </div>
   );
 }
