@@ -1,5 +1,6 @@
 
 import type { Metadata } from 'next';
+import Script from 'next/script';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
@@ -54,6 +55,46 @@ export default function RootLayout({
           <MainLayout>{children}</MainLayout>
           <Toaster />
         </FirebaseClientProvider>
+        {/* Chatbot */}
+        <Script 
+          src="https://storage.googleapis.com/protonx-cdn/protonx-chatbot-bundle.min.js"
+          strategy="afterInteractive"
+        />
+        <Script id="init-chatbot" strategy="afterInteractive">
+          {`
+            window.addEventListener('load', function() {
+              const checkLib = setInterval(() => {
+                if (window.ProtonXChat) {
+                  clearInterval(checkLib);
+                  window.ProtonXChat.init({
+                    webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b56e-1d3c140ca488/chat',
+                    brandName: 'iGen AI Assistant',
+                    brandColor: '#00d3f3',
+                    language: 'vi',
+                    extractPageContext: true,
+                    contextSelectors: ['body'],
+                    maxContextLength: 5000,
+                    allowFileUploads: true,
+                    showWelcomeScreen: true,
+                    initialMessages: [
+                      'Xin chào! 👋',
+                      'Tôi là trợ lý AI của iGen. Tôi có thể giúp gì cho bạn?',
+                    ],
+                    i18n: {
+                      vi: {
+                        title: 'Trợ lý AI của iGen',
+                        subtitle: 'Hỗ trợ 24/7',
+                        inputPlaceholder: 'Nhập tin nhắn...',
+                        getStarted: 'Bắt đầu',
+                      },
+                    },
+                  });
+                  console.log('✅ iGen Chatbot Ready!');
+                }
+              }, 500);
+            });
+          `}
+        </Script>
       </body>
     </html>
   );
