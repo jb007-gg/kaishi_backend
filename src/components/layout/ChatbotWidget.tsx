@@ -48,7 +48,7 @@ export function ChatbotWidget() {
             }
         };
 
-        // Check if script is already loaded
+        // Check if script is already loaded (e.g., on client-side navigation)
         if (document.querySelector('script[src="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.js"]')) {
              initChat();
         }
