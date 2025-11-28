@@ -94,8 +94,12 @@ export default function LoginPage() {
         provider === 'google'
           ? new GoogleAuthProvider()
           : new FacebookAuthProvider();
-      await signInWithPopup(auth, authProvider);
-      router.push('/');
+      const userCredential = await signInWithPopup(auth, authProvider);
+      if (userCredential.user.email === 'admin@kaishi.vn') {
+        router.push('/admin/dashboard');
+      } else {
+        router.push('/');
+      }
       router.refresh();
     } catch (error: any)
     {
