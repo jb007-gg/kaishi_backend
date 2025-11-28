@@ -30,7 +30,7 @@ export default function EScootersPage() {
                     Xe máy điện học sinh
                 </h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {bestSellers.map((scooter) => (
                   <ScooterProductCard key={scooter.id} scooter={scooter} autoplay={true} />
               ))}
