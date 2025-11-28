@@ -17,7 +17,12 @@ import type { Scooter } from '@/lib/types';
 import { ChevronRight } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay";
 
-export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
+interface ScooterProductCardProps {
+  scooter: Scooter;
+  autoplay?: boolean;
+}
+
+export function ScooterProductCard({ scooter, autoplay = true }: ScooterProductCardProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
@@ -49,9 +54,9 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
         <Carousel 
             setApi={setApi} 
             opts={{ loop: true }} 
-            plugins={[autoplayPlugin.current]}
-            onMouseEnter={autoplayPlugin.current.stop}
-            onMouseLeave={autoplayPlugin.current.reset}
+            plugins={autoplay ? [autoplayPlugin.current] : []}
+            onMouseEnter={autoplay ? autoplayPlugin.current.stop : undefined}
+            onMouseLeave={autoplay ? autoplayPlugin.current.reset : undefined}
             className="w-full"
         >
           <CarouselContent>
@@ -64,7 +69,7 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
                       alt={img.alt}
                       fill
                       className="object-cover"
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
                     />
                     {img.description && (
                        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">

@@ -24,7 +24,7 @@ export function BestSellerSection() {
                 {/* Product Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                     {bestSellers.map((scooter) => (
-                        <ScooterProductCard key={scooter.id} scooter={scooter} />
+                        <ScooterProductCard key={scooter.id} scooter={scooter} autoplay={true} />
                     ))}
                 </div>
             </div>
