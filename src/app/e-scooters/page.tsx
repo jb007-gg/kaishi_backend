@@ -2,16 +2,11 @@
 
 import { scooters } from '@/lib/data';
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from '@/components/ui/carousel';
 
 export default function EScootersPage() {
   const bestSellers = scooters.slice(0, 3);
+  const otherScooters = scooters.slice(3);
+  const allScooters = scooters;
 
   return (
     <div className="bg-gray-100 dark:bg-gray-900">
@@ -26,7 +21,7 @@ export default function EScootersPage() {
         </div>
 
         {/* Best Seller Section */}
-        <div className="mb-12">
+        <div className="mb-16">
             <div className="text-center mb-8">
                 <span className="inline-block bg-[#EE3625] text-white text-xs font-bold uppercase px-3 py-1 rounded-sm">
                     SẢN PHẨM BÁN CHẠY
@@ -35,53 +30,21 @@ export default function EScootersPage() {
                     Xe máy điện học sinh
                 </h2>
             </div>
-            <div className="relative">
-                <Carousel
-                  opts={{
-                    align: "start",
-                    loop: true,
-                  }}
-                  className="w-full"
-                >
-                  <CarouselContent className="-ml-4">
-                    {bestSellers.map((scooter) => (
-                      <CarouselItem key={scooter.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                         <div className="p-1">
-                            <ScooterProductCard scooter={scooter} autoplay={true} />
-                         </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-8 z-10" />
-                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-8 z-10" />
-                </Carousel>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {bestSellers.map((scooter) => (
+                  <ScooterProductCard key={scooter.id} scooter={scooter} autoplay={true} />
+              ))}
             </div>
         </div>
 
 
         {/* All Scooters Section */}
-        <div className="border-t pt-12 mt-12">
+        <div className="border-t pt-12">
             <h2 className="text-3xl font-bold text-center mb-8">Tất cả dòng xe</h2>
-             <div className="relative">
-                 <Carousel
-                  opts={{
-                    align: "start",
-                    loop: true,
-                  }}
-                  className="w-full"
-                >
-                  <CarouselContent className="-ml-4">
-                    {scooters.map((scooter) => (
-                      <CarouselItem key={scooter.id} className="pl-4 md:basis-1/2 lg:basis-1/4">
-                         <div className="p-1">
-                            <ScooterProductCard scooter={scooter} autoplay={false} />
-                         </div>
-                      </CarouselItem>
-                    ))}
-                  </CarouselContent>
-                  <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-8 z-10" />
-                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-8 z-10" />
-                </Carousel>
+             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              {allScooters.map((scooter) => (
+                  <ScooterProductCard key={scooter.id} scooter={scooter} autoplay={false} />
+              ))}
             </div>
         </div>
       </div>

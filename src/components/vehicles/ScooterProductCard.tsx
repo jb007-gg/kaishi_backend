@@ -22,7 +22,7 @@ interface ScooterProductCardProps {
   autoplay?: boolean;
 }
 
-export function ScooterProductCard({ scooter, autoplay = true }: ScooterProductCardProps) {
+export function ScooterProductCard({ scooter, autoplay = false }: ScooterProductCardProps) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
@@ -57,7 +57,7 @@ export function ScooterProductCard({ scooter, autoplay = true }: ScooterProductC
             plugins={autoplay ? [autoplayPlugin.current] : []}
             onMouseEnter={autoplay ? autoplayPlugin.current.stop : undefined}
             onMouseLeave={autoplay ? autoplayPlugin.current.reset : undefined}
-            className="w-full"
+            className="w-full relative"
         >
           <CarouselContent>
             {scooter.images.map((img, index) => {
@@ -69,7 +69,7 @@ export function ScooterProductCard({ scooter, autoplay = true }: ScooterProductC
                       alt={img.alt}
                       fill
                       className="object-cover"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                     {img.description && (
                        <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
@@ -81,9 +81,10 @@ export function ScooterProductCard({ scooter, autoplay = true }: ScooterProductC
               );
             })}
           </CarouselContent>
-          <CarouselPrevious className="left-2 bg-white/50 hover:bg-white border-none text-gray-800" />
-          <CarouselNext className="right-2 bg-white/50 hover:bg-white border-none text-gray-800" />
+          <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/50 hover:bg-white border-none text-gray-800" />
+          <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/50 hover:bg-white border-none text-gray-800" />
         </Carousel>
+        
         <div className="flex justify-center mt-3 space-x-2">
           {Array.from({ length: count }).map((_, index) => (
             <button
