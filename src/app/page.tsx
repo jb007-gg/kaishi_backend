@@ -1,4 +1,3 @@
-
 'use client';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
@@ -18,7 +17,7 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
-import { FeaturedScooterShowcase } from '@/components/vehicles/FeaturedScooterShowcase';
+import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { WhyChooseUsSection } from '@/components/layout/WhyChooseUsSection';
 
 
@@ -142,8 +141,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured E-Scooter Showcase */}
-      <FeaturedScooterShowcase />
+      {/* Best Seller Section */}
+      <BestSellerSection />
 
       <WhyChooseUsSection />
 
