@@ -75,50 +75,35 @@ export default function RootLayout({
           )}
         </FirebaseClientProvider>
 
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-(function() {
-    if (window.ProtonXChat) {
-        return;
-    }
-
-    const script = document.createElement('script');
-    script.src = 'https://storage.googleapis.com/protonx-cdn/protonx-chatbot-bundle.min.js';
-    script.async = true;
-    
-    script.onload = function() {
-        if (window.ProtonXChat) {
-            window.ProtonXChat.init({
-                webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b56e-1d3c140ca488/chat',
-                brandName: 'ProtonX AI Assistant',
-                brandColor: 'red',
-                language: 'vi',
-                extractPageContext: true,
-                contextSelectors: ['body'],
-                maxContextLength: 5000,
-                allowFileUploads: true,
-                showWelcomeScreen: true,
-                initialMessages: [
-                    'Xin chào! 👋',
-                    'Tôi là trợ lý AI của ProtonX. Tôi có thể tư vấn về giải pháp Chatbot cho doanh nghiệp của bạn!'
-                ],
-                i18n: {
-                    vi: {
-                        title: 'Chatbot ProtonX', 
-                        subtitle: 'Trợ lý AI thông minh',
-                        inputPlaceholder: 'Nhập câu hỏi của bạn...',
-                        getStarted: 'Bắt đầu trò chuyện'
+        <Script
+            src="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.js"
+            onLoad={() => {
+                window.n8nChat.init({
+                    webhookUrl: "https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b56e-1d3c140ca488/chat",
+                    chatMode: 'popup',
+                    header: {
+                        title: 'Chatbot ProtonX',
+                        subtitle: 'Trợ lý AI thông minh'
+                    },
+                    theme: {
+                        primaryColor: '#1A73E8',
+                        header: {
+                           backgroundColor: '#1A73E8',
+                           textColor: '#FFFFFF',
+                        },
+                    },
+                    i18n: {
+                        'en-US': {
+                            input: { placeholder: 'Nhập câu hỏi của bạn...' },
+                            welcome: {
+                                title: 'Xin chào! 👋',
+                                description: 'Tôi là trợ lý AI của ProtonX. Tôi có thể tư vấn về giải pháp Chatbot cho doanh nghiệp của bạn!',
+                            },
+                        }
                     }
-                }
-            });
-        }
-    };
-    
-    document.head.appendChild(script);
-})();
-            `,
-          }}
+                });
+            }}
+            strategy="afterInteractive"
         />
       </body>
     </html>
