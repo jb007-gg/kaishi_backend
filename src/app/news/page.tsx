@@ -168,60 +168,62 @@ export default function NewsPage() {
             </main>
 
             {/* Sidebar */}
-            <aside className="lg:col-span-4 space-y-8">
-                {/* Search Bar */}
-                <div>
-                    <h3 className="text-lg font-semibold mb-3">Tìm kiếm</h3>
-                    <div className="relative">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        <Input 
-                            placeholder="Tìm kiếm từ khóa" 
-                            className="pl-10 h-11"
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                        />
-                    </div>
-                </div>
-
-                {/* Featured News */}
-                {featuredArticles.length > 0 && (
+            <aside className="lg:col-span-4">
+                 <div className="space-y-8">
+                    {/* Search Bar */}
                     <div>
-                        <h3 className="text-lg font-semibold mb-4">Tin tức nổi bật</h3>
-                        <div className="space-y-6">
-                            {promoArticle && (
-                                <Card key={promoArticle.id} className="bg-blue-600 text-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
-                                        <Link href={promoArticle.slug}>
-                                        <CardContent className="p-6">
-                                            <div className="flex items-center gap-2 mb-4">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.83,4.83,2.26,2.26,4.83,4.83l0,0L9.17,9.17,4.83,4.83Zm9.34,9.34,2.57,2.57-2.57-2.57,0,0L10.83,10.83,3.34,3.34ZM4.83,19.17,2.26,21.74l2.57-2.57,0,0L9.17,14.83,4.83,19.17Zm14.34-9.34L21.74,2.26,19.17,4.83l0,0L14.83,9.17,19.17,9.83Z" fill="#fff" /></svg>
-                                                <span className="font-bold text-sm">KAISHI</span>
-                                            </div>
-                                            <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md mb-4">
-                                                <Image src={promoArticle.imageUrl} alt={promoArticle.imageAlt} fill className="object-contain" data-ai-hint={promoArticle.imageHint} />
-                                            </div>
-                                            <h4 className="font-bold text-lg leading-tight">{promoArticle.title}</h4>
-                                            <p className="text-sm mt-2 opacity-90">{promoArticle.description}</p>
-                                            <p className="text-xs mt-3 opacity-70">{promoArticle.date}</p>
-                                        </CardContent>
-                                    </Link>
-                                </Card>
-                            )}
-
-                            <div className="grid grid-cols-2 gap-4">
-                                {regularFeatured.map(article => (
-                                    <div key={article.id} className="space-y-2 group">
-                                            <Link href={article.slug}>
-                                            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md">
-                                                <Image src={article.imageUrl} alt={article.imageAlt} fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint={article.imageHint} />
-                                            </div>
-                                            <h5 className="text-sm font-semibold leading-snug mt-2 group-hover:text-primary transition-colors">{article.title}</h5>
-                                            </Link>
-                                    </div>
-                                ))}
-                            </div>
+                        <h3 className="text-lg font-semibold mb-3">Tìm kiếm</h3>
+                        <div className="relative w-full">
+                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                            <Input 
+                                placeholder="Tìm kiếm từ khóa" 
+                                className="pl-10 h-11 w-full"
+                                value={searchQuery}
+                                onChange={(e) => setSearchQuery(e.target.value)}
+                            />
                         </div>
                     </div>
-                )}
+
+                    {/* Featured News */}
+                    {featuredArticles.length > 0 && (
+                        <div>
+                            <h3 className="text-lg font-semibold mb-4">Tin tức nổi bật</h3>
+                            <div className="space-y-6">
+                                {promoArticle && (
+                                    <Card key={promoArticle.id} className="bg-blue-600 text-white rounded-lg overflow-hidden shadow-lg hover:shadow-xl transition-shadow">
+                                            <Link href={promoArticle.slug}>
+                                            <CardContent className="p-6">
+                                                <div className="flex items-center gap-2 mb-4">
+                                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4.83,4.83,2.26,2.26,4.83,4.83l0,0L9.17,9.17,4.83,4.83Zm9.34,9.34,2.57,2.57-2.57-2.57,0,0L10.83,10.83,3.34,3.34ZM4.83,19.17,2.26,21.74l2.57-2.57,0,0L9.17,14.83,4.83,19.17Zm14.34-9.34L21.74,2.26,19.17,4.83l0,0L14.83,9.17,19.17,9.83Z" fill="#fff" /></svg>
+                                                    <span className="font-bold text-sm">KAISHI</span>
+                                                </div>
+                                                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-md mb-4">
+                                                    <Image src={promoArticle.imageUrl} alt={promoArticle.imageAlt} fill className="object-contain" data-ai-hint={promoArticle.imageHint} />
+                                                </div>
+                                                <h4 className="font-bold text-lg leading-tight">{promoArticle.title}</h4>
+                                                <p className="text-sm mt-2 opacity-90">{promoArticle.description}</p>
+                                                <p className="text-xs mt-3 opacity-70">{promoArticle.date}</p>
+                                            </CardContent>
+                                        </Link>
+                                    </Card>
+                                )}
+
+                                <div className="grid grid-cols-2 gap-4">
+                                    {regularFeatured.map(article => (
+                                        <div key={article.id} className="space-y-2 group">
+                                                <Link href={article.slug}>
+                                                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md">
+                                                    <Image src={article.imageUrl} alt={article.imageAlt} fill className="object-cover transition-transform duration-300 group-hover:scale-105" data-ai-hint={article.imageHint} />
+                                                </div>
+                                                <h5 className="text-sm font-semibold leading-snug mt-2 group-hover:text-primary transition-colors">{article.title}</h5>
+                                                </Link>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                 </div>
             </aside>
         </div>
       </div>
