@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo, useCallback } from 'react';
@@ -194,16 +193,20 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       if (!input.files) return;
       const file = input.files[0];
       if (file) {
+        setIsUploading(true);
         const url = await handleFileUpload(file);
         if (url) {
-          toast({
-            title: 'Image Uploaded',
-            description: `URL: ${url}. You can manually insert this into the editor.`,
-          });
+            const quill = (DynamicQuill as any).getEditor();
+            if (quill) {
+                const range = quill.getSelection(true);
+                quill.insertEmbed(range.index, 'image', url);
+            }
         }
+        setIsUploading(false);
       }
     };
-  }, [handleFileUpload, toast]);
+  }, [handleFileUpload]);
+
 
   const modules = useMemo(
     () => ({
@@ -215,9 +218,12 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           ['link', 'image', 'video'],
           ['clean'],
         ],
+        handlers: {
+          image: imageHandler,
+        },
       },
     }),
-    []
+    [imageHandler]
   );
 
   const onSubmit = async (values: NewsFormValues) => {
