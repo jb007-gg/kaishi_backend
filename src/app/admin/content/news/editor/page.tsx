@@ -27,7 +27,7 @@ import {
 } from 'firebase/firestore';
 import { useFirestore, useUser } from '@/firebase';
 
-import 'react-quill/dist/quill.snow.css';
+import 'react-quilljs/dist/quill.snow.css';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -47,20 +47,11 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import type ReactQuill from 'react-quill';
 
-const DynamicQuill = dynamic(
-  () => {
-    // @ts-ignore
-    const Quill = import('react-quill');
-    return Quill;
-  },
-  {
-    ssr: false,
-    loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
-  }
-);
-
+const DynamicQuill = dynamic(() => import('react-quilljs'), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
+});
 
 const formSchema = z.object({
   title: z.string().min(3, 'Tiêu đề phải có ít nhất 3 ký tự.'),
@@ -93,9 +84,11 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(!!articleId);
-  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
+  const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(
+    null
+  );
   const [isUploading, setIsUploading] = useState(false);
-  
+
   const form = useForm<NewsFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -142,13 +135,15 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   }, [articleId, firestore, form, router, toast]);
 
-  const handleTitleChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
+  const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const title = e.target.value;
     form.setValue('title', title);
     const currentSlug = form.getValues('slug');
-    if (!articleId || currentSlug === '' || slugify(form.getValues('title')) === currentSlug) {
+    if (
+      !articleId ||
+      currentSlug === '' ||
+      slugify(form.getValues('title')) === currentSlug
+    ) {
       form.setValue('slug', slugify(title), { shouldValidate: true });
     }
   };
@@ -176,7 +171,9 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   };
 
-  const handleThumbnailUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleThumbnailUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>
+  ) => {
     const file = e.target.files?.[0];
     if (file) {
       const downloadURL = await handleFileUpload(file);
@@ -186,8 +183,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       }
     }
   };
-  
-  // The image handler can be simplified as we no longer need a ref to the editor
+
   const imageHandler = useCallback(async () => {
     const input = document.createElement('input');
     input.setAttribute('type', 'file');
@@ -200,31 +196,29 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       if (file) {
         const url = await handleFileUpload(file);
         if (url) {
-            // This is a simplified approach. A more robust solution might involve
-            // using the Quill API if a ref was available, but for now we can
-            // inform the user that the image URL is ready to be inserted.
-            toast({
-                title: "Image Uploaded",
-                description: `URL: ${url}. You can manually insert this into the editor.`,
-            });
+          toast({
+            title: 'Image Uploaded',
+            description: `URL: ${url}. You can manually insert this into the editor.`,
+          });
         }
       }
     };
   }, [handleFileUpload, toast]);
 
-
-  const modules = useMemo(() => ({
-    toolbar: {
-      container: [
-        [{ header: [1, 2, 3, 4, 5, 6, false] }],
-        ['bold', 'italic', 'underline', 'strike'],
-        [{ list: 'ordered' }, { list: 'bullet' }],
-        ['link', 'image', 'video'],
-        ['clean'],
-      ],
-       // handlers: { image: imageHandler }, // Temporarily disable custom image handler to avoid ref issues
-    },
-  }), [/* imageHandler */]);
+  const modules = useMemo(
+    () => ({
+      toolbar: {
+        container: [
+          [{ header: [1, 2, 3, 4, 5, 6, false] }],
+          ['bold', 'italic', 'underline', 'strike'],
+          [{ list: 'ordered' }, { list: 'bullet' }],
+          ['link', 'image', 'video'],
+          ['clean'],
+        ],
+      },
+    }),
+    []
+  );
 
   const onSubmit = async (values: NewsFormValues) => {
     if (!user) {
@@ -302,11 +296,10 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
             </Link>
           </Button>
           <div className="flex items-center gap-4">
-            <Button
-              type="submit"
-              disabled={isSubmitting || isUploading}
-            >
-              {(isSubmitting || isUploading) && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+            <Button type="submit" disabled={isSubmitting || isUploading}>
+              {(isSubmitting || isUploading) && (
+                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              )}
               {articleId ? 'Cập nhật' : 'Xuất bản'}
             </Button>
           </div>
@@ -336,17 +329,14 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                     </FormItem>
                   )}
                 />
-                 <FormField
+                <FormField
                   control={form.control}
                   name="slug"
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel>Slug (URL)</FormLabel>
                       <FormControl>
-                        <Input
-                          placeholder="tieu-de-bai-viet"
-                          {...field}
-                        />
+                        <Input placeholder="tieu-de-bai-viet" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -357,17 +347,17 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                   name="content"
                   render={({ field }) => (
                     <FormItem>
-                        <FormLabel>Nội dung</FormLabel>
-                        <FormControl>
-                            <DynamicQuill
-                                theme="snow"
-                                value={field.value}
-                                onChange={field.onChange}
-                                modules={modules}
-                                className="bg-white dark:bg-gray-900"
-                            />
-                        </FormControl>
-                        <FormMessage />
+                      <FormLabel>Nội dung</FormLabel>
+                      <FormControl>
+                        <DynamicQuill
+                          theme="snow"
+                          value={field.value}
+                          onChange={field.onChange}
+                          modules={modules}
+                          className="bg-white dark:bg-gray-900"
+                        />
+                      </FormControl>
+                      <FormMessage />
                     </FormItem>
                   )}
                 />
@@ -395,12 +385,14 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                               className="object-cover rounded-md"
                             />
                           ) : (
-                             <div className="text-center">
-                                <UploadCloud className="mx-auto h-10 w-10 text-gray-400" />
-                                <p className="mt-2 text-sm text-gray-500">Kéo thả hoặc nhấp để tải lên</p>
+                            <div className="text-center">
+                              <UploadCloud className="mx-auto h-10 w-10 text-gray-400" />
+                              <p className="mt-2 text-sm text-gray-500">
+                                Kéo thả hoặc nhấp để tải lên
+                              </p>
                             </div>
                           )}
-                           <Input
+                          <Input
                             type="file"
                             className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                             accept="image/*"
@@ -409,7 +401,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                           />
                           {isUploading && (
                             <div className="absolute inset-0 bg-white/70 flex items-center justify-center">
-                                <Loader2 className="h-8 w-8 animate-spin" />
+                              <Loader2 className="h-8 w-8 animate-spin" />
                             </div>
                           )}
                         </div>
@@ -426,4 +418,3 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
-
