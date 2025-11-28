@@ -196,14 +196,15 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   };
   
-  const imageHandler = useCallback(() => {
+  const imageHandler = useCallback(async () => {
     const input = document.createElement('input');
     input.setAttribute('type', 'file');
     input.setAttribute('accept', 'image/*');
     input.click();
 
     input.onchange = async () => {
-      const file = input.files?.[0];
+      if (!input.files) return;
+      const file = input.files[0];
       if (file) {
         const url = await handleFileUpload(file);
         const editor = quillRef.current?.getEditor();
@@ -280,9 +281,17 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   };
   
-  const handleContentChange = (content: string, delta: any, source: string, editor: any) => {
+  const handleContentChange = (content: string, delta: any, source: string) => {
     if (source === 'user') {
-      form.setValue('content', content, { shouldValidate: true, shouldDirty: true });
+      const editor = quillRef.current?.getEditor();
+      if (editor) {
+        const text = editor.getText();
+        if (text.trim().length > 0 || content.includes('<img')) {
+          form.setValue('content', content, { shouldValidate: true, shouldDirty: true });
+        } else {
+          form.setValue('content', '', { shouldValidate: true, shouldDirty: true });
+        }
+      }
     }
   };
 
@@ -433,5 +442,3 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
-
-    

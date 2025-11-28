@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -32,7 +32,6 @@ import {
   MoreHorizontal,
   Pencil,
   Trash2,
-  FileWarning,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -50,7 +49,6 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { format } from 'date-fns';
 import { useToast } from '@/hooks/use-toast';
@@ -166,6 +164,7 @@ export default function AdminNewsListPage() {
                   articles.map((article) => (
                     <TableRow key={article.id}>
                       <TableCell>
+                        {article.thumbnailUrl && (
                         <Image
                           src={article.thumbnailUrl}
                           alt={article.title}
@@ -173,6 +172,7 @@ export default function AdminNewsListPage() {
                           height={64}
                           className="rounded-md object-cover aspect-square"
                         />
+                        )}
                       </TableCell>
                       <TableCell className="font-medium">
                         {article.title}

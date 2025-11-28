@@ -1,90 +1,77 @@
 
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useParams, notFound } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { ArrowLeft } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
+import { format } from 'date-fns';
 
-const mainArticle = {
-  title: 'Công bố thông tin Dự án Tổ hợp sản xuất ô tô - xe máy điện Kaishi',
-  description: 'Cập nhật Đánh giá tác động Môi trường – Xã Hội – Sức khỏe',
-  date: '19.05.2026',
-  imageUrl: PlaceHolderImages.find(p => p.id === 'news-main-feature')?.imageUrl || '',
-  imageAlt: 'Modern building exterior with a black car parked',
-  imageHint: 'modern architecture car',
-  slug: 'du-an-to-hop-san-xuat',
-  content: 'Nội dung chi tiết về dự án tổ hợp sản xuất ô tô và xe máy điện Kaishi. Chúng tôi cam kết mang đến những sản phẩm chất lượng cao, thân thiện với môi trường, đồng thời đóng góp vào sự phát triển bền vững của ngành công nghiệp ô tô Việt Nam. Dự án này là một bước tiến quan trọng trong chiến lược của chúng tôi, với mục tiêu xanh hóa giao thông và nâng cao chất lượng cuộc sống.'
-};
-
-const featuredArticles = [
-  {
-    id: 'promo',
-    isPromo: true,
-    title: 'ĐẶT LỊCH HẸN VÀO XƯỞNG DỊCH VỤ QUA ỨNG DỤNG KAISHI',
-    subtitle: 'TẶNG VOUCHER 50 ĐIỂM K-POINT',
-    description: 'KAISHI TẶNG 50 ĐIỂM K-POINT CHO MỖI LỊCH HẸN TỚI XƯỞNG DỊCH VỤ ĐẶT TRƯỚC THÀNH CÔNG QUA ỨNG DỤNG',
-    date: '25.11.2024',
-    imageUrl: PlaceHolderImages.find(p => p.id === 'news-promo-app')?.imageUrl || '',
-    imageAlt: 'Mobile app showcasing service booking',
-    imageHint: 'mobile app car',
-    slug: 'promo-k-point',
-    content: 'Để khuyến khích khách hàng sử dụng ứng dụng di động, Kaishi triển khai chương trình tặng 50 điểm K-Point cho mỗi lịch hẹn dịch vụ thành công. Điểm thưởng có thể được sử dụng để giảm giá cho các lần bảo dưỡng tiếp theo hoặc đổi lấy các phần quà hấp dẫn khác. Tải ứng dụng và đặt lịch ngay hôm nay!'
-  },
-  {
-    id: 'featured-1',
-    isPromo: false,
-    title: 'Kaishi lập kỷ lục Việt Nam - Cán mốc 10.000 xe bán ra',
-    imageUrl: PlaceHolderImages.find(p => p.id === 'news-featured-1')?.imageUrl || '',
-    imageAlt: 'A line of Kaishi cars on a highway',
-    imageHint: 'cars highway',
-    slug: 'ky-luc-10000-xe',
-    content: 'Với sự tin tưởng và ủng hộ của khách hàng, Kaishi đã chính thức cán mốc 10.000 xe bán ra trên toàn quốc, xác lập kỷ lục mới trong ngành xe điện Việt Nam. Đây là minh chứng cho chất lượng sản phẩm và dịch vụ của chúng tôi.'
-  },
-  {
-    id: 'featured-2',
-    isPromo: false,
-    title: 'Kaishi lập kỷ lục bàn giao hơn 2.000 xe trong một ngày',
-    imageUrl: PlaceHolderImages.find(p => p.id === 'news-featured-2')?.imageUrl || '',
-    imageAlt: 'A fleet of Kaishi cars ready for delivery',
-    imageHint: 'car fleet delivery',
-    slug: 'ky-luc-ban-giao',
-    content: 'Trong một sự kiện bàn giao xe lớn chưa từng có, Kaishi đã trao tận tay hơn 2.000 chiếc xe điện cho khách hàng chỉ trong một ngày, thể hiện năng lực sản xuất và vận hành ấn tượng của công ty.'
-  },
-   {
-    id: 'featured-3',
-    isPromo: false,
-    title: 'Kaishi ghi nhận đà tăng trưởng doanh số ấn tượng',
-    imageUrl: PlaceHolderImages.find(p => p.id === 'news-featured-3')?.imageUrl || '',
-    imageAlt: 'A green Kaishi SUV parked in a modern garage',
-    imageHint: 'green suv garage',
-    slug: 'tang-truong-doanh-so',
-    content: 'Doanh số bán hàng của Kaishi tiếp tục tăng trưởng mạnh mẽ trong quý vừa qua, khẳng định vị thế dẫn đầu trên thị trường xe máy điện. Sự kết hợp giữa công nghệ Nhật Bản và bàn tay Việt đã tạo nên những sản phẩm thực sự chinh phục người tiêu dùng.'
-  },
-   {
-    id: 'featured-4',
-    isPromo: false,
-    title: 'Kaishi chính thức bàn giao lô xe Zgoo đầu tiên cho khách hàng',
-    imageUrl: PlaceHolderImages.find(p => p.id === 'news-featured-4')?.imageUrl || '',
-    imageAlt: 'A handover ceremony for new cars',
-    imageHint: 'car handover ceremony',
-    slug: 'ban-giao-zgoo',
-    content: 'Những chiếc xe Zgoo đầu tiên đã chính thức được bàn giao đến tay khách hàng trong một buổi lễ ấm cúng. Đây là dòng xe chiến lược của Kaishi, hướng đến đối tượng học sinh, sinh viên với thiết kế năng động và mức giá hợp lý.'
-  },
-];
-
-const allArticles = [mainArticle, ...featuredArticles];
-
+interface NewsArticle {
+  id: string;
+  title: string;
+  slug: string;
+  content: string;
+  thumbnailUrl: string;
+  authorName: string;
+  createdAt: { seconds: number; nanoseconds: number };
+  updatedAt: { seconds: number; nanoseconds: number };
+}
 
 export default function NewsArticlePage() {
   const params = useParams();
   const slug = params.slug as string;
+  const firestore = useFirestore();
+  const [articleId, setArticleId] = useState<string | null>(null);
 
-  const article = allArticles.find(a => a.slug === slug);
+  // In a real app, you'd query Firestore to find the document ID from the slug.
+  // For this implementation, we assume slug is the ID for simplicity.
+  // This should be adapted if slugs and IDs are different.
+  const articleRef = useMemoFirebase(
+    () => (slug ? doc(firestore, 'news', slug) : null),
+    [firestore, slug]
+  );
+  
+  // A better approach would be to query by slug:
+  // const articleQuery = useMemoFirebase(() => query(collection(firestore, 'news'), where('slug', '==', slug), limit(1)), [firestore, slug]);
+  // const { data: articles, isLoading: isQueryLoading } = useCollection<NewsArticle>(articleQuery);
+  // const article = articles?.[0];
+  // const isLoading = isQueryLoading;
+
+  // This simplified approach uses the slug as the ID.
+  const { data: article, isLoading } = useDoc<NewsArticle>(articleRef);
+
+
+  if (isLoading) {
+    return (
+      <div className="container mx-auto max-w-4xl px-4 py-12">
+        <div className="mb-8">
+          <Skeleton className="h-10 w-48" />
+        </div>
+        <article>
+          <header className="mb-8 space-y-4">
+            <Skeleton className="h-12 w-full" />
+            <Skeleton className="h-8 w-3/4" />
+            <Skeleton className="h-4 w-1/4" />
+          </header>
+          <Skeleton className="aspect-video w-full rounded-lg mb-8" />
+          <div className="space-y-4">
+            <Skeleton className="h-6 w-full" />
+            <Skeleton className="h-6 w-full" />
+            <Skeleton className="h-6 w-5/6" />
+          </div>
+        </article>
+      </div>
+    );
+  }
 
   if (!article) {
+    // This will be triggered once loading is complete and no data is found.
     notFound();
   }
 
@@ -105,28 +92,26 @@ export default function NewsArticlePage() {
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
               {article.title}
             </h1>
-            {article.date && (
-                <p className="text-muted-foreground text-sm">
-                    Ngày đăng: {article.date}
-                </p>
-            )}
+            <p className="text-muted-foreground text-sm">
+                Tác giả: {article.authorName} - Ngày đăng: {' '}
+                {article.createdAt ? format(new Date(article.createdAt.seconds * 1000), 'dd/MM/yyyy') : 'N/A'}
+            </p>
           </header>
 
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg mb-8">
             <Image
-              src={article.imageUrl}
-              alt={article.imageAlt}
+              src={article.thumbnailUrl}
+              alt={article.title}
               fill
               className="object-cover"
               priority
-              data-ai-hint={article.imageHint}
             />
           </div>
 
-          <div className="prose dark:prose-invert max-w-none text-foreground text-base leading-relaxed">
-            <p className="font-semibold">{article.description}</p>
-            <p>{article.content}</p>
-          </div>
+          <div 
+            className="prose dark:prose-invert max-w-none text-foreground text-base leading-relaxed"
+            dangerouslySetInnerHTML={{ __html: article.content }}
+          />
         </article>
       </div>
     </div>
