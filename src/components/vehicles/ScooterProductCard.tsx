@@ -1,4 +1,3 @@
-
 'use client';
 import { useState, useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
@@ -14,8 +13,9 @@ import {
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import type { Scooter } from '@/lib/types';
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, ChevronLeft } from 'lucide-react';
 import Autoplay from "embla-carousel-autoplay";
+import { cn } from '@/lib/utils';
 
 interface ScooterProductCardProps {
   scooter: Scooter;
@@ -83,22 +83,29 @@ export function ScooterProductCard({ scooter, autoplay = false }: ScooterProduct
               );
             })}
           </CarouselContent>
-          <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2 z-10 bg-white/50 hover:bg-white border-none text-gray-800 opacity-0 group-hover:opacity-100 transition-opacity" />
-          <CarouselNext className="absolute right-2 top-1/2 -translate-y-1/2 z-10 bg-white/50 hover:bg-white border-none text-gray-800 opacity-0 group-hover:opacity-100 transition-opacity" />
+          
+           {/* New Controls - Placed outside of content for better layout control */}
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center justify-center gap-4">
+              <CarouselPrevious className="static translate-y-0 w-8 h-8 rounded-full bg-white/80 hover:bg-white shadow-md text-gray-800" />
+              
+              <div className="flex items-center gap-2">
+                {Array.from({ length: count }).map((_, index) => (
+                    <button
+                        key={index}
+                        onClick={() => scrollTo(index)}
+                        className={cn(
+                          'h-1 rounded-full transition-all duration-300',
+                          current === index ? 'w-5 bg-primary' : 'w-2 bg-gray-300'
+                        )}
+                        aria-label={`Go to slide ${index + 1}`}
+                    />
+                ))}
+              </div>
+
+              <CarouselNext className="static translate-y-0 w-8 h-8 rounded-full bg-white/80 hover:bg-white shadow-md text-gray-800" />
+          </div>
+
         </Carousel>
-        
-        <div className="absolute bottom-4 left-0 right-0 flex justify-center space-x-2 z-10">
-          {Array.from({ length: count }).map((_, index) => (
-            <button
-                key={index}
-                onClick={() => scrollTo(index)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                current === index ? 'w-4 bg-white' : 'w-1.5 bg-white/50'
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-            />
-            ))}
-        </div>
       </CardContent>
 
       <div className="mt-4 text-left p-2">
