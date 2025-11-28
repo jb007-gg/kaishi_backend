@@ -1,4 +1,3 @@
-
 'use client';
 
 import { scooters } from '@/lib/data';
@@ -45,8 +44,8 @@ export default function EScootersPage() {
                   </CarouselItem>
                 ))}
               </CarouselContent>
-              <CarouselPrevious className="ml-14" />
-              <CarouselNext className="mr-14" />
+              <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10" />
+              <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-10" />
             </Carousel>
         </div>
       </div>
