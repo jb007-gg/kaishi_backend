@@ -61,43 +61,44 @@ export default function RootLayout({
             </>
           )}
           <Toaster />
-        </FirebaseClientProvider>
-        {/* Chatbot */}
-        <Script 
-          src="https://storage.googleapis.com/protonx-cdn/protonx-chatbot-bundle.min.js"
-          strategy="afterInteractive"
-        />
-        <Script id="init-chatbot" strategy="afterInteractive">
-          {`
-            const checkLib = setInterval(() => {
-              if (window.ProtonXChat) {
-                clearInterval(checkLib);
-                window.ProtonXChat.init({
-                  webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b5_6e-1d3c140ca488/chat',
-                  brandName: 'Kaishi AI Assistant',
-                  brandColor: '#00d3f3',
-                  language: 'vi',
-                  extractPageContext: false,
-                  allowFileUploads: true,
-                  showWelcomeScreen: true,
-                  initialMessages: [
-                    'Xin chào! 👋',
-                    'Tôi là trợ lý Website Kaishi. Tôi có thể giúp gì cho bạn?',
-                  ],
-                  i18n: {
-                    vi: {
-                      title: 'Tôi là trợ lý Website Kaishi',
-                      subtitle: 'Hỗ trợ 24/7',
-                      inputPlaceholder: 'Nhập tin nhắn...',
-                      getStarted: 'Bắt đầu',
+          
+          {/* Chatbot Scripts */}
+          <Script 
+            src="https://storage.googleapis.com/protonx-cdn/protonx-chatbot-bundle.min.js"
+            strategy="afterInteractive"
+          />
+          <Script id="init-chatbot" strategy="afterInteractive">
+            {`
+              const checkLib = setInterval(() => {
+                if (window.ProtonXChat) {
+                  clearInterval(checkLib);
+                  window.ProtonXChat.init({
+                    webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b5_6e-1d3c140ca488/chat',
+                    brandName: 'Kaishi AI Assistant',
+                    brandColor: '#00d3f3',
+                    language: 'vi',
+                    extractPageContext: false,
+                    allowFileUploads: true,
+                    showWelcomeScreen: true,
+                    initialMessages: [
+                      'Xin chào! 👋',
+                      'Tôi là trợ lý Website Kaishi. Tôi có thể giúp gì cho bạn?',
+                    ],
+                    i18n: {
+                      vi: {
+                        title: 'Tôi là trợ lý Website Kaishi',
+                        subtitle: 'Hỗ trợ 24/7',
+                        inputPlaceholder: 'Nhập tin nhắn...',
+                        getStarted: 'Bắt đầu',
+                      },
                     },
-                  },
-                });
-                console.log('✅ Kaishi Chatbot Ready!');
-              }
-            }, 500);
-          `}
-        </Script>
+                  });
+                  console.log('✅ Kaishi Chatbot Ready!');
+                }
+              }, 500);
+            `}
+          </Script>
+        </FirebaseClientProvider>
       </body>
     </html>
   );
