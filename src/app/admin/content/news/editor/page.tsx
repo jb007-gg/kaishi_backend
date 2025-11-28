@@ -27,7 +27,7 @@ import {
 } from 'firebase/firestore';
 import { useFirestore, useUser } from '@/firebase';
 
-import 'react-quilljs/dist/quill.snow.css';
+import 'quill/dist/quill.snow.css'; // Corrected CSS import path
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -418,3 +418,5 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
+
+    
