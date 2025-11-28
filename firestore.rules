@@ -99,7 +99,7 @@ service cloud.firestore {
      * @path /news/{articleId}
      */
     match /news/{articleId} {
-      allow get, list: if true;
+      allow read: if true;
       allow write: if isAdmin();
     }
 
