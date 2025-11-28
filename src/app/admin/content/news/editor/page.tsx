@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -46,12 +46,19 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import type { Quill } from 'quill';
+import ReactQuill, { Quill } from 'react-quill';
 
-const DynamicQuill = dynamic(() => import('react-quill'), {
-  ssr: false,
-  loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
-});
+const QuillWrapper = dynamic(
+  async () => {
+    const { default: RQ } = await import('react-quill');
+    // eslint-disable-next-line react/display-name
+    return ({ forwardedRef, ...props }: any) => <RQ ref={forwardedRef} {...props} />;
+  },
+  { ssr: false,
+    loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
+   }
+);
+
 
 const formSchema = z.object({
   title: z.string().min(3, 'Tiêu đề phải có ít nhất 3 ký tự.'),
@@ -81,7 +88,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const firestore = useFirestore();
   const { user } = useUser();
   const { toast } = useToast();
-  const quillRef = useRef<any>(null);
+  const quillRef = useRef<ReactQuill>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(!!articleId);
@@ -355,8 +362,8 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                     <FormItem>
                       <FormLabel>Nội dung</FormLabel>
                       <FormControl>
-                        <DynamicQuill
-                          ref={quillRef}
+                        <QuillWrapper
+                          forwardedRef={quillRef}
                           theme="snow"
                           value={field.value}
                           onChange={field.onChange}
