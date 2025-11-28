@@ -172,7 +172,7 @@ export default function NewsPage() {
                  <div className="space-y-8">
                     {/* Search Bar */}
                     <div>
-                        <h3 className="text-lg font-semibold mb-3">Tìm kiếm</h3>
+                        <h3 className="text-sm font-semibold mb-3">Tìm kiếm</h3>
                         <div className="relative w-full">
                             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
                             <Input 
