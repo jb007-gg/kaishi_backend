@@ -197,7 +197,7 @@ export default function LoginPage() {
             <Button
               variant="outline"
               onClick={() => handleOAuthSignIn('google')}
-              disabled={true || isLoading || !!isOauthLoading}
+              disabled={isLoading || !!isOauthLoading}
             >
               {isOauthLoading === 'google' ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
@@ -210,7 +210,7 @@ export default function LoginPage() {
               variant="outline"
               onClick={() => handleOAuthSignIn('facebook')}
               className="bg-[#1877F2] text-white hover:bg-[#166fe5] hover:text-white"
-              disabled={true || isLoading || !!isOauthLoading}
+              disabled={isLoading || !!isOauthLoading}
             >
               {isOauthLoading === 'facebook' ? (
                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
