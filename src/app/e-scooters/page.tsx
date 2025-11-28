@@ -16,13 +16,17 @@ export default function EScootersPage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {scooters.map((scooter) => (
-            <ScooterProductCard key={scooter.id} scooter={scooter} />
-          ))}
+        <BestSellerSection />
+
+        <div className="border-t pt-12 mt-12">
+            <h2 className="text-3xl font-bold text-center mb-8">Tất cả dòng xe</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {scooters.map((scooter) => (
+                <ScooterProductCard key={scooter.id} scooter={scooter} />
+              ))}
+            </div>
         </div>
       </div>
-      <BestSellerSection />
     </div>
   );
 }

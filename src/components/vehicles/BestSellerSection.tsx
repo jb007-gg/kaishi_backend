@@ -1,138 +1,33 @@
 
 'use client';
 
-import { useState } from 'react';
-import Image from 'next/image';
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Heart, ChevronRight, ChevronLeft } from 'lucide-react';
+import { ScooterProductCard } from './ScooterProductCard';
 import { scooters } from '@/lib/data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { cn } from '@/lib/utils';
 
-const PRODUCTS_PER_VIEW = 3;
 
 export function BestSellerSection() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+    const bestSellers = scooters.slice(0, 3); // Lấy 3 sản phẩm đầu tiên làm bán chạy
 
-  const handlePrev = () => {
-    setCurrentIndex((prevIndex) => Math.max(prevIndex - 1, 0));
-  };
+    return (
+        <section className="py-16 bg-transparent" data-ai-hint="best seller section">
+            <div className="container mx-auto px-4">
+                {/* Section Header */}
+                <div className="text-center mb-8">
+                    <span className="inline-block bg-[#EE3625] text-white text-xs font-bold uppercase px-3 py-1 rounded-sm">
+                        SẢN PHẨM BÁN CHẠY
+                    </span>
+                    <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-2">
+                        Xe máy điện học sinh
+                    </h2>
+                </div>
 
-  const handleNext = () => {
-    setCurrentIndex((prevIndex) =>
-      Math.min(prevIndex + 1, scooters.length - PRODUCTS_PER_VIEW)
-    );
-  };
-
-  const canScrollPrev = currentIndex > 0;
-  const canScrollNext = currentIndex < scooters.length - PRODUCTS_PER_VIEW;
-
-  return (
-    <section className="py-16 bg-white" data-ai-hint="best seller section">
-      <div className="container mx-auto px-4">
-        {/* Section Header */}
-        <div className="text-center">
-          <span className="inline-block bg-[#EE3625] text-white text-xs font-bold uppercase px-3 py-1 rounded-sm">
-            SẢN PHẨM BÁN CHẠY
-          </span>
-          <h2 className="text-2xl font-bold text-gray-800 mt-2">
-            Xe máy điện học sinh
-          </h2>
-        </div>
-
-        {/* Product Carousel */}
-        <div className="relative mt-8">
-            <div className="overflow-hidden">
-                <motion.div
-                    className="flex"
-                    animate={{ x: `calc(-${currentIndex * (100 / PRODUCTS_PER_VIEW)}% - ${currentIndex * 0.75}rem)` }}
-                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-                >
-                    {scooters.map((scooter) => {
-                         const image = PlaceHolderImages.find((img) => img.id === scooter.images[0].id);
-                         return (
-                            <div key={scooter.id} className="flex-shrink-0 w-full md:w-1/3 pr-3">
-                                <Card className="group overflow-hidden rounded-lg shadow-sm hover:shadow-lg transition-shadow duration-300 h-full flex flex-col">
-                                    <CardContent className="p-0 flex-grow flex flex-col">
-                                        <div className="relative aspect-square">
-                                            <Link href={`/e-scooters/${scooter.slug}`}>
-                                            {image && (
-                                                <Image
-                                                src={image.imageUrl}
-                                                alt={scooter.name}
-                                                fill
-                                                className="object-cover transition-transform duration-300 group-hover:scale-105"
-                                                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                                                data-ai-hint={image.imageHint}
-                                                />
-                                            )}
-                                            </Link>
-                                            <Button
-                                            size="icon"
-                                            variant="ghost"
-                                            className="absolute top-2 right-2 bg-white/70 hover:bg-white text-gray-600 hover:text-red-500 rounded-full h-8 w-8"
-                                            >
-                                            <Heart className="h-4 w-4" />
-                                            <span className="sr-only">Like</span>
-                                            </Button>
-                                        </div>
-                                        <div className="p-4 flex flex-col flex-grow">
-                                            <div className="flex-grow">
-                                                <p className="text-sm text-gray-600">{scooter.name}</p>
-                                                <p className="text-lg font-bold text-black mt-1">
-                                                {new Intl.NumberFormat('vi-VN', {
-                                                    style: 'currency',
-                                                    currency: 'VND',
-                                                }).format(scooter.price)}
-                                                </p>
-                                            </div>
-                                            <Button
-                                                asChild
-                                                size="sm"
-                                                className="bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-4 h-8 mt-4 w-fit-content self-end"
-                                            >
-                                                <Link href={`/booking?model=${scooter.slug}`}>
-                                                <span className="text-xs font-bold">MUA NGAY</span>
-                                                <ChevronRight className="ml-1 h-4 w-4" />
-                                                </Link>
-                                            </Button>
-                                        </div>
-                                    </CardContent>
-                                </Card>
-                            </div>
-                         );
-                    })}
-                </motion.div>
+                {/* Product Grid */}
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {bestSellers.map((scooter) => (
+                        <ScooterProductCard key={scooter.id} scooter={scooter} />
+                    ))}
+                </div>
             </div>
-        </div>
-
-        {/* New Centered Navigation */}
-        <div className="flex justify-center items-center gap-4 mt-8">
-            <Button 
-                onClick={handlePrev} 
-                disabled={!canScrollPrev} 
-                variant="outline"
-                size="icon" 
-                className="rounded-full bg-black text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-                <ChevronLeft />
-                 <span className="sr-only">Previous</span>
-            </Button>
-             <Button 
-                onClick={handleNext} 
-                disabled={!canScrollNext} 
-                variant="outline" 
-                size="icon" 
-                className="rounded-full bg-black text-white shadow-md hover:bg-gray-800 disabled:opacity-30 disabled:cursor-not-allowed"
-            >
-                <ChevronRight />
-                <span className="sr-only">Next</span>
-            </Button>
-        </div>
-      </div>
-    </section>
-  );
+        </section>
+    );
 }

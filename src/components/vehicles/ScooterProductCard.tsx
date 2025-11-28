@@ -1,6 +1,6 @@
 
 'use client';
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { CarouselApi } from '@/components/ui/carousel';
@@ -15,11 +15,16 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import type { Scooter } from '@/lib/types';
 import { ChevronRight } from 'lucide-react';
+import Autoplay from "embla-carousel-autoplay";
 
 export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
+
+  const autoplayPlugin = useRef(
+    Autoplay({ delay: 3000, stopOnInteraction: true })
+  );
 
    const onSelect = useCallback((api: CarouselApi) => {
     if (!api) return;
@@ -41,7 +46,14 @@ export function ScooterProductCard({ scooter }: { scooter: Scooter }) {
   return (
     <Card className="border-none shadow-none bg-white">
       <CardContent className="p-0">
-        <Carousel setApi={setApi} opts={{ loop: true }} className="w-full">
+        <Carousel 
+            setApi={setApi} 
+            opts={{ loop: true }} 
+            plugins={[autoplayPlugin.current]}
+            onMouseEnter={autoplayPlugin.current.stop}
+            onMouseLeave={autoplayPlugin.current.reset}
+            className="w-full"
+        >
           <CarouselContent>
             {scooter.images.map((img, index) => {
               return (
