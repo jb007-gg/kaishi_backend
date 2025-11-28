@@ -1,4 +1,5 @@
 
+'use client';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import './globals.css';
@@ -6,17 +7,12 @@ import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
 import { MainLayout } from '@/components/layout/MainLayout';
+import { usePathname } from 'next/navigation';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
+import { PromotionalPopup } from '@/components/promotional/PromotionalPopup';
 
-export const metadata: Metadata = {
-  title: {
-    default: 'Electron Motors',
-    template: '%s | Electron Motors',
-  },
-  description: 'The future of electric mobility.',
-  icons: {
-    icon: '/favicon.ico',
-  },
-};
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -32,6 +28,9 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const pathname = usePathname();
+  const isAdminPage = pathname.startsWith('/admin');
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -52,7 +51,17 @@ export default function RootLayout({
       </head>
       <body className={cn('font-body antialiased flex flex-col min-h-screen')}>
         <FirebaseClientProvider>
-          <MainLayout>{children}</MainLayout>
+           {isAdminPage ? (
+            <main className="flex-1">{children}</main>
+          ) : (
+            <>
+              <Header />
+              <main className="flex-1">{children}</main>
+              <NewsletterSignup />
+              <Footer />
+              <PromotionalPopup />
+            </>
+          )}
           <Toaster />
         </FirebaseClientProvider>
         {/* Chatbot */}
@@ -67,10 +76,11 @@ export default function RootLayout({
                 if (window.ProtonXChat) {
                   clearInterval(checkLib);
                   window.ProtonXChat.init({
-                    webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b56e-1d3c140ca488/chat',
-                    brandName: 'iGen AI Assistant',
+                    webhookUrl: 'https://gizaoo8ow.tino.page/webhook/2a23ab3e-bef6-4a14-a5fc-5024628b7047/chat',
+                    brandName: 'Kaishi AI Assistant',
                     brandColor: '#00d3f3',
                     language: 'vi',
+                    streaming: false,
                     extractPageContext: true,
                     contextSelectors: ['body'],
                     maxContextLength: 5000,
@@ -78,11 +88,11 @@ export default function RootLayout({
                     showWelcomeScreen: true,
                     initialMessages: [
                       'Xin chào! 👋',
-                      'Tôi là trợ lý AI của iGen. Tôi có thể giúp gì cho bạn?',
+                      'Tôi là trợ lý Website Kaishi. Tôi có thể giúp gì cho bạn?',
                     ],
                     i18n: {
                       vi: {
-                        title: 'Trợ lý AI của iGen',
+                        title: 'Tôi là trợ lý Website Kaishi',
                         subtitle: 'Hỗ trợ 24/7',
                         inputPlaceholder: 'Nhập tin nhắn...',
                         getStarted: 'Bắt đầu',
