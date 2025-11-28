@@ -1,6 +1,7 @@
 
 import { scooters } from '@/lib/data';
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
+import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 
 export default function EScootersPage() {
   return (
@@ -21,6 +22,7 @@ export default function EScootersPage() {
           ))}
         </div>
       </div>
+      <BestSellerSection />
     </div>
   );
 }
