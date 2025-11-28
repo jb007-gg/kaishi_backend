@@ -90,19 +90,23 @@ export default function NewsPage() {
 
   const { data: allArticles, isLoading } = useCollection<NewsArticle>(newsQuery);
 
-  const filteredArticles = useMemo(() => {
-    if (!allArticles) return [];
-    return allArticles.filter(article => {
+  const { mainArticle, featuredArticles } = useMemo(() => {
+    if (!allArticles) return { mainArticle: null, featuredArticles: [] };
+
+    const filtered = allArticles.filter(article => {
       const matchesCategory = activeTab === 'all' || article.category === activeTab;
       const matchesSearch = searchQuery === '' ||
         article.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (article.content && article.content.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchesCategory && matchesSearch;
     });
+
+    const main = filtered.length > 0 ? filtered[0] : null;
+    const featured = filtered.slice(1, 5);
+    
+    return { mainArticle: main, featuredArticles: featured };
   }, [activeTab, searchQuery, allArticles]);
 
-  const mainArticle = filteredArticles.length > 0 ? filteredArticles[0] : null;
-  const featuredArticles = filteredArticles.slice(1, 5);
 
   return (
     <div className="bg-background">
@@ -174,7 +178,7 @@ export default function NewsPage() {
               {/* Featured News */}
               {isLoading && (
                  <div>
-                    <Skeleton className="h-6 w-1/2 mb-4" />
+                    <h3 className="text-lg font-semibold mb-4">Tin tức nổi bật</h3>
                     <div className="grid grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Skeleton className="aspect-[16/10] w-full rounded-md" />
@@ -206,3 +210,4 @@ export default function NewsPage() {
     </div>
   );
 }
+
