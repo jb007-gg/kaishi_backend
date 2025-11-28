@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -46,6 +46,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
+import type { Quill } from 'quill';
 
 const DynamicQuill = dynamic(() => import('react-quill'), {
   ssr: false,
@@ -80,6 +81,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const firestore = useFirestore();
   const { user } = useUser();
   const { toast } = useToast();
+  const quillRef = useRef<any>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(!!articleId);
@@ -183,7 +185,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   };
 
-  const imageHandler = useCallback(async () => {
+  const imageHandler = useCallback(() => {
     const input = document.createElement('input');
     input.setAttribute('type', 'file');
     input.setAttribute('accept', 'image/*');
@@ -192,15 +194,13 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     input.onchange = async () => {
       if (!input.files) return;
       const file = input.files[0];
-      if (file) {
+      if (file && quillRef.current) {
         setIsUploading(true);
         const url = await handleFileUpload(file);
         if (url) {
-            const quill = (DynamicQuill as any).getEditor();
-            if (quill) {
-                const range = quill.getSelection(true);
-                quill.insertEmbed(range.index, 'image', url);
-            }
+            const editor = quillRef.current.getEditor() as Quill;
+            const range = editor.getSelection(true);
+            editor.insertEmbed(range.index, 'image', url);
         }
         setIsUploading(false);
       }
@@ -356,6 +356,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                       <FormLabel>Nội dung</FormLabel>
                       <FormControl>
                         <DynamicQuill
+                          ref={quillRef}
                           theme="snow"
                           value={field.value}
                           onChange={field.onChange}
