@@ -79,7 +79,6 @@ export default function RootLayout({
                   language: 'vi',
                   extractPageContext: false,
                   allowFileUploads: true,
-                  enableStreaming: false,
                   showWelcomeScreen: true,
                   initialMessages: [
                     'Xin chào! 👋',
