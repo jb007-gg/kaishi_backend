@@ -1,4 +1,3 @@
-
 'use client';
 import Script from 'next/script';
 import './globals.css';
@@ -69,39 +68,37 @@ export default function RootLayout({
         />
         <Script id="init-chatbot" strategy="afterInteractive">
           {`
-            window.addEventListener('load', function() {
-              const checkLib = setInterval(() => {
-                if (window.ProtonXChat) {
-                  clearInterval(checkLib);
-                  window.ProtonXChat.init({
-                    webhookUrl: 'https://gizaoo8ow.tino.page/webhook/2a23ab3e-bef6-4a14-a5fc-5024628b7047/chat',
-                    brandName: 'Kaishi AI Assistant',
-                    brandColor: '#00d3f3',
-                    language: 'vi',
-                    streaming: false,
-                    forceNonStreaming: true,
-                    extractPageContext: true,
-                    contextSelectors: ['body'],
-                    maxContextLength: 5000,
-                    allowFileUploads: true,
-                    showWelcomeScreen: true,
-                    initialMessages: [
-                      'Xin chào! 👋',
-                      'Tôi là trợ lý Website Kaishi. Tôi có thể giúp gì cho bạn?',
-                    ],
-                    i18n: {
-                      vi: {
-                        title: 'Tôi là trợ lý Website Kaishi',
-                        subtitle: 'Hỗ trợ 24/7',
-                        inputPlaceholder: 'Nhập tin nhắn...',
-                        getStarted: 'Bắt đầu',
-                      },
+            const checkLib = setInterval(() => {
+              if (window.ProtonXChat) {
+                clearInterval(checkLib);
+                window.ProtonXChat.init({
+                  webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b56e-1d3c140ca488/chat',
+                  brandName: 'Kaishi AI Assistant',
+                  brandColor: '#00d3f3',
+                  language: 'vi',
+                  streaming: false,
+                  forceNonStreaming: true,
+                  extractPageContext: true,
+                  contextSelectors: ['body'],
+                  maxContextLength: 5000,
+                  allowFileUploads: true,
+                  showWelcomeScreen: true,
+                  initialMessages: [
+                    'Xin chào! 👋',
+                    'Tôi là trợ lý Website Kaishi. Tôi có thể giúp gì cho bạn?',
+                  ],
+                  i18n: {
+                    vi: {
+                      title: 'Tôi là trợ lý Website Kaishi',
+                      subtitle: 'Hỗ trợ 24/7',
+                      inputPlaceholder: 'Nhập tin nhắn...',
+                      getStarted: 'Bắt đầu',
                     },
-                  });
-                  console.log('✅ iGen Chatbot Ready!');
-                }
-              }, 500);
-            });
+                  },
+                });
+                console.log('✅ Kaishi Chatbot Ready!');
+              }
+            }, 500);
           `}
         </Script>
       </body>
