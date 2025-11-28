@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -8,7 +8,6 @@ import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { v4 as uuidv4 } from 'uuid';
-import dynamic from 'next/dynamic';
 
 import {
   getStorage,
@@ -26,7 +25,6 @@ import {
 } from 'firebase/firestore';
 import { useFirestore, useUser } from '@/firebase';
 
-import 'react-quill/dist/quill.snow.css';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -44,12 +42,32 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
+import {
+  ArrowLeft,
+  Loader2,
+  UploadCloud,
+  Bold,
+  Italic,
+  Strikethrough,
+  List,
+  ListOrdered,
+  Link as LinkIcon,
+  ImageIcon,
+} from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast as sonnerToast } from 'sonner';
-
-// Use dynamic import for ReactQuill to prevent SSR issues
-const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
+import {
+  useEditor,
+  EditorContent,
+  BubbleMenu,
+  FloatingMenu,
+  type Editor,
+} from '@tiptap/react';
+import StarterKit from '@tiptap/starter-kit';
+import Placeholder from '@tiptap/extension-placeholder';
+import TiptapLink from '@tiptap/extension-link';
+import TiptapImage from '@tiptap/extension-image';
+import { cn } from '@/lib/utils';
 
 const formSchema = z.object({
   title: z.string().min(3, 'Tiêu đề phải có ít nhất 3 ký tự.'),
@@ -74,18 +92,99 @@ function slugify(text: string): string {
     .replace(/\-\-+/g, '-');
 }
 
+const TiptapMenuBar = ({ editor }: { editor: Editor | null }) => {
+  if (!editor) {
+    return null;
+  }
+
+  const handleImageUpload = async () => {
+    const input = document.createElement('input');
+    input.setAttribute('type', 'file');
+    input.setAttribute('accept', 'image/*');
+    input.click();
+
+    input.onchange = async () => {
+      const file = input.files?.[0];
+      if (file) {
+        // This is a placeholder for your actual upload logic
+        sonnerToast.info('Đang tải ảnh lên...');
+        const storage = getStorage();
+        const fileExtension = file.name.split('.').pop();
+        const fileName = `${uuidv4()}.${fileExtension}`;
+        const storageRef = ref(storage, `news_images/${fileName}`);
+        try {
+          const snapshot = await uploadBytes(storageRef, file);
+          const downloadURL = await getDownloadURL(snapshot.ref);
+          editor.chain().focus().setImage({ src: downloadURL }).run();
+          sonnerToast.success('Tải ảnh lên thành công!');
+        } catch (error) {
+          console.error('Error uploading file:', error);
+          sonnerToast.error('Tải ảnh lên thất bại.');
+        }
+      }
+    };
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-2 p-2 border-b">
+      <Button
+        type="button"
+        variant={editor.isActive('bold') ? 'secondary' : 'ghost'}
+        size="icon"
+        onClick={() => editor.chain().focus().toggleBold().run()}
+      >
+        <Bold />
+      </Button>
+      <Button
+        type="button"
+        variant={editor.isActive('italic') ? 'secondary' : 'ghost'}
+        size="icon"
+        onClick={() => editor.chain().focus().toggleItalic().run()}
+      >
+        <Italic />
+      </Button>
+      <Button
+        type="button"
+        variant={editor.isActive('strike') ? 'secondary' : 'ghost'}
+        size="icon"
+        onClick={() => editor.chain().focus().toggleStrike().run()}
+      >
+        <Strikethrough />
+      </Button>
+      <Button
+        type="button"
+        variant={editor.isActive('bulletList') ? 'secondary' : 'ghost'}
+        size="icon"
+        onClick={() => editor.chain().focus().toggleBulletList().run()}
+      >
+        <List />
+      </Button>
+      <Button
+        type="button"
+        variant={editor.isActive('orderedList') ? 'secondary' : 'ghost'}
+        size="icon"
+        onClick={() => editor.chain().focus().toggleOrderedList().run()}
+      >
+        <ListOrdered />
+      </Button>
+      <Button type="button" variant="ghost" size="icon" onClick={handleImageUpload}>
+        <ImageIcon />
+      </Button>
+    </div>
+  );
+};
+
 export function NewsEditor({ articleId }: NewsEditorProps) {
   const router = useRouter();
   const firestore = useFirestore();
   const { user } = useUser();
   const { toast } = useToast();
-  const quillRef = useRef<any>(null);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isLoading, setIsLoading] = useState(!!articleId);
   const [thumbnailPreview, setThumbnailPreview] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
-  
+
   const form = useForm<NewsFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -97,10 +196,37 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     mode: 'onChange',
   });
 
+  const editor = useEditor({
+    extensions: [
+      StarterKit,
+      Placeholder.configure({
+        placeholder: 'Viết nội dung ở đây...',
+      }),
+      TiptapLink.configure({
+        openOnClick: false,
+        autolink: true,
+      }),
+      TiptapImage.configure({
+        inline: true,
+      }),
+    ],
+    content: '',
+    editorProps: {
+      attributes: {
+        class:
+          'prose dark:prose-invert prose-sm sm:prose-base lg:prose-lg xl:prose-2xl m-5 focus:outline-none min-h-[400px]',
+      },
+    },
+    onUpdate: ({ editor }) => {
+      form.setValue('content', editor.getHTML(), { shouldValidate: true });
+    },
+    immediatelyRender: false,
+  });
+
   const storage = getStorage();
 
   useEffect(() => {
-    if (articleId && firestore) {
+    if (articleId && firestore && editor) {
       const fetchArticle = async () => {
         try {
           const docRef = doc(firestore, 'news', articleId);
@@ -114,6 +240,9 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
               content: data.content,
             };
             form.reset(formData);
+            if (data.content) {
+                editor.commands.setContent(data.content);
+            }
             if (data.thumbnailUrl) {
               setThumbnailPreview(data.thumbnailUrl);
             }
@@ -136,7 +265,13 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       };
       fetchArticle();
     }
-  }, [articleId, firestore, form, router, toast]);
+  }, [articleId, firestore, form, router, toast, editor]);
+  
+    useEffect(() => {
+    return () => {
+      editor?.destroy();
+    };
+  }, [editor]);
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const title = e.target.value;
@@ -154,12 +289,14 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const handleFileUpload = async (file: File): Promise<string | null> => {
     if (!file) return null;
     setIsUploading(true);
+    sonnerToast.info('Đang tải ảnh lên...');
     try {
       const fileExtension = file.name.split('.').pop();
       const fileName = `${uuidv4()}.${fileExtension}`;
       const storageRef = ref(storage, `news_images/${fileName}`);
       const snapshot = await uploadBytes(storageRef, file);
       const downloadURL = await getDownloadURL(snapshot.ref);
+      sonnerToast.success('Tải lên thành công!');
       return downloadURL;
     } catch (error) {
       console.error('Error uploading file:', error);
@@ -183,45 +320,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   };
 
-  const imageHandler = useCallback(async () => {
-    const input = document.createElement('input');
-    input.setAttribute('type', 'file');
-    input.setAttribute('accept', 'image/*');
-    input.click();
-
-    input.onchange = async () => {
-      const file = input.files?.[0];
-      if (file) {
-        const url = await handleFileUpload(file);
-        if (url && quillRef.current) {
-          const editor = quillRef.current.getEditor();
-          const range = editor.getSelection(true);
-          editor.insertEmbed(range.index, 'image', url);
-        }
-      }
-    };
-  }, [handleFileUpload]);
-  
-  const modules = useMemo(() => ({
-    toolbar: {
-      container: [
-        [{ 'header': [1, 2, 3, 4, 5, 6, false] }],
-        ['bold', 'italic', 'underline', 'strike'],
-        [{ 'list': 'ordered'}, { 'list': 'bullet' }],
-        [{ 'script': 'sub'}, { 'script': 'super' }],
-        [{ 'indent': '-1'}, { 'indent': '+1' }],
-        [{ 'direction': 'rtl' }],
-        [{ 'color': [] }, { 'background': [] }],
-        [{ 'align': [] }],
-        ['link', 'image', 'video'],
-        ['clean']
-      ],
-      handlers: {
-        image: imageHandler,
-      }
-    },
-  }), [imageHandler]);
-
   const onSubmit = async (values: NewsFormValues) => {
     if (!user) {
       toast({
@@ -231,11 +329,11 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       });
       return;
     }
-     if (!values.content || values.content === '<p><br></p>') {
+    const contentIsEmpty = !values.content || values.content === '<p></p>';
+    if (contentIsEmpty) {
       sonnerToast.error('Nội dung không được để trống.');
       return;
     }
-
 
     setIsSubmitting(true);
     try {
@@ -247,12 +345,10 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       };
 
       if (articleId) {
-        // Update existing document
         const docRef = doc(firestore, 'news', articleId);
         await setDoc(docRef, dataToSave, { merge: true });
         toast({ title: 'Thành công', description: 'Đã cập nhật bài viết.' });
       } else {
-        // Create new document
         const collectionRef = collection(firestore, 'news');
         await addDoc(collectionRef, {
           ...dataToSave,
@@ -356,15 +452,9 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                     <FormItem>
                       <FormLabel>Nội dung</FormLabel>
                       <FormControl>
-                        <div className="relative w-full rounded-md border border-input bg-background min-h-[500px]">
-                           <ReactQuill
-                                ref={quillRef}
-                                theme="snow"
-                                modules={modules}
-                                value={field.value}
-                                onChange={field.onChange}
-                                className="h-[450px]"
-                           />
+                        <div className="w-full rounded-md border border-input bg-background">
+                          <TiptapMenuBar editor={editor} />
+                          <EditorContent editor={editor} />
                         </div>
                       </FormControl>
                       <FormMessage />
