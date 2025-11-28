@@ -42,7 +42,7 @@ import {
 import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
-import Editor from 'novel';
+import { Editor } from 'novel';
 import type { JSONContent } from 'novel';
 import { toast as sonnerToast } from 'sonner';
 
