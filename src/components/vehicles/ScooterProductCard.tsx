@@ -24,29 +24,10 @@ interface ScooterProductCardProps {
 
 export function ScooterProductCard({ scooter, autoplay = false }: ScooterProductCardProps) {
   const [api, setApi] = useState<CarouselApi>();
-  const [current, setCurrent] = useState(0);
-  const [count, setCount] = useState(0);
-
+  
   const autoplayPlugin = useRef(
     Autoplay({ delay: 3000, stopOnInteraction: true })
   );
-
-  useEffect(() => {
-    if (!api) {
-      return;
-    }
-    setCount(api.scrollSnapList().length);
-    setCurrent(api.selectedScrollSnap());
-
-    const onSelect = () => {
-      setCurrent(api.selectedScrollSnap());
-    };
-
-    api.on('select', onSelect);
-    return () => {
-      api.off('select', onSelect);
-    };
-  }, [api]);
 
   return (
     <Card className="border-none shadow-none bg-white dark:bg-black overflow-hidden group h-full flex flex-col">
@@ -82,29 +63,13 @@ export function ScooterProductCard({ scooter, autoplay = false }: ScooterProduct
             ))}
           </CarouselContent>
 
-          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full px-4">
-              <div className="flex items-center justify-center gap-3 py-1 px-2 rounded-full bg-black/20 backdrop-blur-sm w-fit mx-auto">
-                    <CarouselPrevious
-                        className="relative w-7 h-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none -translate-x-0 -translate-y-0 left-0 top-0"
-                    />
-                    <div className="flex items-center gap-1.5">
-                        {Array.from({ length: count }).map((_, index) => (
-                        <button
-                            key={index}
-                            onClick={() => api?.scrollTo(index)}
-                            className={cn(
-                            'h-1 rounded-full transition-all duration-300',
-                            current === index ? 'w-5 bg-white' : 'w-2 bg-white/50'
-                            )}
-                            aria-label={`Go to image ${index + 1}`}
-                        />
-                        ))}
-                    </div>
-                    <CarouselNext
-                         className="relative w-7 h-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none -translate-x-0 -translate-y-0 right-0 top-0"
-                    />
-              </div>
-          </div>
+          <CarouselPrevious
+            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none opacity-0 group-hover:opacity-100 transition-opacity"
+          />
+          <CarouselNext
+            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none opacity-0 group-hover:opacity-100 transition-opacity"
+          />
+          
         </Carousel>
       </CardContent>
 
