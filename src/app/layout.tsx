@@ -1,12 +1,10 @@
 
 'use client';
-import type { Metadata } from 'next';
 import Script from 'next/script';
 import './globals.css';
 import { cn } from '@/lib/utils';
 import { Toaster } from '@/components/ui/toaster';
 import { FirebaseClientProvider } from '@/firebase';
-import { MainLayout } from '@/components/layout/MainLayout';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
@@ -81,6 +79,7 @@ export default function RootLayout({
                     brandColor: '#00d3f3',
                     language: 'vi',
                     streaming: false,
+                    forceNonStreaming: true,
                     extractPageContext: true,
                     contextSelectors: ['body'],
                     maxContextLength: 5000,
