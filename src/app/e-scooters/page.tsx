@@ -1,12 +1,75 @@
 'use client';
 
-import { scooters } from '@/lib/data';
+import { useState, useCallback, useEffect } from 'react';
+import Link from 'next/link';
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselApi,
+  CarouselPrevious,
+  CarouselNext
+} from '@/components/ui/carousel';
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
+import { scooters } from '@/lib/data';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
+import { ChevronRight } from 'lucide-react';
+
+
+const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefined, className?: string }) => {
+    const [current, setCurrent] = useState(0);
+    const [count, setCount] = useState(0);
+
+    const scrollPrev = useCallback(() => {
+        api?.scrollPrev();
+    }, [api]);
+
+    const scrollNext = useCallback(() => {
+        api?.scrollNext();
+    }, [api]);
+
+    useEffect(() => {
+        if (!api) {
+            return;
+        }
+        setCount(api.scrollSnapList().length);
+        setCurrent(api.selectedScrollSnap());
+
+        api.on('select', () => {
+            setCurrent(api.selectedScrollSnap());
+        });
+    }, [api]);
+
+    return (
+        <div className={cn("flex items-center justify-center gap-3 mt-8", className)}>
+            <CarouselPrevious onClick={scrollPrev} className="static translate-y-0 w-10 h-10 rounded-full bg-white hover:bg-gray-100 shadow-md text-gray-800 border" />
+            
+            <div className="flex items-center gap-2">
+                {Array.from({ length: count }).map((_, index) => (
+                    <button
+                        key={index}
+                        onClick={() => api?.scrollTo(index)}
+                        className={cn(
+                          'h-1.5 rounded-full transition-all duration-300',
+                          current === index ? 'w-6 bg-primary' : 'w-3 bg-gray-300'
+                        )}
+                        aria-label={`Go to slide ${index + 1}`}
+                    />
+                ))}
+            </div>
+
+            <CarouselNext onClick={scrollNext} className="static translate-y-0 w-10 h-10 rounded-full bg-white hover:bg-gray-100 shadow-md text-gray-800 border" />
+        </div>
+    );
+};
+
 
 export default function EScootersPage() {
   const bestSellers = scooters.slice(0, 3);
-  const otherScooters = scooters.slice(3);
   const allScooters = scooters;
+  const [bestSellersApi, setBestSellersApi] = useState<CarouselApi>();
+  const [allScootersApi, setAllScootersApi] = useState<CarouselApi>();
 
   return (
     <div className="bg-gray-100 dark:bg-gray-900">
@@ -22,30 +85,40 @@ export default function EScootersPage() {
 
         {/* Best Seller Section */}
         <div className="mb-16">
-            <div className="text-center mb-8">
-                <span className="inline-block bg-[#EE3625] text-white text-xs font-bold uppercase px-3 py-1 rounded-sm">
-                    SẢN PHẨM BÁN CHẠY
-                </span>
-                <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-2">
-                    Xe máy điện học sinh
-                </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="text-center mb-8">
+            <span className="inline-block bg-[#EE3625] text-white text-xs font-bold uppercase px-3 py-1 rounded-sm">
+              SẢN PHẨM BÁN CHẠY
+            </span>
+            <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-2">
+              Xe máy điện học sinh
+            </h2>
+          </div>
+          <Carousel setApi={setBestSellersApi} opts={{ align: 'start', loop: true }} className="w-full">
+            <CarouselContent className="-ml-4">
               {bestSellers.map((scooter) => (
-                  <ScooterProductCard key={scooter.id} scooter={scooter} autoplay={true} />
+                <CarouselItem key={scooter.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
+                  <ScooterProductCard scooter={scooter} />
+                </CarouselItem>
               ))}
-            </div>
+            </CarouselContent>
+            <ProductCarouselControls api={bestSellersApi} />
+          </Carousel>
         </div>
 
 
         {/* All Scooters Section */}
         <div className="border-t pt-12">
-            <h2 className="text-3xl font-bold text-center mb-8">Tất cả dòng xe</h2>
-             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+          <h2 className="text-3xl font-bold text-center mb-8">Tất cả dòng xe</h2>
+          <Carousel setApi={setAllScootersApi} opts={{ align: 'start', loop: true }} className="w-full">
+            <CarouselContent className="-ml-4">
               {allScooters.map((scooter) => (
-                  <ScooterProductCard key={scooter.id} scooter={scooter} autoplay={false} />
+                <CarouselItem key={scooter.id} className="pl-4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                  <ScooterProductCard scooter={scooter} />
+                </CarouselItem>
               ))}
-            </div>
+            </CarouselContent>
+             <ProductCarouselControls api={allScootersApi} />
+          </Carousel>
         </div>
       </div>
     </div>
