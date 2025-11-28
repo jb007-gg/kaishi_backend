@@ -9,6 +9,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 import { PromotionalPopup } from '@/components/promotional/PromotionalPopup';
+import { ChatbotWidget } from '@/components/layout/ChatbotWidget';
 
 const organizationSchema = {
   "@context": "https://schema.org",
@@ -23,12 +24,6 @@ const organizationSchema = {
     "availableLanguage": ["Vietnamese", "English"]
   }
 };
-
-declare global {
-    interface Window {
-        n8nChat: any;
-    }
-}
 
 export default function RootLayout({
   children,
@@ -76,44 +71,10 @@ export default function RootLayout({
               <NewsletterSignup />
               <Footer />
               <PromotionalPopup />
+              <ChatbotWidget />
             </>
           )}
         </FirebaseClientProvider>
-
-        {!isAdminPage && (
-            <Script
-                src="https://cdn.jsdelivr.net/npm/@n8n/chat/dist/chat.js"
-                strategy="afterInteractive"
-                onLoad={() => {
-                    if (window.n8nChat) {
-                        window.n8nChat.init({
-                            webhookUrl: "https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b56e-1d3c140ca488/chat",
-                            chatMode: 'popup',
-                            header: {
-                                title: 'Chatbot ProtonX',
-                                subtitle: 'Trợ lý AI thông minh'
-                            },
-                            theme: {
-                                primaryColor: '#1A73E8',
-                                header: {
-                                   backgroundColor: '#1A73E8',
-                                   textColor: '#FFFFFF',
-                                },
-                            },
-                            i18n: {
-                                'en-US': {
-                                    input: { placeholder: 'Nhập câu hỏi của bạn...' },
-                                    welcome: {
-                                        title: 'Xin chào! 👋',
-                                        description: 'Tôi là trợ lý AI của ProtonX. Tôi có thể tư vấn về giải pháp Chatbot cho doanh nghiệp của bạn!',
-                                    },
-                                }
-                            }
-                        });
-                    }
-                }}
-            />
-        )}
       </body>
     </html>
   );
