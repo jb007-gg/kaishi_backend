@@ -99,7 +99,7 @@
     {
       "id": "e-scooter-feliz-side",
       "description": "Side of Feliz scooter",
-      "imageUrl": "https://images.unsplash.com/photo-1733753835846-3a4cabf96b49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzY29vdGVyJTIwc2lkZXxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1733753835846-3a4cabf96b49?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxzY29vdGVyJTIwc2lkZXxlbnwwfHx8fDE3NjQyMjc0NzB8MA&ixlib-rb-4.1.0&q=80&w=1080",
       "imageHint": "scooter side"
     },
     {
@@ -173,6 +173,42 @@
       "description": "Friends laughing and riding e-scooters together on a sunny day.",
       "imageUrl": "https://images.unsplash.com/photo-1630165538965-1077884615b1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxmcmllbmRzJTIwcmlkaW5nJTIwZXNjb290ZXJzfGVufDB8fHx8MTcyMjAwMzE2NHww&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "friends scooter"
+    },
+    {
+      "id": "news-main-feature",
+      "description": "Modern building exterior with a black car parked",
+      "imageUrl": "https://images.unsplash.com/photo-1644749700856-a82a92828a1b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBjYXJ8ZW58MHx8fHwxNzY0MzE0Njc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "modern architecture car"
+    },
+    {
+      "id": "news-promo-app",
+      "description": "Mobile app showcasing service booking on a phone screen",
+      "imageUrl": "https://images.unsplash.com/photo-1614909069855-0210f3f201a1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtb2JpbGUlMjBhcHAlMjBjYXJ8ZW58MHx8fHwxNzY0MzE0Njc2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mobile app car"
+    },
+    {
+      "id": "news-featured-1",
+      "description": "A line of cars on a highway",
+      "imageUrl": "https://images.unsplash.com/photo-1615310500979-3b4012b4e8e7?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjYXJzJTIwaGlnaHdheXxlbnwwfHx8fDE3NjQzMTQ2NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cars highway"
+    },
+    {
+      "id": "news-featured-2",
+      "description": "A fleet of cars ready for delivery",
+      "imageUrl": "https://images.unsplash.com/photo-1688054005456-466170816196?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjYXIlMjBmbGVldCUyMGRlbGl2ZXJ5fGVufDB8fHx8MTc2NDMxNDY3Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car fleet delivery"
+    },
+    {
+      "id": "news-featured-3",
+      "description": "A green SUV parked in a modern garage",
+      "imageUrl": "https://images.unsplash.com/photo-1650741445437-0c377faf92a5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxncmVlbiUyMHN1diUyMGdhcmFnZXxlbnwwfHx8fDE3NjQzMTQ2NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "green suv garage"
+    },
+    {
+      "id": "news-featured-4",
+      "description": "A handover ceremony for new cars",
+      "imageUrl": "https://images.unsplash.com/photo-1761312834081-ed741185c0a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y2FyJTIwaGFuZG92ZXIlMjBjZXJlbW9ueXxlbnwwfHx8fDE3NjQzMTQ2NzZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "car handover ceremony"
     }
   ]
 }
