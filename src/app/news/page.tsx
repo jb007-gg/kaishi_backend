@@ -172,17 +172,15 @@ export default function NewsPage() {
                 {/* Search Bar */}
                 <div>
                     <h3 className="text-lg font-semibold mb-3">Tìm kiếm</h3>
-                    <form onSubmit={(e) => e.preventDefault()}>
-                        <div className="relative">
-                            <Input 
-                                placeholder="Tìm kiếm từ khóa" 
-                                className="pl-10 h-11"
-                                value={searchQuery}
-                                onChange={(e) => setSearchQuery(e.target.value)}
-                             />
-                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                        </div>
-                    </form>
+                    <div className="relative">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                        <Input 
+                            placeholder="Tìm kiếm từ khóa" 
+                            className="pl-10 h-11"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
                 </div>
 
                 {/* Featured News */}
