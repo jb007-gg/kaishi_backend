@@ -60,41 +60,19 @@ export default function AdminDashboardPage() {
       <div className="grid gap-6 md:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle>Firebase Connection Status</CardTitle>
-          </CardHeader>
-          <CardContent>
-            {isUserLoading ? (
-              <div className="space-y-2">
-                <Skeleton className="h-4 w-[250px]" />
-                <Skeleton className="h-4 w-[200px]" />
-              </div>
-            ) : user ? (
-              <div>
-                <p className="text-sm font-medium">
-                  Logged In User:
-                  <span className="font-normal text-muted-foreground ml-2">
-                    {user.email}
-                  </span>
-                </p>
-                <p className="text-sm font-medium mt-1">
-                  User ID:
-                  <span className="font-normal text-muted-foreground ml-2">
-                    {user.uid}
-                  </span>
-                </p>
-              </div>
-            ) : (
-              <p className="text-sm text-destructive">Not logged in.</p>
-            )}
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader>
             <CardTitle>Hoạt động gần đây</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-muted-foreground">Chưa có hoạt động nào.</p>
           </CardContent>
+        </Card>
+        <Card>
+            <CardHeader>
+                <CardTitle>Cài đặt nhanh</CardTitle>
+            </CardHeader>
+             <CardContent>
+                <p className="text-muted-foreground">Truy cập nhanh các khu vực quản lý.</p>
+             </CardContent>
         </Card>
       </div>
     </div>
