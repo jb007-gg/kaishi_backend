@@ -10,7 +10,7 @@ import { Footer } from '@/components/layout/Footer';
 import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 import { LeadGenPopup } from '@/components/promotional/LeadGenPopup';
 import { ChatbotWidget } from '@/components/layout/ChatbotWidget';
-import { Toaster as SonnerToaster } from 'sonner';
+import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 
 
 const organizationSchema = {
