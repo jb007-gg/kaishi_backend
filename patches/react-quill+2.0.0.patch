@@ -1,0 +1,62 @@
+--- a/node_modules/react-quill/lib/index.js
++++ b/node_modules/react-quill/lib/index.js
+@@ -410,7 +410,7 @@
+ 	},
+ 
+ 	getEditor: function() {
+-		return this.editor;
++		return this.editor.current;
+ 	},
+ 
+ 	focus: function() {
+@@ -428,7 +428,7 @@
+ 	},
+ 
+ 	getEditorNode: function() {
+-		return ReactDOM.findDOMNode(this.editor);
++		return this.editor.current;
+ 	},
+ 
+ 	getEditingArea: function() {
+@@ -436,7 +436,7 @@
+ 	},
+ 
+ 	getSelection: function() {
+-		return this.editor.getSelection();
++		return this.editor.current.getSelection();
+ 	},
+ 
+ 	getBounds: function(index, length) {
+@@ -444,11 +444,11 @@
+ 	},
+ 
+ 	getText: function(index, length) {
+-		return this.editor.getText(index, length);
++		return this.editor.current.getText(index, length);
+ 	},
+ 
+ 	getContents: function(index, length) {
+-		return this.editor.getContents(index, length);
++		return this.editor.current.getContents(index, length);
+ 	},
+ 
+ 	setContents: function(contents, source) {
+@@ -456,15 +456,15 @@
+ 	},
+ 
+ 	getLength: function() {
+-		return this.editor.getLength();
++		return this.editor.current.getLength();
+ 	},
+ 
+ 	insertEmbed: function(index, type, value, source) {
+-		this.editor.insertEmbed(index, type, value, source);
++		this.editor.current.insertEmbed(index, type, value, source);
+ 	},
+ 
+ 	insertText: function(index, text, formats, source) {
+-		this.editor.insertText(index, text, formats, source);
++		this.editor.current.insertText(index, text, formats, source);
+ 	}
+ 
+ });

@@ -48,17 +48,8 @@ import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast as sonnerToast } from 'sonner';
 
-// Forward ref wrapper for ReactQuill
-const QuillWrapper = dynamic(
-    async () => {
-        const { default: RQ } = await import('react-quill');
-        // eslint-disable-next-line react/display-name
-        return ({ forwardedRef, ...props }: { forwardedRef: React.Ref<any>, [key: string]: any }) => {
-            return <RQ ref={forwardedRef} {...props} />;
-        };
-    },
-    { ssr: false }
-);
+// Use dynamic import for ReactQuill to prevent SSR issues
+const ReactQuill = dynamic(() => import('react-quill'), { ssr: false });
 
 const formSchema = z.object({
   title: z.string().min(3, 'Tiêu đề phải có ít nhất 3 ký tự.'),
@@ -366,8 +357,8 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                       <FormLabel>Nội dung</FormLabel>
                       <FormControl>
                         <div className="relative w-full rounded-md border border-input bg-background min-h-[500px]">
-                           <QuillWrapper
-                                forwardedRef={quillRef}
+                           <ReactQuill
+                                ref={quillRef}
                                 theme="snow"
                                 modules={modules}
                                 value={field.value}
