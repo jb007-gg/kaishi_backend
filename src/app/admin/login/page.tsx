@@ -55,14 +55,25 @@ export default function AdminLoginPage() {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
     try {
-      await signInWithEmailAndPassword(auth, values.email, values.password);
-      router.push('/admin/dashboard');
+      const userCredential = await signInWithEmailAndPassword(auth, values.email, values.password);
+      // Specifically check if the logged-in user is the admin
+      if (userCredential.user.email === 'admin@kaishi.vn') {
+        router.push('/admin/dashboard');
+      } else {
+        // If a non-admin user tries to log in here, sign them out and show an error.
+        await auth.signOut();
+        toast({
+          variant: 'destructive',
+          title: 'Access Denied',
+          description: 'You do not have permission to access the admin area.',
+        });
+      }
     } catch (error: any) {
-      console.error('Login Error:', error);
+      console.error('Admin Login Error:', error);
       toast({
         variant: 'destructive',
         title: 'Login Failed',
-        description: error.message || 'An unknown error occurred. Please check your credentials and try again.',
+        description: 'Invalid credentials. Please try again.',
       });
     } finally {
       setIsLoading(false);
@@ -71,7 +82,7 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-900">
-      <Card className="w-full max-w-sm">
+      <Card className="w-full max-w-sm mx-4">
         <CardHeader className="text-center">
           <Image
             src="/images/logo_kaishi.png"
@@ -99,6 +110,7 @@ export default function AdminLoginPage() {
                         type="email"
                         placeholder="admin@kaishi.vn"
                         {...field}
+                        disabled={isLoading}
                       />
                     </FormControl>
                     <FormMessage />
@@ -112,7 +124,7 @@ export default function AdminLoginPage() {
                   <FormItem>
                     <FormLabel>Password</FormLabel>
                     <FormControl>
-                      <Input type="password" placeholder="••••••••" {...field} />
+                      <Input type="password" placeholder="••••••••" {...field} disabled={isLoading} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -120,7 +132,7 @@ export default function AdminLoginPage() {
               />
               <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                {isLoading ? 'Logging in...' : 'Sign In'}
+                {isLoading ? 'Signing In...' : 'Sign In'}
               </Button>
             </form>
           </Form>
