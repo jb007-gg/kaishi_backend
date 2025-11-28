@@ -1,29 +1,68 @@
---- a/node_modules/react-quill/lib/component.js
-+++ b/node_modules/react-quill/lib/component.js
-@@ -23,7 +23,7 @@
- 	'see', 'https://github.com/zenoamaro/react-quill#the-unprivileged-editor'
- );
- 
--var findDOMNode = ReactDOM.findDOMNode;
-+var findDOMNode = function(ref) { return ref; };
- 
- var QuillComponent = React.createClass({
- 
-@@ -37,7 +37,7 @@
+--- a/node_modules/react-quill/lib/index.js
++++ b/node_modules/react-quill/lib/index.js
+@@ -428,7 +428,7 @@
  	},
  
- 	setEditorRef: function(ref) {
+ 	setEditorRef: function setEditorRef(ref) {
 -		this.editor = ref;
-+		this.editor = { current: ref };
++		this.editingArea = ref;
  	},
  
- 	getEditor: function() {
-@@ -53,7 +53,7 @@
+ 	setEditorSelection: function setEditorSelection(range) {
+@@ -476,7 +476,7 @@
  
- 	getEditingArea: function() {
- 		!this.quill
--		? "development" !== 'production' ? invariant(false, 'getEditingArea() can only be called after the editor is mounted.') : invariant(false)
-+		? ("development" !== 'production' ? invariant(false, 'getEditingArea() can only be called after the editor is mounted.') : invariant(false))
- 		: void 0;
- 		return findDOMNode(this.editor).querySelector('.ql-editor');
+ 	getEditor: function getEditor() {
+ 		if (!this.editor) throw new Error('The editor is not mounted.');
+-		return this.editor;
++		return this.editor.getEditor();
  	},
+ 
+ 	/**
+@@ -484,8 +484 `
+ 	 * @return {DOMNode}
+ 	 */
+ 	getEditingArea: function getEditingArea() {
+-		if (!this.editor) throw new Error('The editor is not mounted.');
+-		return this.editingArea;
++		if (!this.editingArea) throw new Error('The editor is not mounted.');
++		// eslint-disable-next-line react/no-find-dom-node
++		return ReactDOM.findDOMNode(this.editingArea);
+ 	},
+ 
+ 	/**
+@@ -522,12 +522,12 @@
+ 			// The editor is still a DOM node, so we can find it.
+ 			if (this.state.generation > 1) {
+ 				// eslint-disable-next-line react/no-find-dom-node
+-				this.editingArea = findDOMNode(this).getElementsByClassName('ql-editor')[0];
++				this.editingArea = ReactDOM.findDOMNode(this).getElementsByClassName('ql-editor')[0];
+ 			}
+ 		} else {
+ 			// The editor has been wrapped in a QuillComponent.
+-			if (!this.editor) throw new Error('The editor is not mounted.');
+-			this.editingArea = this.editor.getEditingArea();
++			if (!this.editingArea) throw new Error('The editor is not mounted.');
++			this.editingArea = this.editingArea.getEditingArea();
+ 		}
+ 	},
+ 
+@@ -578,9 +578,8 @@
+ 		}
+ 
+ 		return React.createElement(
+-			'div',
+-			elementProps,
+-			this.state.generation === 1 ?
++			'div', elementProps,
++			this.state.generation === 1 ? React.createElement(QuillComponent, allProps) :
+ 			// In the new reconciler, we need to re-key the editor.
+ 			React.createElement(
+ 				'div',
+@@ -589,7 +588,6 @@
+ 			)
+ 		);
+ 	}
+-
+ });
+ 
+ module.exports = ReactQuill;
