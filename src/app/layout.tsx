@@ -1,3 +1,4 @@
+
 'use client';
 import Script from 'next/script';
 import './globals.css';
@@ -72,16 +73,13 @@ export default function RootLayout({
               if (window.ProtonXChat) {
                 clearInterval(checkLib);
                 window.ProtonXChat.init({
-                  webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b56e-1d3c140ca488/chat',
+                  webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b5_6e-1d3c140ca488/chat',
                   brandName: 'Kaishi AI Assistant',
                   brandColor: '#00d3f3',
                   language: 'vi',
-                  streaming: false,
-                  forceNonStreaming: true,
-                  extractPageContext: true,
-                  contextSelectors: ['body'],
-                  maxContextLength: 5000,
+                  extractPageContext: false,
                   allowFileUploads: true,
+                  enableStreaming: false,
                   showWelcomeScreen: true,
                   initialMessages: [
                     'Xin chào! 👋',
