@@ -78,18 +78,11 @@ export default function RootLayout({
           <Toaster />
         </FirebaseClientProvider>
         
-        {/* ProtonX Chatbot Integration - CORS Fixed */}
+        {/* ProtonX Chatbot Integration - Moved here to fix syntax error */}
         <Script 
           src="https://storage.googleapis.com/protonx-cdn/protonx-chatbot-bundle.min.js"
           strategy="afterInteractive"
-          onLoad={() => {
-            console.log('📦 Chatbot library loaded');
-          }}
-          onError={(e) => {
-            console.error('❌ Failed to load chatbot library:', e);
-          }}
         />
-        
         <Script 
           id="init-kaishi-chatbot" 
           strategy="afterInteractive"
@@ -107,31 +100,21 @@ export default function RootLayout({
                   
                   try {
                     window.ProtonXChat.init({
-                      // IMPORTANT: Webhook URL - cần kiểm tra CORS settings
                       webhookUrl: 'https://gizaoo8ow.tino.page/webhook/6de21563-83bb-417c-b5_6e-1d3c140ca488/chat',
-                      
-                      // Branding
                       brandName: 'Kaishi AI Assistant',
                       brandColor: '#00d3f3',
-                      
-                      // Language & Features
                       language: 'vi',
-                      extractPageContext: false, // Tắt để tránh CORS issues
-                      allowFileUploads: false,   // Tắm tạm để tránh CORS issues
+                      extractPageContext: false,
+                      forceNonStreaming: true,
+                      allowFileUploads: false,
                       showWelcomeScreen: true,
-                      
-                      // CORS Handling - Thêm retry logic
                       retryAttempts: 3,
                       retryDelay: 1000,
-                      
-                      // Initial Messages
                       initialMessages: [
                         'Xin chào! 👋',
                         'Tôi là trợ lý AI của Kaishi - Electron Motors.',
                         'Tôi có thể giúp gì cho bạn hôm nay?'
                       ],
-                      
-                      // Localization
                       i18n: {
                         vi: {
                           title: 'Kaishi AI Assistant',
@@ -140,50 +123,14 @@ export default function RootLayout({
                           sendButton: 'Gửi',
                           getStarted: 'Bắt đầu',
                           closeButton: 'Đóng',
-                          
-                          // Error messages
                           errorMessage: 'Xin lỗi, đã có lỗi xảy ra. Vui lòng thử lại sau.',
                           connectionError: 'Không thể kết nối. Vui lòng kiểm tra kết nối mạng.',
                           retrying: 'Đang thử lại...',
                         }
                       },
-                      
-                      // Custom Error Handler
                       onError: (error) => {
                         console.error('🔴 Chatbot Error:', error);
-                        
-                        // Kiểm tra nếu là CORS error
-                        if (error.message && error.message.includes('CORS')) {
-                          console.warn('⚠️ CORS Error detected. Please configure webhook CORS settings.');
-                          console.warn('📝 Add these domains to CORS allowlist:');
-                          console.warn('   - https://9000-firebase-studio-*.cloudworkstations.dev');
-                          console.warn('   - https://www.electron-motors.com');
-                        }
-                        
-                        // Kiểm tra nếu là network error
-                        if (error.message && error.message.includes('Failed to fetch')) {
-                          console.warn('⚠️ Network Error. Check webhook URL and CORS configuration.');
-                        }
                       },
-                      
-                      // Analytics callbacks
-                      onMessageSent: (message) => {
-                        console.log('💬 Message sent:', message.substring(0, 50) + '...');
-                      },
-                      
-                      onMessageReceived: (response) => {
-                        console.log('✅ Response received');
-                      },
-                      
-                      onChatOpen: () => {
-                        console.log('📖 Chat opened');
-                      },
-                      
-                      onChatClose: () => {
-                        console.log('📕 Chat closed');
-                      },
-                      
-                      // Custom Styling
                       customStyles: {
                         chatButton: {
                           bottom: '24px',
@@ -207,20 +154,10 @@ export default function RootLayout({
                         }
                       }
                     });
-                    
                     console.log('✅ Kaishi AI Chatbot initialized successfully!');
-                    console.log('🎨 Brand: Kaishi - Electron Motors');
-                    console.log('🌐 Language: Vietnamese (vi)');
-                    console.log('⚠️  Note: If you see CORS errors, configure webhook CORS settings');
-                    
                   } catch (error) {
                     console.error('❌ Failed to initialize Kaishi Chatbot:', error);
-                    console.error('💡 Troubleshooting:');
-                    console.error('   1. Check webhook URL is correct');
-                    console.error('   2. Verify CORS settings on webhook server');
-                    console.error('   3. Test webhook endpoint manually');
                   }
-                  
                   return;
                 }
                 
@@ -229,12 +166,6 @@ export default function RootLayout({
                   console.warn('⚠️ Chatbot library not loaded after 30 seconds');
                 }
               }, 500);
-              
-              // Global cleanup function
-              window.stopChatbotInit = () => {
-                clearInterval(checkAndInit);
-                console.log('🛑 Chatbot initialization stopped');
-              };
             })();
           `}
         </Script>
