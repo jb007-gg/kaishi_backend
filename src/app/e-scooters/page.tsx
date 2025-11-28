@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useCallback, useEffect } from 'react';
-import Link from 'next/link';
 import {
   Carousel,
   CarouselContent,
@@ -13,8 +12,6 @@ import {
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
 import { scooters } from '@/lib/data';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
-import { ChevronRight } from 'lucide-react';
 
 
 const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefined, className?: string }) => {
@@ -97,7 +94,7 @@ export default function EScootersPage() {
             <CarouselContent className="-ml-4">
               {bestSellers.map((scooter) => (
                 <CarouselItem key={scooter.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                  <ScooterProductCard scooter={scooter} />
+                  <ScooterProductCard scooter={scooter} autoplay={true} />
                 </CarouselItem>
               ))}
             </CarouselContent>
@@ -113,7 +110,7 @@ export default function EScootersPage() {
             <CarouselContent className="-ml-4">
               {allScooters.map((scooter) => (
                 <CarouselItem key={scooter.id} className="pl-4 sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
-                  <ScooterProductCard scooter={scooter} />
+                  <ScooterProductCard scooter={scooter} autoplay={false}/>
                 </CarouselItem>
               ))}
             </CarouselContent>
