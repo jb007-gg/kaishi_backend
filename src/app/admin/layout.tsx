@@ -29,8 +29,8 @@ export default function ProtectedAdminLayout({
       if (user) {
         router.replace('/');
       } else {
-        // If there is no user at all, redirect to the admin login page.
-        router.replace('/admin/login');
+        // If there is no user at all, redirect to the main login page.
+        router.replace('/login');
       }
     }
     // This effect should run whenever the loading state, user, or admin status changes.
