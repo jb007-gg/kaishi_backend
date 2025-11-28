@@ -1,7 +1,6 @@
-
 'use client';
 
-import { useUser } from '@/firebase/provider';
+import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
@@ -12,7 +11,7 @@ export default function ProtectedAdminLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const { user, isUserLoading } = useUser();
+  const { user, loading: isUserLoading } = useUser();
   const router = useRouter();
 
   const isAdmin = user && user.email === 'admin@kaishi.vn';
