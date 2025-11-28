@@ -27,7 +27,7 @@ import {
 } from 'firebase/firestore';
 import { useFirestore, useUser } from '@/firebase';
 
-import 'quill/dist/quill.snow.css'; // Corrected CSS import path
+import 'react-quill/dist/quill.snow.css';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -48,7 +48,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ArrowLeft, Loader2, UploadCloud } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 
-const DynamicQuill = dynamic(() => import('react-quilljs'), {
+const DynamicQuill = dynamic(() => import('react-quill'), {
   ssr: false,
   loading: () => <Skeleton className="h-[400px] w-full rounded-md" />,
 });
@@ -418,5 +418,3 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
-
-    
