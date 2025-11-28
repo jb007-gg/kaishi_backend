@@ -24,29 +24,34 @@ export default function EScootersPage() {
           </p>
         </div>
 
-        <BestSellerSection />
+        <div className="mb-12">
+          <BestSellerSection />
+        </div>
+
 
         <div className="border-t pt-12 mt-12">
             <h2 className="text-3xl font-bold text-center mb-8">Tất cả dòng xe</h2>
-             <Carousel
-              opts={{
-                align: "start",
-                loop: true,
-              }}
-              className="w-full"
-            >
-              <CarouselContent className="-ml-4">
-                {scooters.map((scooter) => (
-                  <CarouselItem key={scooter.id} className="pl-4 md:basis-1/2 lg:basis-1/4">
-                     <div className="p-1">
-                        <ScooterProductCard scooter={scooter} autoplay={false} />
-                     </div>
-                  </CarouselItem>
-                ))}
-              </CarouselContent>
-              <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 z-10" />
-              <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 z-10" />
-            </Carousel>
+             <div className="relative">
+                 <Carousel
+                  opts={{
+                    align: "start",
+                    loop: true,
+                  }}
+                  className="w-full"
+                >
+                  <CarouselContent className="-ml-4">
+                    {scooters.map((scooter) => (
+                      <CarouselItem key={scooter.id} className="pl-4 md:basis-1/2 lg:basis-1/4">
+                         <div className="p-1">
+                            <ScooterProductCard scooter={scooter} autoplay={false} />
+                         </div>
+                      </CarouselItem>
+                    ))}
+                  </CarouselContent>
+                  <CarouselPrevious className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-8 z-10" />
+                  <CarouselNext className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-8 z-10" />
+                </Carousel>
+            </div>
         </div>
       </div>
     </div>
