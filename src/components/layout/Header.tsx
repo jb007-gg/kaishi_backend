@@ -13,8 +13,8 @@ import { usePathname } from 'next/navigation';
 const navLinks = [
   { href: '/about', label: 'Giới thiệu' },
   { href: '/e-scooters', label: 'Xe máy điện' },
-  { href: '/news', label: 'Tin tức' },
   { href: '#', label: 'Dịch vụ hậu mãi' },
+  { href: '/news', label: 'Tin tức' },
   { href: '#', label: 'Pin & Trạm sạc' },
 ];
 
