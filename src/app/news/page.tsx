@@ -126,7 +126,7 @@ export default function NewsPage() {
                     : 'text-muted-foreground hover:text-primary'
                 )}
               >
-                {link.category === 'press' ? 'Báo chí viết về VinFast' : link.label}
+                {link.label}
               </button>
             ))}
           </nav>
@@ -230,3 +230,5 @@ export default function NewsPage() {
     </div>
   );
 }
+
+    
