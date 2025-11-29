@@ -33,6 +33,12 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '6000-firebase-studio-*.cloudworkstations.dev',
       },
+      {
+        protocol: 'https',
+        hostname: 'firebasestorage.googleapis.com',
+        port: '',
+        pathname: '/**',
+      }
     ],
   },
 };
