@@ -5,6 +5,7 @@ import { useState, useEffect, useRef } from 'react';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface NewsArticle {
   id: string;
@@ -148,7 +149,11 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
                             ))}
                         </ul>
                     ) : (
-                        <p className="pl-4 text-xs text-muted-foreground">Không có tiêu đề trong bài viết này.</p>
+                        <div className="space-y-3 pl-4">
+                            <Skeleton className="h-4 w-3/4" />
+                            <Skeleton className="h-4 w-1/2" />
+                            <Skeleton className="h-4 w-2/3" />
+                        </div>
                     )}
                 </div>
             </div>
@@ -162,6 +167,14 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
               {article.title}
             </h1>
           </header>
+
+           <div className="prose prose-lg dark:prose-invert max-w-none">
+              {article.thumbnailUrl ? (
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg mb-8 shadow-lg not-prose">
+                    {/* The image is removed as requested */}
+                </div>
+              ) : null}
+            </div>
 
           <div
             ref={contentRef}
