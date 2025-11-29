@@ -1,5 +1,4 @@
 
-
 export type Vehicle = {
   id: string;
   slug: string;
@@ -21,29 +20,19 @@ export type Vehicle = {
 };
 
 export type DetailedSpecs = {
-  colors: string;
-  nominalPower: string;
   maxPower: string;
-  motorType: string;
   batteryType: string;
   batteryCapacity: string;
-  batteryWeight: string;
-  chargerType: string;
   chargingTime: string;
-  batteryPosition: string;
-  motorWaterproofing: string;
-  shockAbsorber: string;
-  brake: string;
-  wheelbase: string;
-  trunkVolume: string;
+  weight: string;
   dimensions: string;
+  colorString: string;
+  suspension: string;
+  trunkVolume: string;
   groundClearance: string;
-  tireSize: string;
-  payload: string;
-  headlight: string;
-  topSpeedSport: string;
-  topSpeedEco: string;
-  rangePerCharge: string;
+  maxSpeedSport: string;
+  maxSpeedEco: string;
+  range: string;
   climbingAbility: string;
 };
 
