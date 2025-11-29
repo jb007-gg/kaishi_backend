@@ -60,16 +60,18 @@ export type Scooter = {
   name: string;
   description?: string;
   price: number;
+  originalPrice?: number;
   priceCurrency?: string;
+  category?: string;
   tags?: string[];
   showcaseImageId?: string;
   coverImage?: string;
   galleryImages?: string[];
   images?: ScooterImage[]; // Kept for compatibility with old static data
-  specifications?: {
-    topSpeed: string;
-    range: string;
-    trunkCapacity: string;
+  highlights?: {
+    maxSpeed?: string;
+    range?: string;
+    trunkCapacity?: string;
   };
   colors?: { name: string; hex: string }[];
   detailedSpecs?: DetailedSpecs;

@@ -17,9 +17,9 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const mainImage = scooter.coverImage;
 
   // Determine which specs to use: new highlights or old specifications
-  const topSpeed = scooter.highlights?.maxSpeed || scooter.specifications?.topSpeed;
-  const range = scooter.highlights?.range || scooter.specifications?.range;
-  const trunkCapacity = scooter.highlights?.trunkCapacity || scooter.specifications?.trunkCapacity;
+  const topSpeed = scooter.highlights?.maxSpeed;
+  const range = scooter.highlights?.range;
+  const trunkCapacity = scooter.highlights?.trunkCapacity;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
