@@ -191,7 +191,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const editor = useEditor({
     extensions: [
       StarterKit.configure({ heading: false }),
-      Heading.withLevels([1, 2, 3]).extend({
+      Heading.configure({ levels: [1, 2, 3] }).extend({
         addAttributes() {
           return {
             ...this.parent?.(),
