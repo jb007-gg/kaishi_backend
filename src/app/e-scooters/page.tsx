@@ -43,14 +43,6 @@ const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefi
         });
     }, [api]);
     
-    // Hide controls if not needed
-    if (count <= 3 && className?.includes('best-seller-controls')) {
-        return null;
-    }
-     if (count <= 4 && className?.includes('all-scooters-controls')) {
-        return null;
-    }
-
 
     return (
         <div className={cn("flex items-center justify-center gap-3 mt-8", className)}>
