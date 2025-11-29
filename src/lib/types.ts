@@ -1,4 +1,5 @@
 
+
 export type Vehicle = {
   id: string;
   slug: string;
@@ -57,17 +58,19 @@ export type Scooter = {
   id: string;
   slug: string;
   name: string;
-  description: string;
+  description?: string;
   price: number;
-  priceCurrency: string;
-  tags: string[];
-  showcaseImageId: string;
-  images: ScooterImage[];
-  specifications: {
+  priceCurrency?: string;
+  tags?: string[];
+  showcaseImageId?: string;
+  coverImage?: string;
+  galleryImages?: string[];
+  images?: ScooterImage[]; // Kept for compatibility with old static data
+  specifications?: {
     topSpeed: string;
     range: string;
     trunkCapacity: string;
   };
-  colors: { name: string; hex: string }[];
-  detailedSpecs: DetailedSpecs;
+  colors?: { name: string; hex: string }[];
+  detailedSpecs?: DetailedSpecs;
 };

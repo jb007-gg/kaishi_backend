@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
@@ -12,8 +13,8 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import type { Scooter } from '@/lib/types';
-import { ChevronRight } from 'lucide-react';
+import type { Scooter, ScooterImage } from '@/lib/types';
+import { ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Autoplay from 'embla-carousel-autoplay';
 
@@ -29,6 +30,11 @@ export function ScooterProductCard({ scooter, autoplay = false }: ScooterProduct
     Autoplay({ delay: 3000, stopOnInteraction: true })
   );
 
+  const imagesToDisplay = scooter.galleryImages && scooter.galleryImages.length > 0
+    ? scooter.galleryImages.map((url, i) => ({ id: `${scooter.id}-gallery-${i}`, url, alt: scooter.name }))
+    : scooter.coverImage ? [{ id: `${scooter.id}-cover`, url: scooter.coverImage, alt: scooter.name }] : [];
+
+
   return (
     <Card className="border-none shadow-none bg-white dark:bg-black overflow-hidden group h-full flex flex-col">
       <CardContent className="p-0 relative">
@@ -37,38 +43,52 @@ export function ScooterProductCard({ scooter, autoplay = false }: ScooterProduct
           plugins={autoplay ? [autoplayPlugin.current] : []}
           onMouseEnter={autoplay ? autoplayPlugin.current.stop : undefined}
           onMouseLeave={autoplay ? autoplayPlugin.current.reset : undefined}
-          opts={{ loop: true }}
+          opts={{ loop: imagesToDisplay.length > 1 }}
           className="w-full"
         >
           <CarouselContent>
-            {scooter.images.map((image, index) => (
-              <CarouselItem key={index}>
-                <Link href={`/e-scooters/${scooter.slug}`}>
-                  <div className="aspect-[4/3] relative bg-gray-50 overflow-hidden">
-                    <Image
-                      src={image.url}
-                      alt={image.alt}
-                      fill
-                      className="object-cover"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                     {image.description && (
-                       <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-                            <p className="text-white text-sm font-medium">{image.description}</p>
-                       </div>
-                    )}
-                  </div>
-                </Link>
-              </CarouselItem>
-            ))}
+            {imagesToDisplay.length > 0 ? (
+              imagesToDisplay.map((image, index) => (
+                <CarouselItem key={index}>
+                  <Link href={`/e-scooters/${scooter.slug}`}>
+                    <div className="aspect-[4/3] relative bg-gray-50 overflow-hidden">
+                      <Image
+                        src={image.url}
+                        alt={image.alt}
+                        fill
+                        className="object-cover"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      />
+                       {image.description && (
+                         <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+                              <p className="text-white text-sm font-medium">{image.description}</p>
+                         </div>
+                      )}
+                    </div>
+                  </Link>
+                </CarouselItem>
+              ))
+            ) : (
+                <CarouselItem>
+                    <Link href={`/e-scooters/${scooter.slug}`}>
+                        <div className="aspect-[4/3] relative bg-muted overflow-hidden flex items-center justify-center">
+                           <ImageIcon className="w-12 h-12 text-gray-400" />
+                        </div>
+                    </Link>
+                </CarouselItem>
+            )}
           </CarouselContent>
 
-          <CarouselPrevious
-            className="absolute left-2 top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none opacity-0 group-hover:opacity-100 transition-opacity"
-          />
-          <CarouselNext
-            className="absolute right-2 top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none opacity-0 group-hover:opacity-100 transition-opacity"
-          />
+          {imagesToDisplay.length > 1 && (
+            <>
+                <CarouselPrevious
+                    className="absolute left-2 top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none opacity-0 group-hover:opacity-100 transition-opacity"
+                />
+                <CarouselNext
+                    className="absolute right-2 top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full bg-white/80 hover:bg-white text-gray-800 border-none opacity-0 group-hover:opacity-100 transition-opacity"
+                />
+            </>
+          )}
           
         </Carousel>
       </CardContent>

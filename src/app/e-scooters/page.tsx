@@ -7,13 +7,15 @@ import {
   CarouselContent,
   CarouselItem,
   CarouselApi,
-  CarouselPrevious,
-  CarouselNext
 } from '@/components/ui/carousel';
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
-import { scooters } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+import type { Scooter } from '@/lib/types';
+import { Button } from '@/components/ui/button';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefined, className?: string }) => {
@@ -80,10 +82,67 @@ const ProductCarouselControls = ({ api, className }: { api: CarouselApi | undefi
 
 
 export default function EScootersPage() {
-  const bestSellers = scooters.slice(0, 3);
-  const allScooters = scooters;
+  const firestore = useFirestore();
   const [bestSellersApi, setBestSellersApi] = useState<CarouselApi>();
   const [allScootersApi, setAllScootersApi] = useState<CarouselApi>();
+  
+  const productsCollectionRef = useMemoFirebase(
+    () => collection(firestore, 'products'),
+    [firestore]
+  );
+  const productsQuery = useMemoFirebase(
+    () => productsCollectionRef && query(productsCollectionRef, orderBy('name', 'asc')),
+    [productsCollectionRef]
+  );
+
+  const {
+    data: allScootersData,
+    isLoading,
+    error,
+  } = useCollection<Scooter>(productsQuery);
+
+  const allScooters = allScootersData || [];
+  const bestSellers = allScooters.slice(0, 3);
+
+  const renderCarouselContent = (items: Scooter[], type: 'bestseller' | 'all') => {
+    if (isLoading) {
+      const skeletonCount = type === 'bestseller' ? 3 : 4;
+      const basis = type === 'bestseller' ? 'md:basis-1/2 lg:basis-1/3' : 'sm:basis-1/2 lg:basis-1/4';
+      return Array.from({ length: skeletonCount }).map((_, i) => (
+        <CarouselItem key={`skel-${i}`} className={cn("pl-4", basis)}>
+          <Card className="border-none shadow-none bg-white dark:bg-black overflow-hidden h-full flex flex-col">
+            <CardContent className="p-0 relative">
+               <Skeleton className="aspect-[4/3] w-full" />
+            </CardContent>
+            <div className="mt-4 text-left p-2 flex-grow flex flex-col">
+              <div className="flex-grow space-y-2">
+                <Skeleton className="h-5 w-3/4" />
+                <Skeleton className="h-6 w-1/2" />
+              </div>
+              <div className="mt-4">
+                 <Skeleton className="h-8 w-full rounded-full" />
+              </div>
+            </div>
+          </Card>
+        </CarouselItem>
+      ));
+    }
+
+    if (error) {
+       return <CarouselItem><p className="text-red-500 text-center">Lỗi khi tải sản phẩm.</p></CarouselItem>;
+    }
+    
+    if (items.length === 0) {
+        return <CarouselItem><p className="text-muted-foreground text-center">Chưa có sản phẩm nào.</p></CarouselItem>;
+    }
+
+    return items.map((scooter) => (
+      <CarouselItem key={scooter.id} className={cn("pl-4", type === 'bestseller' ? 'md:basis-1/2 lg:basis-1/3' : 'sm:basis-1/2 lg:basis-1/4')}>
+        <ScooterProductCard scooter={scooter} autoplay={type === 'bestseller'} />
+      </CarouselItem>
+    ));
+  }
+
 
   return (
     <div className="bg-gray-100 dark:bg-gray-900">
@@ -107,13 +166,9 @@ export default function EScootersPage() {
               Xe máy điện học sinh
             </h2>
           </div>
-          <Carousel setApi={setBestSellersApi} opts={{ align: 'start', loop: true }} className="w-full">
+          <Carousel setApi={setBestSellersApi} opts={{ align: 'start', loop: !isLoading && bestSellers.length > 3 }} className="w-full">
             <CarouselContent className="-ml-4">
-              {bestSellers.map((scooter) => (
-                <CarouselItem key={scooter.id} className="pl-4 md:basis-1/2 lg:basis-1/3">
-                  <ScooterProductCard scooter={scooter} autoplay={true} />
-                </CarouselItem>
-              ))}
+              {renderCarouselContent(bestSellers, 'bestseller')}
             </CarouselContent>
             <ProductCarouselControls api={bestSellersApi} className="best-seller-controls"/>
           </Carousel>
@@ -123,13 +178,9 @@ export default function EScootersPage() {
         {/* All Scooters Section */}
         <div className="border-t pt-12">
           <h2 className="text-3xl font-bold text-center mb-8">Tất cả dòng xe</h2>
-          <Carousel setApi={setAllScootersApi} opts={{ align: 'start', loop: true }} className="w-full">
+          <Carousel setApi={setAllScootersApi} opts={{ align: 'start', loop: !isLoading && allScooters.length > 4 }} className="w-full">
             <CarouselContent className="-ml-4">
-              {allScooters.map((scooter) => (
-                <CarouselItem key={scooter.id} className="pl-4 sm:basis-1/2 lg:basis-1/4">
-                  <ScooterProductCard scooter={scooter} autoplay={false}/>
-                </CarouselItem>
-              ))}
+              {renderCarouselContent(allScooters, 'all')}
             </CarouselContent>
              <ProductCarouselControls api={allScootersApi} className="all-scooters-controls" />
           </Carousel>
