@@ -221,6 +221,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       
       const transaction = editor.state.tr;
       const headings: { text: string; level: number; id: string }[] = [];
+      let hasChanged = false;
       
       editor.state.doc.descendants((node, pos) => {
           if (node.type.name === 'heading' && [1, 2, 3].includes(node.attrs.level)) {
@@ -228,6 +229,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
               if (!id) {
                   id = slugify(node.textContent) || uuidv4();
                   transaction.setNodeMarkup(pos, undefined, { ...node.attrs, id });
+                  hasChanged = true;
               }
               headings.push({
                   level: node.attrs.level,
@@ -237,7 +239,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           }
       });
       
-      if(transaction.docChanged){
+      if(hasChanged){
           editor.view.dispatch(transaction);
       }
       
@@ -252,7 +254,9 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                   stack.pop();
               }
               
-              stack[stack.length - 1].children.push(item);
+              if(stack.length > 0) {
+                 stack[stack.length - 1].children.push(item);
+              }
               
               if (item.level < 3) {
                   stack.push(item);
@@ -578,5 +582,3 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
-
-    

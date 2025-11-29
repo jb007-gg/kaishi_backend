@@ -2,11 +2,9 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import Image from 'next/image';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
-import { ImageIcon } from 'lucide-react';
 
 interface NewsArticle {
   id: string;
@@ -29,10 +27,22 @@ const slugify = (text: string) => {
         .toString()
         .toLowerCase()
         .trim()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
         .replace(/\s+/g, '-')
         .replace(/[^\w\-]+/g, '')
         .replace(/\-\-+/g, '-');
 };
+
+const getHeadingLevel = (tagName: string): number => {
+    switch (tagName.toUpperCase()) {
+        case 'H1': return 1;
+        case 'H2': return 2;
+        case 'H3': return 3;
+        default: return 0;
+    }
+}
 
 export function ArticleViewer({ article }: { article: NewsArticle }) {
   const [toc, setToc] = useState<TocItem[]>([]);
@@ -44,11 +54,13 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
   useEffect(() => {
     const parser = new DOMParser();
     const doc = parser.parseFromString(article.content, 'text/html');
-    const headings = doc.querySelectorAll('h2, h3');
+    const headings = doc.querySelectorAll('h1, h2, h3');
 
     const tocItems: TocItem[] = [];
     headings.forEach((heading, index) => {
-      const level = heading.tagName === 'H2' ? 2 : 3;
+      const level = getHeadingLevel(heading.tagName);
+      if (level === 0) return;
+
       const text = heading.textContent || '';
       let id = heading.getAttribute('id');
       
@@ -82,7 +94,7 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
         });
     }, options);
     
-    const headings = contentRef.current?.querySelectorAll('h2, h3');
+    const headings = contentRef.current?.querySelectorAll('h1, h2, h3');
     headings?.forEach(heading => observerRef.current?.observe(heading));
     
     return () => observerRef.current?.disconnect();
@@ -118,7 +130,10 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
                                     onClick={handleTocClick(item.id)}
                                     className={cn(
                                         'block py-1 transition-colors hover:text-primary relative',
-                                        item.level === 3 ? 'pl-8' : 'pl-4 font-medium',
+                                        {
+                                            'pl-4 font-medium': item.level <= 2,
+                                            'pl-8': item.level === 3,
+                                        },
                                         activeHeading === item.id 
                                             ? 'text-primary'
                                             : 'text-muted-foreground'
