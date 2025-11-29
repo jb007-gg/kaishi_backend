@@ -190,28 +190,30 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
 
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({ heading: false }), // Disable default heading
-      Heading.extend({
+      StarterKit.configure({ heading: false }),
+      Heading.withLevels([1, 2, 3]).extend({
         addAttributes() {
-            return {
-                ...this.parent?.(),
-                id: {
-                    default: null,
-                    parseHTML: element => element.getAttribute('id'),
-                    renderHTML: attributes => {
-                        if (!attributes.id) {
-                            return {};
-                        }
-                        return { id: attributes.id };
-                    },
-                },
-            };
+          return {
+            ...this.parent?.(),
+            id: {
+              default: null,
+              parseHTML: (element) => element.getAttribute('id'),
+              renderHTML: (attributes) => {
+                if (!attributes.id) {
+                  return {};
+                }
+                return { id: attributes.id };
+              },
+            },
+          };
         },
         onCreate() {
-            // Set unique ID on creation
-            this.editor.state.tr.setNodeMarkup(this.editor.state.selection.from - 1, undefined, { id: uuidv4() });
+          this.editor.state.tr.setNodeMarkup(this.editor.state.selection.from - 1, undefined, {
+            ...this.editor.state.selection.$from.parent.attrs,
+            id: uuidv4(),
+          });
         },
-      }).withLevels([1, 2, 3]),
+      }),
       UnderlineExtension,
       TiptapImage.configure({ inline: false }),
       TiptapLink.configure({ openOnClick: false }),
@@ -560,3 +562,5 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
+
+    
