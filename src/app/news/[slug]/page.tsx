@@ -48,27 +48,29 @@ export default function NewsArticlePage() {
       try {
         const querySnapshot = await getDocs(q);
         if (querySnapshot.empty) {
-          setArticle(null);
-        } else {
-          const doc = querySnapshot.docs[0];
-          const data = doc.data();
-          const createdAt = data.createdAt
-            ? {
-                seconds: data.createdAt.seconds,
-                nanoseconds: data.createdAt.nanoseconds,
-              }
-            : { seconds: 0, nanoseconds: 0 };
+          notFound();
+          return;
+        } 
+        
+        const doc = querySnapshot.docs[0];
+        const data = doc.data();
+        const createdAt = data.createdAt
+          ? {
+              seconds: data.createdAt.seconds,
+              nanoseconds: data.createdAt.nanoseconds,
+            }
+          : { seconds: 0, nanoseconds: 0 };
 
-          setArticle({
-            id: doc.id,
-            title: data.title,
-            slug: data.slug,
-            content: data.content,
-            thumbnailUrl: data.thumbnailUrl,
-            authorName: data.authorName,
-            createdAt: createdAt,
-          });
-        }
+        setArticle({
+          id: doc.id,
+          title: data.title,
+          slug: data.slug,
+          content: data.content,
+          thumbnailUrl: data.thumbnailUrl,
+          authorName: data.authorName,
+          createdAt: createdAt,
+        });
+        
       } catch (error) {
         console.error('Error fetching article from Firestore:', error);
         setArticle(null);
@@ -84,8 +86,10 @@ export default function NewsArticlePage() {
     return <Loading />;
   }
 
+  // Fallback if article fetch fails or somehow doesn't trigger notFound()
   if (!article) {
-    notFound();
+    // We call notFound() inside useEffect, but as a safeguard:
+    return notFound();
   }
 
   return (
