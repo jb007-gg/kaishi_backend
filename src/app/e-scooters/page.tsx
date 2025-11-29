@@ -8,6 +8,7 @@ import {
   CarouselItem,
   CarouselApi,
 } from '@/components/ui/carousel';
+import { Card, CardContent } from '@/components/ui/card';
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
 import { cn } from '@/lib/utils';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
