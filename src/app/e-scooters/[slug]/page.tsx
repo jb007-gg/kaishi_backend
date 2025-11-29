@@ -1,10 +1,10 @@
-
 'use client';
 
+import { useEffect, useState } from 'react';
 import { notFound, useParams } from 'next/navigation';
 import { ScooterDetailView } from '@/components/vehicles/ScooterDetailView';
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useFirestore } from '@/firebase';
+import { collection, query, where, getDocs, limit } from 'firebase/firestore';
 import type { Scooter } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -46,14 +46,41 @@ export default function ScooterDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
 
-  // The slug is the document ID in our case
-  const scooterRef = useMemoFirebase(
-    () => (firestore && slug ? doc(firestore, 'products', slug) : null),
-    [firestore, slug]
-  );
+  const [scooter, setScooter] = useState<Scooter | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<Error | null>(null);
 
-  const { data: scooter, isLoading, error } = useDoc<Scooter>(scooterRef);
+  useEffect(() => {
+    if (!firestore || !slug) {
+        setIsLoading(false);
+        return;
+    };
 
+    const fetchScooter = async () => {
+        setIsLoading(true);
+        try {
+            const productsRef = collection(firestore, 'products');
+            const q = query(productsRef, where('slug', '==', slug), limit(1));
+            const querySnapshot = await getDocs(q);
+
+            if (querySnapshot.empty) {
+                setScooter(null);
+            } else {
+                const doc = querySnapshot.docs[0];
+                setScooter({ id: doc.id, ...(doc.data() as Omit<Scooter, 'id'>) });
+            }
+        } catch (err: any) {
+            console.error("Error fetching product:", err);
+            setError(err);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    fetchScooter();
+
+  }, [firestore, slug]);
+  
   if (isLoading) {
     return <DetailPageLoading />;
   }
@@ -63,6 +90,5 @@ export default function ScooterDetailPage() {
     notFound();
   }
 
-  // We find the scooter on the server and pass it to the client component.
   return <ScooterDetailView scooter={scooter} />;
 }
