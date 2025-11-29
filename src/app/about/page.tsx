@@ -354,6 +354,77 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* 6. Vision & Mission Section */}
+      <section className="relative py-20 text-white bg-[#0a2540]">
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-10 z-0"
+          style={{ backgroundImage: "url('https://picsum.photos/seed/city-lines/1920/1080')" }}
+        ></div>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="text-center max-w-4xl mx-auto">
+            <motion.h2 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-bold mb-6">
+              Tầm Nhìn & Sứ Mệnh
+            </motion.h2>
+            <motion.p 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="text-base md:text-lg text-gray-300 leading-relaxed mb-16">
+              Công Ty Kaishi Việt Nhật là một trong những Công Ty tiên phong trong lĩnh vực sản xuất xe máy điện và xe đạp điện tại Việt Nam. Với sứ mệnh đóng góp vào việc bảo vệ môi trường và giảm thiểu ô nhiễm không khí, Kaishi Việt Nhật không ngừng nỗ lực để sản xuất những sản phẩm chất lượng cao, đồng thời đáp ứng mọi nhu cầu của thị trường.
+            </motion.p>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-12 max-w-5xl mx-auto mb-16">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              viewport={{ once: true }}
+            >
+              <h3 className="text-2xl font-bold mb-4 relative pl-5">
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 h-full w-1 bg-red-500"></span>
+                Sứ Mệnh
+              </h3>
+              <p className="text-gray-300 leading-loose">
+                Tạo ra những sản phẩm mang lại giá trị sử dụng đích thực, phù hợp mọi lứa tuổi. Kaishi Việt Nhật với mục tiêu Khách hàng là trung tâm là kim chỉ nam cho mọi hành động. Kaishi Việt Nhật. "Xe Điện Tiêu Chuẩn Nhật, Dành Cho Người Việt.” Chúng tôi luôn hướng đến những giải pháp công nghệ mới nhất, không ngừng thay đổi nhằm nâng cao nhu cầu của khách hàng.
+              </p>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              viewport={{ once: true }}
+            >
+              <h3 className="text-2xl font-bold mb-4 relative pl-5">
+                <span className="absolute left-0 top-1/2 -translate-y-1/2 h-full w-1 bg-red-500"></span>
+                Tầm Nhìn
+              </h3>
+              <p className="text-gray-300 leading-loose">
+                Kaishi Việt Nhật định hướng phát triển thành một tập đoàn Công Nghệ – Thương Mại – Dịch Vụ hàng đầu trong nước và khu vực. Chúng tôi không ngừng đổi mới, sáng tạo cung ứng những sản phẩm, dịch vụ đẳng cấp mang lại cảm nhận tuyệt vời cho người Việt. Ngoài ra nâng tầm thương hiệu Việt trên trường quốc tế.
+              </p>
+            </motion.div>
+          </div>
+          
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            viewport={{ once: true }}
+            className="text-center max-w-4xl mx-auto">
+            <p className="text-gray-300 italic leading-relaxed">
+              Với đội ngũ kỹ sư việt nam và chuyên gia tại Nhật Bản, Kaishi việt nhật đã cho ra đời các dòng sản phẩm xe máy điện và xe đạp điện chất lượng cao, an toàn và tiết kiệm năng lượng. Sản phẩm của công ty chúng tôi được sản xuất và lắp ráp trên dây chuyền công nghệ hiện đại, đảm bảo chất lượng, đảm bảo những yêu cầu của thị trường ...
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
     </div>
   );
 }
