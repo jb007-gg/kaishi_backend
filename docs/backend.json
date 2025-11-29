@@ -1,5 +1,50 @@
 {
   "entities": {
+    "Product": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Product",
+      "type": "object",
+      "description": "Represents an electric scooter product.",
+      "properties": {
+        "id": { "type": "string", "description": "Unique identifier for the product." },
+        "name": { "type": "string", "description": "The model name of the scooter." },
+        "slug": { "type": "string", "description": "URL-friendly slug for the product page." },
+        "price": { "type": "number", "description": "Current selling price." },
+        "originalPrice": { "type": "number", "description": "Original price before discount (optional)." },
+        "coverImage": { "type": "string", "description": "URL of the primary product image.", "format": "uri" },
+        "galleryImages": { "type": "array", "description": "Array of URLs for additional product images.", "items": { "type": "string", "format": "uri" } },
+        "colors": { "type": "array", "description": "Array of available color hex codes.", "items": { "type": "string" } },
+        "category": { "type": "string", "description": "Product category (e.g., Phổ thông, Trung cấp, Cao cấp)." },
+        "highlights": {
+          "type": "object",
+          "description": "Key specifications for quick view.",
+          "properties": {
+            "maxSpeed": { "type": "string", "description": "Maximum speed (e.g., '39 km/h')." },
+            "range": { "type": "string", "description": "Driving range on a full charge (e.g., '70 km')." },
+            "trunkCapacity": { "type": "string", "description": "Trunk/storage capacity (e.g., '14 lít')." }
+          },
+          "required": ["maxSpeed", "range", "trunkCapacity"]
+        },
+        "specifications": {
+          "type": "object",
+          "description": "Detailed technical specifications.",
+          "properties": {
+            "motorPower": { "type": "string" },
+            "maxPower": { "type": "string" },
+            "batteryType": { "type": "string" },
+            "batteryCapacity": { "type": "string" },
+            "chargingTime": { "type": "string" },
+            "weight": { "type": "string" },
+            "dimensions": { "type": "string" },
+            "ipRating": { "type": "string" },
+            "brakes": { "type": "string" },
+            "tireSize": { "type": "string" }
+          }
+        },
+        "description": { "type": "string", "description": "Full product description, can contain HTML." }
+      },
+      "required": ["id", "name", "slug", "price", "coverImage", "highlights"]
+    },
     "Vehicle": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "Vehicle",
@@ -97,6 +142,10 @@
   },
   "firestore": {
     "structure": [
+       {
+        "path": "/products/{productId}",
+        "definition": { "entityName": "Product", "schema": { "$ref": "#/backend/entities/Product" }, "description": "Stores details of electric scooter products.", "params": [{ "name": "productId", "description": "Unique identifier for the product." }] }
+      },
       {
         "path": "/vehicles/{vehicleId}",
         "definition": { "entityName": "Vehicle", "schema": { "$ref": "#/backend/entities/Vehicle" }, "description": "Stores details of electric vehicles available for sale.", "params": [{ "name": "vehicleId", "description": "Unique identifier for the vehicle." }] }
