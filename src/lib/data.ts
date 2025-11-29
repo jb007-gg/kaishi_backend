@@ -2,54 +2,33 @@
 import type { Vehicle, Scooter, DetailedSpecs } from './types';
 
 const zgooSpecs: DetailedSpecs = {
-  colors: 'Đỏ tươi, Đen nhám, Đen bóng, Xanh rêu, Trắng ngọc trai',
-  nominalPower: '600 W',
-  maxPower: '1100 W',
-  motorType: 'Inhub',
-  batteryType: 'LFP',
-  batteryCapacity: '1,2 kWh',
-  batteryWeight: '10 +/- 1 kg',
-  chargerType: '210W',
-  chargingTime: 'Khoảng 6h30 phút (0-100%)',
-  batteryPosition: 'Dưới sàn để chân',
-  motorWaterproofing: 'IP67',
-  shockAbsorber: 'Ống lồng-giảm chấn thủy lực; giảm xóc đôi, giảm chấn thủy lực',
-  brake: 'Phanh Cơ / Cơ',
-  wheelbase: '1230 mm',
-  trunkVolume: '14L',
+  specColors: 'Đỏ tươi, Đen nhám, Đen bóng, Xanh rêu, Trắng ngọc trai',
+  motor: 'Inhub',
+  brakes: 'Phanh Cơ / Cơ',
   dimensions: '1720 x 700 x 1050 mm',
   groundClearance: '137 mm',
-  tireSize: '10 x 3.0',
-  payload: '130 kg',
-  headlight: 'LED Projector',
-  topSpeedSport: '39 km/h',
-  topSpeedEco: '30 km/h',
+  tires: '10 x 3.0',
   rangePerCharge: 'Khoảng 70 km',
-  climbingAbility: '4~5 km/h (20%)',
+  maxSpeed: '39 km/h',
+  weight: '10 +/- 1 kg'
 };
 
 const felizSpecs: DetailedSpecs = {
   ...zgooSpecs,
-  trunkVolume: '22L',
   rangePerCharge: 'Khoảng 112 km',
-  topSpeedSport: '60 km/h',
-  topSpeedEco: '40 km/h',
+  maxSpeed: '60 km/h',
 };
 
 const dragonflySpecs: DetailedSpecs = {
     ...zgooSpecs,
-    trunkVolume: '18L',
     rangePerCharge: 'Khoảng 90 km',
-    topSpeedSport: '75 km/h',
-    topSpeedEco: '50 km/h',
+    maxSpeed: '75 km/h',
 };
 
 const veroxSpecs: DetailedSpecs = {
     ...zgooSpecs,
-    trunkVolume: '20L',
     rangePerCharge: 'Khoảng 110 km',
-    topSpeedSport: '85 km/h',
-    topSpeedEco: '55 km/h',
+    maxSpeed: '85 km/h',
 };
 
 
@@ -161,7 +140,6 @@ export const scooters: Scooter[] = [
     slug: 'zgoo',
     name: 'Zgoo',
     description: 'The Electron Zgoo is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience. Embrace the future of urban mobility with the Zgoo e-scooter.',
-    price: 14900000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Urban', 'Commuter'],
     showcaseImageId: 'e-scooter-zgoo',
@@ -185,7 +163,7 @@ export const scooters: Scooter[] = [
         description: 'Phanh tái sinh giúp thu hồi năng lượng khi giảm ga.'
       }
     ],
-    specifications: {
+    highlights: {
       topSpeed: '39 km/h',
       range: '70 km',
       trunkCapacity: '14 lít',
@@ -203,7 +181,6 @@ export const scooters: Scooter[] = [
     slug: 'feliz',
     name: 'Feliz',
     description: 'Elegance meets efficiency. The Feliz features a timeless design, extended range, and smart features for the discerning urban rider.',
-    price: 28800000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Style', 'Premium'],
     showcaseImageId: 'e-scooter-feliz',
@@ -227,7 +204,7 @@ export const scooters: Scooter[] = [
         description: 'Phanh tái sinh giúp thu hồi năng lượng hiệu quả.'
       }
     ],
-    specifications: {
+    highlights: {
       topSpeed: '60 km/h',
       range: '112 km',
       trunkCapacity: '22 lít',
@@ -245,7 +222,6 @@ export const scooters: Scooter[] = [
     slug: 'dragonfly',
     name: 'DragonFly',
     description: 'Unleash the power. The DragonFly is built for performance, with rapid acceleration and a sporty design that stands out from the crowd.',
-    price: 22500000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
     showcaseImageId: 'e-scooter-dragonfly',
@@ -269,7 +245,7 @@ export const scooters: Scooter[] = [
         description: 'Hệ thống phanh an toàn, hiệu quả cao.'
       }
     ],
-    specifications: {
+    highlights: {
       topSpeed: '75 km/h',
       range: '90 km/1 lần sạc',
       trunkCapacity: '18 lít',
@@ -287,7 +263,6 @@ export const scooters: Scooter[] = [
     slug: 'verox',
     name: 'Verox',
     description: 'The Verox model combines a sporty look with cutting edge technology for the ultimate ride.',
-    price: 32500000,
     priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
     showcaseImageId: 'e-scooter-verox',
@@ -311,7 +286,7 @@ export const scooters: Scooter[] = [
         description: 'An toàn và ổn định trên mọi cung đường.'
       }
     ],
-    specifications: {
+    highlights: {
       topSpeed: '85 km/h',
       range: '110 km/1 lần sạc',
       trunkCapacity: '20 lít',

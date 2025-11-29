@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Scooter } from '@/lib/types';
@@ -50,17 +51,7 @@ export function Step1_VehicleSelection({
 
       <div className="mt-8 pt-6 border-t">
         <div className="space-y-4">
-            <div className="flex justify-between items-center">
-                <p className="text-muted-foreground">Giá xe</p>
-                <p className="font-semibold text-base">
-                    {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(selectedModel.price)}
-                </p>
-            </div>
-            <p className="text-xs text-muted-foreground text-right -mt-3">Giá xe đã bao gồm thuế VAT.</p>
-            <div className="flex justify-between items-center">
-                <p className="text-muted-foreground font-semibold">Số tiền cọc</p>
-                <p className="font-semibold">{new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(2000000)}</p>
-            </div>
+            <p className="text-sm text-muted-foreground">Để biết thông tin chi tiết về giá, vui lòng liên hệ đại lý gần nhất.</p>
         </div>
         <Button size="lg" className="w-full text-base h-12 mt-6 bg-gray-600 hover:bg-gray-700 text-white" onClick={onNext}>
           TIẾP THEO

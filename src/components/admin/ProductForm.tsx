@@ -63,8 +63,6 @@ import type { Scooter } from '@/lib/types';
 const formSchema = z.object({
   name: z.string().min(2, 'Tên sản phẩm là bắt buộc.'),
   slug: z.string().min(2, 'Slug là bắt buộc.'),
-  price: z.coerce.number().positive('Giá phải là một số dương.'),
-  originalPrice: z.coerce.number().optional(),
   category: z.string().default('scooter'),
   coverImage: z.string().optional(),
   galleryImages: z.array(z.string()).default([]),
@@ -122,15 +120,12 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     resolver: zodResolver(formSchema),
     defaultValues: initialData ? {
         ...initialData,
-        price: initialData.price ?? 0,
         slug: initialData.slug ?? '',
         highlights: initialData.highlights ?? {},
         detailedSpecs: initialData.detailedSpecs ?? {}
     } : {
       name: '',
       slug: '',
-      price: 0,
-      originalPrice: 0,
       category: 'scooter',
       galleryImages: [],
       colors: [],
@@ -347,14 +342,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                     <FormField name="name" render={({ field }) => (
                         <FormItem><FormLabel>Tên sản phẩm</FormLabel><FormControl><Input {...field} onChange={handleTitleChange} /></FormControl><FormMessage /></FormItem>
                     )} />
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                         <FormField name="price" render={({ field }) => (
-                            <FormItem><FormLabel>Giá bán</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                         )} />
-                         <FormField name="originalPrice" render={({ field }) => (
-                            <FormItem><FormLabel>Giá gốc (Tùy chọn)</FormLabel><FormControl><Input type="number" {...field} /></FormControl><FormMessage /></FormItem>
-                         )} />
-                    </div>
                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <FormField name="slug" render={({ field }) => (
                             <FormItem><FormLabel>Slug (URL)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>

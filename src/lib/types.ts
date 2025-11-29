@@ -44,8 +44,6 @@ export type Scooter = {
   slug: string;
   name: string;
   description?: string;
-  price: number;
-  originalPrice?: number;
   priceCurrency?: string;
   category?: string;
   tags?: string[];

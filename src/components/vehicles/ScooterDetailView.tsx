@@ -72,10 +72,6 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
 
             {/* Right Pricing & Color */}
             <div className="order-3 col-span-12 lg:col-span-3 flex flex-col items-center lg:items-start gap-8 lg:space-y-10 text-center lg:text-left">
-              <div>
-                  <p className="text-lg font-semibold">Giá niêm yết: {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(scooter.price)}</p>
-                  <p className="text-xs text-muted-foreground mt-1">(Đã gồm VAT, 1 pin, 1 bộ sạc)</p>
-              </div>
               
               {scooter.colors && scooter.colors.length > 0 && (
                 <div>

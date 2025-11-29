@@ -96,12 +96,6 @@ export function ScooterProductCard({ scooter, autoplay = false }: ScooterProduct
       <div className="mt-4 text-left p-2 flex-grow flex flex-col">
         <div className="flex-grow">
           <h3 className="text-base font-medium text-gray-800 dark:text-gray-200">{`Xe máy điện ${scooter.name}`}</h3>
-          <p className="font-bold text-lg text-gray-900 dark:text-gray-100 mt-2">
-            {new Intl.NumberFormat('vi-VN', {
-              style: 'currency',
-              currency: 'VND',
-            }).format(scooter.price)}
-          </p>
         </div>
         <div className="mt-4">
           <Button asChild size="sm" className="w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs h-auto">

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -58,7 +59,6 @@ import { Badge } from '@/components/ui/badge';
 interface Product {
   id: string;
   name: string;
-  price: number;
   category?: string; // Optional category
   coverImage?: string;
 }
@@ -143,7 +143,6 @@ export default function AdminProductsPage() {
                   <TableHead className="w-[80px]">Ảnh</TableHead>
                   <TableHead>Tên sản phẩm</TableHead>
                   <TableHead>Phân loại</TableHead>
-                  <TableHead>Giá</TableHead>
                   <TableHead className="text-right">Hành động</TableHead>
                 </TableRow>
               </TableHeader>
@@ -159,9 +158,6 @@ export default function AdminProductsPage() {
                       </TableCell>
                        <TableCell>
                         <Skeleton className="h-6 w-20" />
-                      </TableCell>
-                      <TableCell>
-                        <Skeleton className="h-4 w-1/2" />
                       </TableCell>
                       <TableCell className="text-right">
                         <Skeleton className="h-8 w-8 ml-auto" />
@@ -192,9 +188,6 @@ export default function AdminProductsPage() {
                       <TableCell>
                         {product.category ? <Badge variant="secondary">{product.category}</Badge> : '-'}
                       </TableCell>
-                      <TableCell>
-                        {new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(product.price)}
-                      </TableCell>
                       <TableCell className="text-right">
                         <DropdownMenu>
                           <DropdownMenuTrigger asChild>
@@ -224,7 +217,7 @@ export default function AdminProductsPage() {
                   ))}
                  {!isLoading && (!products || products.length === 0) && (
                     <TableRow>
-                        <TableCell colSpan={5} className="h-24 text-center">
+                        <TableCell colSpan={4} className="h-24 text-center">
                         Chưa có sản phẩm nào.
                         </TableCell>
                     </TableRow>

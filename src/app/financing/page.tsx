@@ -1,3 +1,4 @@
+
 import FinancingCalculator from '@/components/financing/FinancingCalculator';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CheckCircle } from 'lucide-react';
@@ -7,12 +8,10 @@ export default function FinancingPage() {
     <div className="container mx-auto max-w-7xl px-4 py-12">
       <div className="text-center mb-12">
         <h1 className="text-4xl md:text-5xl font-bold">
-          Financing Your Electron
+          Hỗ Trợ Tài Chính
         </h1>
         <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-          We offer flexible and competitive financing options to help you get behind
-          the wheel of your new electric vehicle. Explore your options and find a
-          plan that works for you.
+          Chúng tôi cung cấp các tùy chọn tài chính linh hoạt và cạnh tranh để giúp bạn sở hữu chiếc xe điện mới của mình. Khám phá các lựa chọn và tìm một kế hoạch phù hợp với bạn.
         </p>
       </div>
 
@@ -20,12 +19,11 @@ export default function FinancingPage() {
         <div className="lg:col-span-3">
           <Card className="shadow-lg">
             <CardHeader>
-              <CardTitle>Payment Calculator</CardTitle>
+              <CardTitle>Công cụ tính toán trả góp</CardTitle>
             </CardHeader>
             <CardContent>
               <p className="text-muted-foreground mb-6">
-                Use our calculator to estimate your monthly payment. This is an
-                estimate only and does not include taxes or fees.
+                Sử dụng công cụ của chúng tôi để ước tính khoản thanh toán hàng tháng của bạn. Đây chỉ là ước tính và không bao gồm thuế hoặc phí.
               </p>
               <FinancingCalculator />
             </CardContent>
@@ -33,46 +31,42 @@ export default function FinancingPage() {
         </div>
         <div className="lg:col-span-2 space-y-8">
           <h2 className="text-2xl font-bold lg:hidden">
-            Why Finance with Us?
+            Tại sao nên chọn chúng tôi?
           </h2>
           <ul className="space-y-6">
             <li className="flex items-start gap-4">
               <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
               <div>
-                <h3 className="font-semibold">Competitive Rates</h3>
+                <h3 className="font-semibold">Lãi suất cạnh tranh</h3>
                 <p className="text-muted-foreground text-sm">
-                  We work with a network of trusted lenders to secure the best
-                  possible rates for your loan.
+                  Chúng tôi hợp tác với một mạng lưới các bên cho vay đáng tin cậy để đảm bảo các mức lãi suất tốt nhất có thể cho khoản vay của bạn.
                 </p>
               </div>
             </li>
             <li className="flex items-start gap-4">
               <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
               <div>
-                <h3 className="font-semibold">Simple Application</h3>
+                <h3 className="font-semibold">Đăng ký đơn giản</h3>
                 <p className="text-muted-foreground text-sm">
-                  Our online application is fast, easy, and secure. Get a decision
-                  in minutes.
+                  Đơn đăng ký trực tuyến của chúng tôi nhanh chóng, dễ dàng và an toàn. Nhận quyết định trong vài phút.
                 </p>
               </div>
             </li>
             <li className="flex items-start gap-4">
               <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
               <div>
-                <h3 className="font-semibold">Flexible Terms</h3>
+                <h3 className="font-semibold">Điều khoản linh hoạt</h3>
                 <p className="text-muted-foreground text-sm">
-                  Choose from a variety of loan terms to find a monthly payment
-                  that fits your budget.
+                  Chọn từ nhiều kỳ hạn vay khác nhau để tìm ra khoản thanh toán hàng tháng phù hợp với ngân sách của bạn.
                 </p>
               </div>
             </li>
             <li className="flex items-start gap-4">
               <CheckCircle className="h-6 w-6 text-primary mt-1 flex-shrink-0" />
               <div>
-                <h3 className="font-semibold">Personalized Support</h3>
+                <h3 className="font-semibold">Hỗ trợ cá nhân hóa</h3>
                 <p className="text-muted-foreground text-sm">
-                  Our finance specialists are here to guide you through every step
-                  of the process.
+                  Các chuyên gia tài chính của chúng tôi luôn sẵn sàng hướng dẫn bạn qua từng bước của quy trình.
                 </p>
               </div>
             </li>

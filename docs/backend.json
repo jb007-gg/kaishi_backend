@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "Product": {
@@ -9,8 +10,6 @@
         "id": { "type": "string", "description": "Unique identifier for the product." },
         "name": { "type": "string", "description": "The model name of the scooter." },
         "slug": { "type": "string", "description": "URL-friendly slug for the product page." },
-        "price": { "type": "number", "description": "Current selling price." },
-        "originalPrice": { "type": "number", "description": "Original price before discount (optional)." },
         "coverImage": { "type": "string", "description": "URL of the primary product image.", "format": "uri" },
         "galleryImages": { "type": "array", "description": "Array of URLs for additional product images.", "items": { "type": "string", "format": "uri" } },
         "colors": { "type": "array", "description": "Array of available color hex codes.", "items": { "type": "string" } },
@@ -25,25 +24,30 @@
           },
           "required": ["maxSpeed", "range", "trunkCapacity"]
         },
-        "specifications": {
+        "detailedSpecs": {
           "type": "object",
           "description": "Detailed technical specifications.",
           "properties": {
-            "motorPower": { "type": "string" },
-            "maxPower": { "type": "string" },
-            "batteryType": { "type": "string" },
-            "batteryCapacity": { "type": "string" },
-            "chargingTime": { "type": "string" },
+            "specColors": { "type": "string" },
             "weight": { "type": "string" },
             "dimensions": { "type": "string" },
-            "ipRating": { "type": "string" },
+            "groundClearance": { "type": "string" },
+            "seatHeight": { "type": "string" },
+            "rimSize": { "type": "string" },
+            "tires": { "type": "string" },
+            "rangePerCharge": { "type": "string" },
+            "motor": { "type": "string" },
+            "controller": { "type": "string" },
             "brakes": { "type": "string" },
-            "tireSize": { "type": "string" }
+            "display": { "type": "string" },
+            "maxSpeed": { "type": "string" },
+            "charger": { "type": "string" },
+            "features": { "type": "string" }
           }
         },
         "description": { "type": "string", "description": "Full product description, can contain HTML." }
       },
-      "required": ["id", "name", "slug", "price", "coverImage", "highlights"]
+      "required": ["id", "name", "slug", "coverImage", "highlights"]
     },
     "Vehicle": {
       "$schema": "http://json-schema.org/draft-07/schema#",
