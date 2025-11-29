@@ -218,9 +218,10 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       TextAlign.configure({ types: ['heading', 'paragraph'] }),
       TiptapTable.configure({ resizable: true }), TableRow, TableHeader, TableCell,
     ],
-    content: '',
+    content: form.getValues('content') || '',
     onUpdate: ({ editor }) => {
-      form.setValue('content', editor.getHTML(), { shouldValidate: true });
+      const html = editor.getHTML();
+      form.setValue('content', html, { shouldValidate: true, shouldDirty: true });
     },
     editorProps: {
       attributes: {
@@ -230,7 +231,15 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   });
 
   useEffect(() => {
-    if (articleId && firestore && editor) {
+    if (editor && editor.isDestroyed) return;
+    const currentContent = form.getValues('content');
+    if (editor && currentContent !== editor.getHTML()) {
+        editor.commands.setContent(currentContent || '', false);
+    }
+  }, [form.getValues('content'), editor]);
+
+  useEffect(() => {
+    if (articleId && firestore) {
       const fetchArticle = async () => {
         setIsLoading(true);
         try {
@@ -239,11 +248,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           if (docSnap.exists()) {
             const data = docSnap.data();
             form.reset(data as NewsFormValues);
-            editor.commands.setContent(data.content || '');
-            if (!form.getValues('thumbnailUrl') && data.content) {
-                const firstImage = (new DOMParser().parseFromString(data.content, 'text/html')).querySelector('img');
-                if(firstImage) form.setValue('thumbnailUrl', firstImage.src);
-            }
           } else {
             sonnerToast.error('Lỗi', { description: 'Không tìm thấy bài viết.' });
             router.push('/admin/content/news');
@@ -257,7 +261,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       };
       fetchArticle();
     }
-  }, [articleId, firestore, router, form, editor]);
+  }, [articleId, firestore, router, form]);
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const title = e.target.value;
@@ -280,7 +284,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       const downloadURL = await getDownloadURL(fileRef);
       editor.chain().focus().setImage({ src: downloadURL }).run();
       
-      // Set as thumbnail if it's the first image uploaded
       if (!form.getValues('thumbnailUrl')) {
           form.setValue('thumbnailUrl', downloadURL);
       }
@@ -298,7 +301,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     if (!user || !editor) return;
     setIsSaving(true);
     try {
-      // Auto-set thumbnail from first image if not set
       if (!values.thumbnailUrl && values.content) {
           const firstImage = (new DOMParser().parseFromString(values.content, 'text/html')).querySelector('img');
           if (firstImage) {
@@ -396,3 +398,5 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
+
+    
