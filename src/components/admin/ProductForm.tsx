@@ -127,6 +127,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       name: '',
       slug: '',
       category: 'scooter',
+      coverImage: '',
       galleryImages: [],
       colors: [],
       description: '',
@@ -239,10 +240,15 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     setIsSaving(true);
     const idToUse = productId || data.slug;
 
+    // Sanitize data: convert undefined to empty string
+    const sanitizedData = JSON.parse(JSON.stringify(data, (key, value) => {
+        return value === undefined ? '' : value;
+    }));
+
     try {
         const docRef = doc(firestore, 'products', idToUse);
         await setDoc(docRef, {
-            ...data,
+            ...sanitizedData,
             id: idToUse, // ensure id is set
             updatedAt: serverTimestamp(),
             ...(!productId && { createdAt: serverTimestamp() }),
