@@ -81,25 +81,45 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
     if (observerRef.current) {
         observerRef.current.disconnect();
     }
-    
-    const options = {
-        rootMargin: '0px 0px -70% 0px',
-        threshold: 1.0,
-    };
 
-    observerRef.current = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                setActiveHeading(entry.target.id);
+    const headingElements = Array.from(
+        contentRef.current?.querySelectorAll('h1, h2, h3') ?? []
+    );
+
+    if (headingElements.length === 0) return;
+
+    const callback = (entries: IntersectionObserverEntry[]) => {
+      // Find the topmost visible heading
+      let topMostVisibleId: string | null = null;
+      let minTop = Infinity;
+
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+            const rect = entry.boundingClientRect;
+            if (rect.top >= 0 && rect.top < minTop) {
+                minTop = rect.top;
+                topMostVisibleId = entry.target.id;
             }
-        });
-    }, options);
+        }
+      }
+       
+      if (topMostVisibleId) {
+        setActiveHeading(topMostVisibleId);
+      }
+    };
     
-    const headings = contentRef.current?.querySelectorAll('h1, h2, h3');
-    headings?.forEach(heading => observerRef.current?.observe(heading));
+    // An offset to trigger the callback when the heading is near the top of the viewport.
+    // Negative top margin means the intersection starts 120px above the viewport's top edge.
+    // Positive bottom margin means the intersection ends far below the viewport's bottom edge.
+    const options = {
+        rootMargin: '-120px 0px 0px 0px',
+        threshold: 0.1, // Trigger even if only a small part is visible
+    };
+    
+    observerRef.current = new IntersectionObserver(callback, options);
+    headingElements.forEach(el => observerRef.current?.observe(el));
     
     return () => observerRef.current?.disconnect();
-
   }, [processedContent]);
   
 
@@ -122,37 +142,34 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
             <div className="sticky top-24">
                 <h3 className="text-sm font-semibold uppercase text-muted-foreground mb-4">Mục lục</h3>
                 <div className="relative border-l border-gray-200 dark:border-gray-700">
-                    {toc.length > 0 ? (
-                        <ul className="space-y-2 text-sm">
-                            {toc.map(item => (
-                                <li key={item.id}>
-                                <a
-                                    href={`#${item.id}`}
-                                    onClick={handleTocClick(item.id)}
-                                    className={cn(
-                                        'block py-1 transition-colors hover:text-primary relative',
-                                        {
-                                            'pl-4 font-medium': item.level <= 2,
-                                            'pl-8': item.level === 3,
-                                        },
-                                        activeHeading === item.id 
-                                            ? 'text-primary'
-                                            : 'text-muted-foreground'
-                                    )}
-                                >
-                                    {activeHeading === item.id && (
-                                        <span className="absolute -left-px top-1/2 -translate-y-1/2 h-4 w-0.5 bg-primary rounded-full"></span>
-                                    )}
-                                    {item.text}
-                                </a>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : (
+                    <ul className="space-y-2 text-sm">
+                        {toc.map(item => (
+                            <li key={item.id}>
+                            <a
+                                href={`#${item.id}`}
+                                onClick={handleTocClick(item.id)}
+                                className={cn(
+                                    'block py-1 transition-colors hover:text-primary relative',
+                                    {
+                                        'pl-4 font-medium': item.level <= 2,
+                                        'pl-8': item.level === 3,
+                                    },
+                                    activeHeading === item.id 
+                                        ? 'text-primary'
+                                        : 'text-muted-foreground'
+                                )}
+                            >
+                                {activeHeading === item.id && (
+                                    <span className="absolute -left-px top-1/2 -translate-y-1/2 h-4 w-0.5 bg-primary rounded-full"></span>
+                                )}
+                                {item.text}
+                            </a>
+                            </li>
+                        ))}
+                    </ul>
+                    {toc.length === 0 && (
                         <div className="space-y-3 pl-4">
-                            <Skeleton className="h-4 w-3/4" />
-                            <Skeleton className="h-4 w-1/2" />
-                            <Skeleton className="h-4 w-2/3" />
+                            <p className="text-xs text-muted-foreground">Chưa có mục lục cho bài viết này.</p>
                         </div>
                     )}
                 </div>
@@ -169,11 +186,11 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
           </header>
 
            <div className="prose prose-lg dark:prose-invert max-w-none">
-              {article.thumbnailUrl ? (
+              
                 <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg mb-8 shadow-lg not-prose">
-                    {/* The image is removed as requested */}
+                    
                 </div>
-              ) : null}
+              
             </div>
 
           <div
