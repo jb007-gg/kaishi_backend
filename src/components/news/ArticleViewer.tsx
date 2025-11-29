@@ -148,22 +148,6 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
             </h1>
           </header>
 
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg mb-8 shadow-lg bg-muted">
-            {article.thumbnailUrl ? (
-              <Image
-                src={article.thumbnailUrl}
-                alt={article.title}
-                fill
-                className="object-cover"
-                priority
-              />
-            ) : (
-              <div className="flex h-full w-full items-center justify-center">
-                  <ImageIcon className="h-16 w-16 text-gray-400" />
-              </div>
-            )}
-          </div>
-
           <div
             ref={contentRef}
             className="prose prose-lg dark:prose-invert max-w-none text-foreground leading-relaxed"
