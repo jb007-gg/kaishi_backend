@@ -58,14 +58,13 @@
         "id": { "type": "string", "description": "Unique identifier for the vehicle." },
         "model": { "type": "string", "description": "The model name of the vehicle." },
         "year": { "type": "number", "description": "The manufacturing year of the vehicle." },
-        "price": { "type": "number", "description": "The base price of the vehicle." },
         "range": { "type": "number", "description": "The estimated driving range of the vehicle on a full charge." },
         "imageUrl": { "type": "string", "description": "URL of the vehicle's primary image.", "format": "uri" },
         "description": { "type": "string", "description": "Detailed description of the vehicle's features and specifications." },
         "batteryCapacity": { "type": "number", "description": "The capacity of the vehicle's battery in kWh." },
         "motorType": { "type": "string", "description": "Type of motor used in the vehicle (e.g., AC induction, Permanent magnet synchronous)." }
       },
-      "required": ["id", "model", "year", "price", "range", "imageUrl", "description", "batteryCapacity", "motorType"]
+      "required": ["id", "model", "year", "range", "imageUrl", "description", "batteryCapacity", "motorType"]
     },
     "VehicleConfiguration": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -76,10 +75,9 @@
         "id": { "type": "string", "description": "Unique identifier for the vehicle configuration." },
         "vehicleId": { "type": "string", "description": "Reference to the Vehicle being configured. (Relationship: Vehicle 1:N VehicleConfiguration)" },
         "color": { "type": "string", "description": "The selected color for the vehicle." },
-        "featureIds": { "type": "array", "description": "References to Features selected for the vehicle. (Relationship: Feature N:N VehicleConfiguration)", "items": { "type": "string" } },
-        "finalPrice": { "type": "number", "description": "The final calculated price of the vehicle with the selected configurations." }
+        "featureIds": { "type": "array", "description": "References to Features selected for the vehicle. (Relationship: Feature N:N VehicleConfiguration)", "items": { "type": "string" } }
       },
-      "required": ["id", "vehicleId", "color", "featureIds", "finalPrice"]
+      "required": ["id", "vehicleId", "color", "featureIds"]
     },
     "Feature": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -90,10 +88,9 @@
         "id": { "type": "string", "description": "Unique identifier for the feature." },
         "name": { "type": "string", "description": "The name of the feature (e.g., 'Premium Sound System', 'Autopilot')." },
         "description": { "type": "string", "description": "A description of the feature." },
-        "price": { "type": "number", "description": "The additional cost of the feature." },
         "isStandard": { "type": "boolean", "description": "Indicates if the feature is included as standard." }
       },
-      "required": ["id", "name", "description", "price", "isStandard"]
+      "required": ["id", "name", "description", "isStandard"]
     },
     "TestDriveAppointment": {
       "$schema": "http://json-schema.org/draft-07/schema#",
@@ -178,3 +175,5 @@
     "reasoning": "The Firestore structure is designed to support an e-commerce platform for electric vehicles, focusing on vehicle listings, configurations, test drive scheduling, and location management. The design prioritizes authorization independence and efficient querying.  Authorization independence is achieved by denormalizing ownership and membership data where needed, avoiding `get()` calls in security rules. This ensures atomic operations and easier debugging.\n\n1.  **Vehicles Collection:** Stores the details of each vehicle.  No specific ownership or authorization is required here, assuming these are managed by the application.\n2.  **Users Collection:** Stores user-related data, including test drive appointments. The `test_drive_appointments` subcollection ensures path-based ownership and simplifies security rules.\n3.  **Locations Collection:** Stores the location data for test drives.  No specific ownership is required here, assuming these are managed by the application.\n\nThis structure supports the required QAPs (Query-based Access Patterns) as follows:\n\n*   **Secure Listings:** Vehicles are publicly accessible, and listing does not depend on user roles.\n*   **Ownership of Test Drive Appointments:**  Test drive appointments are stored within the user document, enabling easy filtering of appointments owned by a specific user. Path-based ownership (`/users/{userId}/test_drive_appointments/{testDriveAppointmentId}`) simplifies security rules and ensures only the user can access/modify their appointments.\n\nDenormalization is applied to the `TestDriveAppointment` documents by storing the `userId` directly within the document. This eliminates the need for `get()` calls to the parent `user` document during authorization, thus ensuring authorization independence."
   }
 }
+
+    

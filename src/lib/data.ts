@@ -39,7 +39,6 @@ export const vehicles: Vehicle[] = [
     name: 'Electron Aura',
     description:
       "The Electron Aura is a masterpiece of design and engineering, a luxury sedan that redefines the electric driving experience. With its sleek, aerodynamic profile and a serene, spacious interior, the Aura delivers breathtaking performance and unparalleled comfort. It's more than a car; it's your personal sanctuary on the road.",
-    price: 75900,
     tags: ['Sedan', 'Luxury', 'Performance'],
     images: [
       { id: 'aura-1', alt: 'Front view of the Electron Aura sedan' },
@@ -72,7 +71,6 @@ export const vehicles: Vehicle[] = [
     name: 'Electron Nebula',
     description:
       'The Electron Nebula is the ultimate all-electric SUV, built for adventure and everyday life. Offering versatile space, all-wheel drive capability, and a commanding presence, the Nebula is ready for any journey. Its robust construction and advanced safety features provide peace of mind for you and your family, wherever the road takes you.',
-    price: 84900,
     tags: ['SUV', 'Family', 'Adventure'],
     images: [
       { id: 'nebula-1', alt: 'Front view of the Electron Nebula SUV' },
@@ -105,7 +103,6 @@ export const vehicles: Vehicle[] = [
     name: 'Electron Pulse',
     description:
       'The Electron Pulse is a dynamic and agile hatchback designed for the vibrant energy of city life. Its compact size makes it perfect for navigating tight streets, while its surprisingly spacious interior and smart storage solutions adapt to your lifestyle. The Pulse is your fun, efficient, and stylish partner for urban exploration.',
-    price: 42500,
     tags: ['Hatchback', 'City', 'Efficient'],
     images: [
       { id: 'pulse-1', alt: 'Front view of the Electron Pulse hatchback' },
@@ -140,7 +137,6 @@ export const scooters: Scooter[] = [
     slug: 'zgoo',
     name: 'Zgoo',
     description: 'The Electron Zgoo is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience. Embrace the future of urban mobility with the Zgoo e-scooter.',
-    priceCurrency: 'VND',
     tags: ['E-Scooter', 'Urban', 'Commuter'],
     showcaseImageId: 'e-scooter-zgoo',
     images: [
@@ -181,7 +177,6 @@ export const scooters: Scooter[] = [
     slug: 'feliz',
     name: 'Feliz',
     description: 'Elegance meets efficiency. The Feliz features a timeless design, extended range, and smart features for the discerning urban rider.',
-    priceCurrency: 'VND',
     tags: ['E-Scooter', 'Style', 'Premium'],
     showcaseImageId: 'e-scooter-feliz',
     images: [
@@ -222,7 +217,6 @@ export const scooters: Scooter[] = [
     slug: 'dragonfly',
     name: 'DragonFly',
     description: 'Unleash the power. The DragonFly is built for performance, with rapid acceleration and a sporty design that stands out from the crowd.',
-    priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
     showcaseImageId: 'e-scooter-dragonfly',
     images: [
@@ -263,7 +257,6 @@ export const scooters: Scooter[] = [
     slug: 'verox',
     name: 'Verox',
     description: 'The Verox model combines a sporty look with cutting edge technology for the ultimate ride.',
-    priceCurrency: 'VND',
     tags: ['E-Scooter', 'Performance', 'Sport'],
     showcaseImageId: 'e-scooter-verox',
     images: [
@@ -300,3 +293,5 @@ export const scooters: Scooter[] = [
     detailedSpecs: veroxSpecs,
   },
 ];
+
+    
