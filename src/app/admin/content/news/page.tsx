@@ -32,6 +32,7 @@ import {
   MoreHorizontal,
   Pencil,
   Trash2,
+  Image as ImageIcon,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -164,14 +165,18 @@ export default function AdminNewsListPage() {
                   articles.map((article) => (
                     <TableRow key={article.id}>
                       <TableCell>
-                        {article.thumbnailUrl && (
-                        <Image
-                          src={article.thumbnailUrl}
-                          alt={article.title}
-                          width={64}
-                          height={64}
-                          className="rounded-md object-cover aspect-square"
-                        />
+                        {article.thumbnailUrl ? (
+                          <Image
+                            src={article.thumbnailUrl}
+                            alt={article.title}
+                            width={64}
+                            height={64}
+                            className="rounded-md object-cover aspect-square"
+                          />
+                        ) : (
+                          <div className="w-16 h-16 rounded-md bg-muted flex items-center justify-center">
+                            <ImageIcon className="w-6 h-6 text-muted-foreground" />
+                          </div>
                         )}
                       </TableCell>
                       <TableCell className="font-medium">

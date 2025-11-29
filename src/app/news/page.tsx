@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent } from '@/components/ui/card';
-import { Search } from 'lucide-react';
+import { Search, Image as ImageIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
@@ -39,13 +39,19 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
   <Card className="border-none shadow-none">
     <CardContent className="p-0">
       <Link href={`/news/${article.slug || article.id}`}>
-        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
-          <Image
-            src={article.thumbnailUrl}
-            alt={article.title}
-            fill
-            className="object-cover transition-transform duration-300 hover:scale-105"
-          />
+        <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-muted">
+          {article.thumbnailUrl ? (
+            <Image
+              src={article.thumbnailUrl}
+              alt={article.title}
+              fill
+              className="object-cover transition-transform duration-300 hover:scale-105"
+            />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center">
+                <ImageIcon className="h-16 w-16 text-gray-400" />
+            </div>
+          )}
         </div>
       </Link>
       <div className="mt-4">
@@ -64,13 +70,19 @@ const ArticleCard = ({ article }: { article: NewsArticle }) => (
 const FeaturedArticleCard = ({ article }: { article: NewsArticle }) => (
   <div className="space-y-2 group">
     <Link href={`/news/${article.slug || article.id}`}>
-      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md">
-        <Image
-          src={article.thumbnailUrl}
-          alt={article.title}
-          fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
-        />
+      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-md bg-muted">
+         {article.thumbnailUrl ? (
+            <Image
+              src={article.thumbnailUrl}
+              alt={article.title}
+              fill
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+             <div className="flex h-full w-full items-center justify-center">
+                <ImageIcon className="h-8 w-8 text-gray-400" />
+            </div>
+          )}
       </div>
       <h5 className="text-sm font-semibold leading-snug mt-2 group-hover:text-primary transition-colors">
         {article.title}
@@ -210,4 +222,3 @@ export default function NewsPage() {
     </div>
   );
 }
-
