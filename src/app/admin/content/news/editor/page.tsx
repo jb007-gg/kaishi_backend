@@ -55,7 +55,7 @@ import {
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast as sonnerToast } from 'sonner';
-import { useEditor, EditorContent, type Editor, Node } from '@tiptap/react';
+import { useEditor, EditorContent, type Editor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import TiptapLink from '@tiptap/extension-link';
@@ -207,16 +207,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
             },
           };
         },
-        onCreate() {
-            // This is a bit of a hack to ensure new headings get an ID immediately.
-            // A more robust solution might involve a custom command or transaction listener.
-            if (!this.editor.state.selection.$from.parent.attrs.id) {
-                this.editor.state.tr.setNodeMarkup(this.editor.state.selection.from - 1, undefined, {
-                    ...this.editor.state.selection.$from.parent.attrs,
-                    id: uuidv4(),
-                });
-            }
-        },
       }),
       UnderlineExtension,
       TiptapImage.configure({ inline: false }),
@@ -251,7 +241,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           editor.view.dispatch(transaction);
       }
       
-      // New, more robust TOC generation logic
       const buildToc = (headings: { text: string; level: number; id: string }[]): TocItem[] => {
           const root: TocItem = { id: 'root', level: 0, text: 'Root', children: [] };
           const stack: TocItem[] = [root];
@@ -259,16 +248,15 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           for (const heading of headings) {
               const item: TocItem = { ...heading, children: [] };
               
-              // Go up the stack to find the correct parent
-              while (stack[stack.length - 1].level >= item.level) {
+              while (stack.length > 1 && stack[stack.length - 1].level >= item.level) {
                   stack.pop();
               }
               
-              // Add the current item to its parent's children
               stack[stack.length - 1].children.push(item);
               
-              // Push the current item onto the stack to be a potential parent for subsequent items
-              stack.push(item);
+              if (item.level < 3) {
+                  stack.push(item);
+              }
           }
           return root.children;
       };
@@ -282,15 +270,15 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     },
   });
 
+  const watchedContent = form.watch('content');
   useEffect(() => {
     if (editor && !editor.isDestroyed) {
-        const currentContent = form.getValues('content');
-        const editorContent = editor.getHTML();
-        if (currentContent !== editorContent) {
-            editor.commands.setContent(currentContent || '', false);
-        }
+      const editorContent = editor.getHTML();
+      if (watchedContent !== editorContent) {
+        editor.commands.setContent(watchedContent || '', false);
+      }
     }
-  }, [form.watch('content'), editor]);
+  }, [watchedContent, editor]);
 
 
   useEffect(() => {
@@ -406,20 +394,18 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   }
   
   const handleTocClick = (id: string) => {
-    // Find the editor's content area
     const editorElement = document.querySelector('.ProseMirror');
     if (!editorElement) return;
 
-    // Find the heading within the editor's content area
     const element = editorElement.querySelector(`[id="${id}"]`);
     if (element) {
-        const toolbar = document.querySelector('.sticky.top-20'); // Adjust selector if needed
-        const toolbarHeight = toolbar?.clientHeight || 80; // Fallback height
+        const toolbar = document.querySelector('.sticky.top-20');
+        const toolbarHeight = toolbar?.clientHeight || 80;
         
         const elementRect = element.getBoundingClientRect();
         const absoluteElementTop = elementRect.top + window.scrollY;
         
-        const scrollToPosition = absoluteElementTop - toolbarHeight - 20; // 20px extra space
+        const scrollToPosition = absoluteElementTop - toolbarHeight - 20;
 
         window.scrollTo({
             top: scrollToPosition,
@@ -429,6 +415,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   };
   
   const TocList = ({ items }: { items: TocItem[] }) => {
+    if (!items || items.length === 0) return null;
     return (
         <ul className="space-y-2">
             {items.map((item) => (
@@ -437,6 +424,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                         type="button"
                         onClick={() => handleTocClick(item.id)}
                         className={cn("text-sm text-left text-muted-foreground hover:text-primary transition-colors w-full", {
+                            "font-semibold": item.level === 1,
                             "pl-4": item.level === 2,
                             "pl-8": item.level === 3,
                         })}
@@ -524,7 +512,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
             </main>
 
             <aside className="col-span-12 lg:col-span-3 space-y-6">
-                 {/* Table of Contents */}
                  <div className="sticky top-24">
                     <div className="bg-background shadow rounded-lg p-6">
                         <h3 className="font-semibold text-lg mb-4">Mục lục</h3>
