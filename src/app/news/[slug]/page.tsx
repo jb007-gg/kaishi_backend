@@ -110,7 +110,7 @@ export default function NewsArticlePage() {
               {article.title}
             </h1>
             <p className="text-muted-foreground text-sm">
-              Tác giả: {article.authorName} - Ngày đăng:{' '}
+              Tác giả: Admin - Ngày đăng:{' '}
               {article.createdAt?.seconds
                 ? format(
                     new Date(article.createdAt.seconds * 1000),
