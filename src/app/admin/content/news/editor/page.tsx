@@ -208,10 +208,14 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           };
         },
         onCreate() {
-          this.editor.state.tr.setNodeMarkup(this.editor.state.selection.from - 1, undefined, {
-            ...this.editor.state.selection.$from.parent.attrs,
-            id: uuidv4(),
-          });
+            // This is a bit of a hack to ensure new headings get an ID immediately.
+            // A more robust solution might involve a custom command or transaction listener.
+            if (!this.editor.state.selection.$from.parent.attrs.id) {
+                this.editor.state.tr.setNodeMarkup(this.editor.state.selection.from - 1, undefined, {
+                    ...this.editor.state.selection.$from.parent.attrs,
+                    id: uuidv4(),
+                });
+            }
         },
       }),
       UnderlineExtension,
@@ -225,42 +229,51 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       const html = editor.getHTML();
       form.setValue('content', html, { shouldValidate: true, shouldDirty: true });
       
-      const headings: { text: string, level: number, id: string }[] = [];
       const transaction = editor.state.tr;
+      const headings: { text: string; level: number; id: string }[] = [];
       
       editor.state.doc.descendants((node, pos) => {
-        if (node.type.name === 'heading' && (node.attrs.level === 2 || node.attrs.level === 3)) {
-          let id = node.attrs.id;
-          if (!id) {
-            id = uuidv4();
-            transaction.setNodeMarkup(pos, undefined, { ...node.attrs, id });
+          if (node.type.name === 'heading' && [1, 2, 3].includes(node.attrs.level)) {
+              let id = node.attrs.id;
+              if (!id) {
+                  id = slugify(node.textContent) || uuidv4();
+                  transaction.setNodeMarkup(pos, undefined, { ...node.attrs, id });
+              }
+              headings.push({
+                  level: node.attrs.level,
+                  text: node.textContent,
+                  id: id,
+              });
           }
-          headings.push({
-            level: node.attrs.level,
-            text: node.textContent,
-            id: id,
-          });
-        }
       });
+      
       if(transaction.docChanged){
           editor.view.dispatch(transaction);
       }
       
-      // Build nested TOC structure
-        const nestedToc: TocItem[] = [];
-        let lastH2: TocItem | null = null;
-        
-        headings.forEach(h => {
-            const item: TocItem = { id: h.id, level: h.level, text: h.text, children: [] };
-            if (h.level === 2) {
-                nestedToc.push(item);
-                lastH2 = item;
-            } else if (h.level === 3 && lastH2) {
-                lastH2.children.push(item);
-            }
-        });
+      // New, more robust TOC generation logic
+      const buildToc = (headings: { text: string; level: number; id: string }[]): TocItem[] => {
+          const root: TocItem = { id: 'root', level: 0, text: 'Root', children: [] };
+          const stack: TocItem[] = [root];
 
-      setTocItems(nestedToc);
+          for (const heading of headings) {
+              const item: TocItem = { ...heading, children: [] };
+              
+              // Go up the stack to find the correct parent
+              while (stack[stack.length - 1].level >= item.level) {
+                  stack.pop();
+              }
+              
+              // Add the current item to its parent's children
+              stack[stack.length - 1].children.push(item);
+              
+              // Push the current item onto the stack to be a potential parent for subsequent items
+              stack.push(item);
+          }
+          return root.children;
+      };
+
+      setTocItems(buildToc(headings));
     },
     editorProps: {
       attributes: {
@@ -274,8 +287,6 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
         const currentContent = form.getValues('content');
         const editorContent = editor.getHTML();
         if (currentContent !== editorContent) {
-            // Use `false` as the second argument to avoid dispatching a transaction,
-            // which could cause an infinite loop with onUpdate.
             editor.commands.setContent(currentContent || '', false);
         }
     }
@@ -367,7 +378,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
 
       const articleData = {
         ...values,
-        content: finalHtml, // Ensure we're saving the latest HTML with IDs
+        content: finalHtml,
         authorId: user.uid,
         authorName: user.displayName || user.email,
         updatedAt: serverTimestamp(),
@@ -395,11 +406,54 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   }
   
   const handleTocClick = (id: string) => {
-    const element = document.querySelector(`.ProseMirror [id="${id}"]`);
+    // Find the editor's content area
+    const editorElement = document.querySelector('.ProseMirror');
+    if (!editorElement) return;
+
+    // Find the heading within the editor's content area
+    const element = editorElement.querySelector(`[id="${id}"]`);
     if (element) {
-        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const toolbar = document.querySelector('.sticky.top-20'); // Adjust selector if needed
+        const toolbarHeight = toolbar?.clientHeight || 80; // Fallback height
+        
+        const elementRect = element.getBoundingClientRect();
+        const absoluteElementTop = elementRect.top + window.scrollY;
+        
+        const scrollToPosition = absoluteElementTop - toolbarHeight - 20; // 20px extra space
+
+        window.scrollTo({
+            top: scrollToPosition,
+            behavior: 'smooth',
+        });
     }
   };
+  
+  const TocList = ({ items }: { items: TocItem[] }) => {
+    return (
+        <ul className="space-y-2">
+            {items.map((item) => (
+                <li key={item.id}>
+                    <button
+                        type="button"
+                        onClick={() => handleTocClick(item.id)}
+                        className={cn("text-sm text-left text-muted-foreground hover:text-primary transition-colors w-full", {
+                            "pl-4": item.level === 2,
+                            "pl-8": item.level === 3,
+                        })}
+                    >
+                        {item.text}
+                    </button>
+                    {item.children.length > 0 && (
+                        <div className="mt-2">
+                           <TocList items={item.children} />
+                        </div>
+                    )}
+                </li>
+            ))}
+        </ul>
+    );
+};
+
 
   if (isLoading) {
     return (
@@ -471,41 +525,16 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
 
             <aside className="col-span-12 lg:col-span-3 space-y-6">
                  {/* Table of Contents */}
-                 {tocItems.length > 0 && (
-                    <div className="sticky top-24">
-                        <div className="bg-background shadow rounded-lg p-6">
-                            <h3 className="font-semibold text-lg mb-4">Mục lục</h3>
-                            <ul className="space-y-2">
-                                {tocItems.map((item) => (
-                                    <li key={item.id}>
-                                        <button 
-                                            type="button" 
-                                            onClick={() => handleTocClick(item.id)}
-                                            className="text-sm text-left text-muted-foreground hover:text-primary transition-colors w-full"
-                                        >
-                                            {item.text}
-                                        </button>
-                                        {item.children.length > 0 && (
-                                            <ul className="pl-4 mt-2 space-y-2">
-                                                {item.children.map(child => (
-                                                    <li key={child.id}>
-                                                        <button 
-                                                            type="button" 
-                                                            onClick={() => handleTocClick(child.id)}
-                                                            className="text-xs text-left text-muted-foreground hover:text-primary transition-colors w-full"
-                                                        >
-                                                            {child.text}
-                                                        </button>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        )}
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                 <div className="sticky top-24">
+                    <div className="bg-background shadow rounded-lg p-6">
+                        <h3 className="font-semibold text-lg mb-4">Mục lục</h3>
+                        {tocItems.length > 0 ? (
+                           <TocList items={tocItems} />
+                        ) : (
+                            <p className="text-xs text-muted-foreground">Chưa có tiêu đề nào trong bài viết.</p>
+                        )}
                     </div>
-                )}
+                </div>
                 <div className="bg-background shadow rounded-lg p-6">
                     <h3 className="font-semibold text-lg mb-4">Ảnh bìa (Thumbnail)</h3>
                     <FormField
