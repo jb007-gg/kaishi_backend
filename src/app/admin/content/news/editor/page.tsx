@@ -5,7 +5,7 @@ import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useForm, Controller } from 'react-hook-form';
+import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { v4 as uuidv4 } from 'uuid';
@@ -15,14 +15,12 @@ import {
   ref as storageRef,
   uploadBytes,
   getDownloadURL,
-  deleteObject,
 } from 'firebase/storage';
 import {
   doc,
   setDoc,
   getDoc,
   serverTimestamp,
-  collection,
 } from 'firebase/firestore';
 import { useFirestore, useUser, initializeFirebase } from '@/firebase';
 
@@ -49,22 +47,22 @@ import {
   ListOrdered,
   Link as LinkIcon,
   ImageIcon,
-  Pilcrow,
+  Trash2,
   AlignLeft,
   AlignCenter,
   AlignRight,
   AlignJustify,
-  Trash2,
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast as sonnerToast } from 'sonner';
-import { useEditor, EditorContent, type Editor } from '@tiptap/react';
+import { useEditor, EditorContent, type Editor, Node } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Placeholder from '@tiptap/extension-placeholder';
 import TiptapLink from '@tiptap/extension-link';
 import TiptapImage from '@tiptap/extension-image';
 import TextAlign from '@tiptap/extension-text-align';
 import UnderlineExtension from '@tiptap/extension-underline';
+import Heading from '@tiptap/extension-heading';
 import { cn } from '@/lib/utils';
 import {
   Tooltip,
@@ -86,14 +84,21 @@ interface NewsEditorProps {
   articleId?: string;
 }
 
+interface TocItem {
+    id: string;
+    level: number;
+    text: string;
+    children: TocItem[];
+}
+
 function slugify(text: string): string {
   return text
     .toString()
     .toLowerCase()
     .trim()
-    .normalize('NFD') // Decompose accented characters
-    .replace(/[\u0300-\u036f]/g, '') // Remove combining diacritical marks
-    .replace(/đ/g, 'd') // Special case for Vietnamese 'đ'
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
     .replace(/\s+/g, '-')
     .replace(/[^\w\-]+/g, '')
     .replace(/\-\-+/g, '-');
@@ -176,6 +181,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   const [isLoading, setIsLoading] = useState(!!articleId);
   const coverImageUploadRef = useRef<HTMLInputElement>(null);
   const contentImageUploadRef = useRef<HTMLInputElement>(null);
+  const [tocItems, setTocItems] = useState<TocItem[]>([]);
 
   const form = useForm<NewsFormValues>({
     resolver: zodResolver(formSchema),
@@ -184,7 +190,28 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
 
   const editor = useEditor({
     extensions: [
-      StarterKit.configure({ heading: { levels: [1, 2, 3] } }),
+      StarterKit.configure({ heading: false }), // Disable default heading
+      Heading.extend({
+        addAttributes() {
+            return {
+                ...this.parent?.(),
+                id: {
+                    default: null,
+                    parseHTML: element => element.getAttribute('id'),
+                    renderHTML: attributes => {
+                        if (!attributes.id) {
+                            return {};
+                        }
+                        return { id: attributes.id };
+                    },
+                },
+            };
+        },
+        onCreate() {
+            // Set unique ID on creation
+            this.editor.state.tr.setNodeMarkup(this.editor.state.selection.from - 1, undefined, { id: uuidv4() });
+        },
+      }).withLevels([1, 2, 3]),
       UnderlineExtension,
       TiptapImage.configure({ inline: false }),
       TiptapLink.configure({ openOnClick: false }),
@@ -195,6 +222,43 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     onUpdate: ({ editor }) => {
       const html = editor.getHTML();
       form.setValue('content', html, { shouldValidate: true, shouldDirty: true });
+      
+      const headings: { text: string, level: number, id: string }[] = [];
+      const transaction = editor.state.tr;
+      
+      editor.state.doc.descendants((node, pos) => {
+        if (node.type.name === 'heading' && (node.attrs.level === 2 || node.attrs.level === 3)) {
+          let id = node.attrs.id;
+          if (!id) {
+            id = uuidv4();
+            transaction.setNodeMarkup(pos, undefined, { ...node.attrs, id });
+          }
+          headings.push({
+            level: node.attrs.level,
+            text: node.textContent,
+            id: id,
+          });
+        }
+      });
+      if(transaction.docChanged){
+          editor.view.dispatch(transaction);
+      }
+      
+      // Build nested TOC structure
+        const nestedToc: TocItem[] = [];
+        let lastH2: TocItem | null = null;
+        
+        headings.forEach(h => {
+            const item: TocItem = { id: h.id, level: h.level, text: h.text, children: [] };
+            if (h.level === 2) {
+                nestedToc.push(item);
+                lastH2 = item;
+            } else if (h.level === 3 && lastH2) {
+                lastH2.children.push(item);
+            }
+        });
+
+      setTocItems(nestedToc);
     },
     editorProps: {
       attributes: {
@@ -206,11 +270,15 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   useEffect(() => {
     if (editor && !editor.isDestroyed) {
         const currentContent = form.getValues('content');
-        if (currentContent !== editor.getHTML()) {
+        const editorContent = editor.getHTML();
+        if (currentContent !== editorContent) {
+            // Use `false` as the second argument to avoid dispatching a transaction,
+            // which could cause an infinite loop with onUpdate.
             editor.commands.setContent(currentContent || '', false);
         }
     }
   }, [form.watch('content'), editor]);
+
 
   useEffect(() => {
     if (articleId && firestore) {
@@ -293,8 +361,11 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     if (!user || !editor) return;
     setIsSaving(true);
     try {
+      const finalHtml = editor.getHTML();
+
       const articleData = {
         ...values,
+        content: finalHtml, // Ensure we're saving the latest HTML with IDs
         authorId: user.uid,
         authorName: user.displayName || user.email,
         updatedAt: serverTimestamp(),
@@ -321,6 +392,13 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     }
   }
   
+  const handleTocClick = (id: string) => {
+    const element = document.querySelector(`.ProseMirror [id="${id}"]`);
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   if (isLoading) {
     return (
       <div className="p-8">
@@ -345,11 +423,9 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col h-full">
-        {/* Hidden file inputs */}
         <input id="cover-image-upload" type="file" ref={coverImageUploadRef} onChange={handleCoverImageUpload} accept="image/*" className="hidden" />
         <input id="content-image-upload" type="file" ref={contentImageUploadRef} onChange={handleContentImageUpload} accept="image/*" className="hidden" />
         
-        {/* Header */}
         <div className="flex items-center justify-between p-4 border-b">
           <Button type="button" variant="outline" size="sm" asChild>
             <Link href="/admin/content/news"><ArrowLeft className="mr-2 h-4 w-4" />Quay lại danh sách</Link>
@@ -363,8 +439,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
         </div>
         
         <div className="flex-grow grid grid-cols-12 gap-8 bg-gray-50 dark:bg-gray-900/50 p-8">
-            {/* Main Editor Column */}
-            <div className="col-span-12 lg:col-span-9">
+            <main className="col-span-12 lg:col-span-9">
                 <div className="bg-background shadow rounded-lg h-full flex flex-col">
                     <div className="p-6">
                         <FormField
@@ -390,10 +465,45 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                         <EditorContent editor={editor} />
                     </div>
                 </div>
-            </div>
+            </main>
 
-            {/* Sidebar Column */}
             <aside className="col-span-12 lg:col-span-3 space-y-6">
+                 {/* Table of Contents */}
+                 {tocItems.length > 0 && (
+                    <div className="sticky top-24">
+                        <div className="bg-background shadow rounded-lg p-6">
+                            <h3 className="font-semibold text-lg mb-4">Mục lục</h3>
+                            <ul className="space-y-2">
+                                {tocItems.map((item) => (
+                                    <li key={item.id}>
+                                        <button 
+                                            type="button" 
+                                            onClick={() => handleTocClick(item.id)}
+                                            className="text-sm text-left text-muted-foreground hover:text-primary transition-colors w-full"
+                                        >
+                                            {item.text}
+                                        </button>
+                                        {item.children.length > 0 && (
+                                            <ul className="pl-4 mt-2 space-y-2">
+                                                {item.children.map(child => (
+                                                    <li key={child.id}>
+                                                        <button 
+                                                            type="button" 
+                                                            onClick={() => handleTocClick(child.id)}
+                                                            className="text-xs text-left text-muted-foreground hover:text-primary transition-colors w-full"
+                                                        >
+                                                            {child.text}
+                                                        </button>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    </div>
+                )}
                 <div className="bg-background shadow rounded-lg p-6">
                     <h3 className="font-semibold text-lg mb-4">Ảnh bìa (Thumbnail)</h3>
                     <FormField
@@ -450,5 +560,3 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     </Form>
   );
 }
-
-    
