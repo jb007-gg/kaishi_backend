@@ -109,16 +109,6 @@ export default function NewsArticlePage() {
             <h1 className="text-3xl md:text-4xl font-bold tracking-tight text-foreground mb-4">
               {article.title}
             </h1>
-            <p className="text-muted-foreground text-sm">
-              Tác giả: Admin - Ngày đăng:{' '}
-              {article.createdAt?.seconds
-                ? format(
-                    new Date(article.createdAt.seconds * 1000),
-                    'PPP',
-                    { locale: vi }
-                  )
-                : 'N/A'}
-            </p>
           </header>
 
           <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg mb-8 shadow-lg">
@@ -135,6 +125,19 @@ export default function NewsArticlePage() {
             className="prose dark:prose-invert max-w-none text-foreground text-base leading-relaxed"
             dangerouslySetInnerHTML={{ __html: article.content }}
           />
+
+          {article.createdAt?.seconds && (
+            <div className="mt-8 pt-4 border-t text-right">
+              <p className="text-muted-foreground text-sm italic">
+                Ngày đăng:{' '}
+                {format(
+                  new Date(article.createdAt.seconds * 1000),
+                  'PPP',
+                  { locale: vi }
+                )}
+              </p>
+            </div>
+          )}
         </article>
       </div>
     </div>
