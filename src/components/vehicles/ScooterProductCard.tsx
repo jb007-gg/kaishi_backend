@@ -59,9 +59,9 @@ export function ScooterProductCard({ scooter, autoplay = false }: ScooterProduct
                         className="object-cover"
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       />
-                       {image.description && (
+                       {(image as any).description && (
                          <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
-                              <p className="text-white text-sm font-medium">{image.description}</p>
+                              <p className="text-white text-sm font-medium">{(image as any).description}</p>
                          </div>
                       )}
                     </div>
