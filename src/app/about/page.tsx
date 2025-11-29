@@ -173,24 +173,39 @@ export default function AboutPage() {
               className="absolute left-1/2 -translate-x-1/2 top-0 w-1 h-full bg-gray-200 dark:bg-gray-700 origin-top"
             />
             <Milestone
-              year="2020"
-              description="Thành lập công ty Kaishi Việt Nhật với sứ mệnh xanh hóa giao thông."
+              year="2015"
+              description="Công ty TNHH Kaishi Việt Nhật được thành lập, với sự hợp tác giữa các nhà đầu tư và kỹ sư Việt Nam và Nhật Bản. Đây là một doanh nghiệp tiên phong trong lĩnh vực sản xuất xe máy điện tại Việt Nam."
               isLeft={true}
             />
             <Milestone
+              year="2016"
+              description="Công ty chính thức ra mắt mẫu xe máy điện Kaishi đầu tiên. Sản phẩm này được đánh giá cao về thiết kế hiện đại, công nghệ tiên tiến và hiệu suất vận hành ấn tượng."
+              isLeft={false}
+            />
+            <Milestone
+              year="2017"
+              description="Dòng xe máy điện Kaishi được công nhận là sản phẩm thông minh, thân thiện với môi trường và đạt nhiều giải thưởng về sáng tạo và công nghệ."
+              isLeft={true}
+            />
+            <Milestone
+              year="2018"
+              description="Công ty mở rộng sản xuất và phân phối Kaishi ra thị trường toàn quốc, nhận được sự ủng hộ và tin tưởng từ người tiêu dùng trên cả nước."
+              isLeft={false}
+            />
+             <Milestone
               year="2021"
-              description="Khởi công xây dựng nhà máy sản xuất và lắp ráp xe máy điện hiện đại tại Bắc Giang."
-              isLeft={false}
-            />
-            <Milestone
-              year="2023"
-              description="Ra mắt dòng xe ZGOO đầu tiên, áp dụng tiêu chuẩn chất lượng nghiêm ngặt của Nhật Bản."
+              description="Kaishi trở thành một trong những dòng xe máy điện có thị phần tốt tại Việt Nam, khẳng định vị thế của công ty trong ngành công nghiệp xe máy điện."
               isLeft={true}
             />
-            <Milestone
+             <Milestone
               year="2025"
-              description="Mục tiêu mở rộng hệ thống đại lý trên 63 tỉnh thành, mang sản phẩm đến mọi người tiêu dùng Việt."
+              description="Mục tiêu vươn mình ra thị trường khu vực Đông Nam Á và một số nước như Ấn Độ, Cu Ba."
               isLeft={false}
+            />
+             <Milestone
+              year="2028"
+              description="Trở thành một trong những thương hiệu xe máy điện uy tín hàng đầu, được người tiêu dùng quốc tế tin tưởng và ủng hộ."
+              isLeft={true}
             />
           </div>
         </div>
