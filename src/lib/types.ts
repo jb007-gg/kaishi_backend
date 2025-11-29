@@ -10,30 +10,26 @@ export type Vehicle = {
     id: string;
     alt: string;
   }[];
-  specifications: {
-    range: string;
-    topSpeed: string;
-    acceleration: string;
-  };
   features: string[];
   colors: { name: string; hex: string }[];
 };
 
 export type DetailedSpecs = {
-  maxPower: string;
-  batteryType: string;
-  batteryCapacity: string;
-  chargingTime: string;
-  weight: string;
-  dimensions: string;
-  colorString: string;
-  suspension: string;
-  trunkVolume: string;
-  groundClearance: string;
-  maxSpeedSport: string;
-  maxSpeedEco: string;
-  range: string;
-  climbingAbility: string;
+  specColors?: string;
+  weight?: string;
+  dimensions?: string;
+  groundClearance?: string;
+  seatHeight?: string;
+  rimSize?: string;
+  tires?: string;
+  rangePerCharge?: string;
+  motor?: string;
+  controller?: string;
+  brakes?: string;
+  display?: string;
+  maxSpeed?: string;
+  charger?: string;
+  features?: string;
 };
 
 export type ScooterImage = {

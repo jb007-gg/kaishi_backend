@@ -19,25 +19,28 @@ const SpecRow = ({ label, value }: SpecRowProps) => {
 }
 
 interface ProductSpecsSectionProps {
-  specs: DetailedSpecs;
+  specs?: DetailedSpecs;
 }
 
 export function ProductSpecsSection({ specs }: ProductSpecsSectionProps) {
+  if (!specs) return null;
+
   const allSpecs = [
-    { label: 'Công suất tối đa', value: specs.maxPower },
-    { label: 'Loại Pin', value: specs.batteryType },
-    { label: 'Dung lượng Pin', value: specs.batteryCapacity },
-    { label: 'Thời gian sạc', value: specs.chargingTime },
-    { label: 'Trọng lượng', value: specs.weight },
-    { label: 'Kích thước (D x R x C)', value: specs.dimensions },
-    { label: 'Màu sắc', value: specs.colorString },
-    { label: 'Giảm xóc', value: specs.suspension },
-    { label: 'Thể tích cốp', value: specs.trunkVolume },
-    { label: 'Khoảng sáng gầm', value: specs.groundClearance },
-    { label: 'Tốc độ tối đa (Sport)', value: specs.maxSpeedSport },
-    { label: 'Tốc độ tối đa (Eco)', value: specs.maxSpeedEco },
-    { label: 'Quãng đường/lần sạc', value: specs.range },
-    { label: 'Khả năng leo dốc', value: specs.climbingAbility },
+    { label: 'Màu sắc', value: specs.specColors },
+    { label: 'Khối lượng (kg)', value: specs.weight },
+    { label: 'Kích thước DxRxC (mm)', value: specs.dimensions },
+    { label: 'Khoảng sáng gầm (mm)', value: specs.groundClearance },
+    { label: 'Độ cao yên (mm)', value: specs.seatHeight },
+    { label: 'Kích thước vành', value: specs.rimSize },
+    { label: 'Lốp', value: specs.tires },
+    { label: 'Quãng đường đi được/1 lần sạc (km)', value: specs.rangePerCharge },
+    { label: 'Động cơ', value: specs.motor },
+    { label: 'Bộ điều khiển', value: specs.controller },
+    { label: 'Phanh', value: specs.brakes },
+    { label: 'Đồng hồ', value: specs.display },
+    { label: 'Vận tốc tối đa (km/h)', value: specs.maxSpeed },
+    { label: 'Loại sạc', value: specs.charger },
+    { label: 'Tiện ích, tính năng đặc biệt', value: specs.features },
   ].filter(spec => spec.value);
 
   if (allSpecs.length === 0) {

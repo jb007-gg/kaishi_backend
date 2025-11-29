@@ -76,20 +76,21 @@ const formSchema = z.object({
     trunkCapacity: z.string().optional(),
   }),
   detailedSpecs: z.object({
-    maxPower: z.string().optional(),
-    batteryType: z.string().optional(),
-    batteryCapacity: z.string().optional(),
-    chargingTime: z.string().optional(),
-    weight: z.string().optional(),
-    dimensions: z.string().optional(),
-    colorString: z.string().optional(),
-    suspension: z.string().optional(),
-    trunkVolume: z.string().optional(),
-    groundClearance: z.string().optional(),
-    maxSpeedSport: z.string().optional(),
-    maxSpeedEco: z.string().optional(),
-    range: z.string().optional(),
-    climbingAbility: z.string().optional(),
+      specColors: z.string().optional(),
+      weight: z.string().optional(),
+      dimensions: z.string().optional(),
+      groundClearance: z.string().optional(),
+      seatHeight: z.string().optional(),
+      rimSize: z.string().optional(),
+      tires: z.string().optional(),
+      rangePerCharge: z.string().optional(),
+      motor: z.string().optional(),
+      controller: z.string().optional(),
+      brakes: z.string().optional(),
+      display: z.string().optional(),
+      maxSpeed: z.string().optional(),
+      charger: z.string().optional(),
+      features: z.string().optional(),
   }).optional(),
 });
 
@@ -140,20 +141,21 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         trunkCapacity: '',
       },
       detailedSpecs: {
-        maxPower: '',
-        batteryType: '',
-        batteryCapacity: '',
-        chargingTime: '',
+        specColors: '',
         weight: '',
         dimensions: '',
-        colorString: '',
-        suspension: '',
-        trunkVolume: '',
         groundClearance: '',
-        maxSpeedSport: '',
-        maxSpeedEco: '',
-        range: '',
-        climbingAbility: '',
+        seatHeight: '',
+        rimSize: '',
+        tires: '',
+        rangePerCharge: '',
+        motor: '',
+        controller: '',
+        brakes: '',
+        display: '',
+        maxSpeed: '',
+        charger: '',
+        features: '',
       },
     },
   });
@@ -415,40 +417,41 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 <CardHeader><CardTitle>Thông số nổi bật</CardTitle></CardHeader>
                 <CardContent className="space-y-6">
                      <FormField name="highlights.maxSpeed" render={({ field }) => (
-                        <FormItem><FormLabel>Tốc độ tối đa</FormLabel><FormControl><Input placeholder="VD: 39 km/h" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel>Tốc độ tối đa</FormLabel><FormControl><Input placeholder="VD: 39 km/h" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                      )} />
                      <FormField name="highlights.range" render={({ field }) => (
-                        <FormItem><FormLabel>Quãng đường</FormLabel><FormControl><Input placeholder="VD: 70 km" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel>Quãng đường</FormLabel><FormControl><Input placeholder="VD: 70 km" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                      )} />
                      <FormField name="highlights.trunkCapacity" render={({ field }) => (
-                        <FormItem><FormLabel>Độ rộng cốp</FormLabel><FormControl><Input placeholder="VD: 14 lít" {...field} /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel>Độ rộng cốp</FormLabel><FormControl><Input placeholder="VD: 14 lít" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                      )} />
                 </CardContent>
              </Card>
           </TabsContent>
 
           {/* Detailed Specs Tab */}
-          <TabsContent value="specs">
-             <Card>
-                <CardHeader><CardTitle>Thông số kỹ thuật chi tiết</CardTitle></CardHeader>
-                <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                    <FormField name="detailedSpecs.maxPower" render={({ field }) => (<FormItem><FormLabel>Công suất tối đa</FormLabel><FormControl><Input placeholder="2250 W" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.batteryType" render={({ field }) => (<FormItem><FormLabel>Loại Pin</FormLabel><FormControl><Input placeholder="LPF" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.batteryCapacity" render={({ field }) => (<FormItem><FormLabel>Dung lượng Pin</FormLabel><FormControl><Input placeholder="2.4 kWh" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.chargingTime" render={({ field }) => (<FormItem><FormLabel>Thời gian sạc</FormLabel><FormControl><Input placeholder="Khoảng 6h30 phút" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.weight" render={({ field }) => (<FormItem><FormLabel>Trọng lượng</FormLabel><FormControl><Input placeholder="18 kg" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.dimensions" render={({ field }) => (<FormItem><FormLabel>Kích thước (D x R x C)</FormLabel><FormControl><Input placeholder="1858 x 690 x 1100 mm" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.colorString" render={({ field }) => (<FormItem><FormLabel>Màu sắc (chuỗi văn bản)</FormLabel><FormControl><Input placeholder="xanh, đỏ, vàng" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.suspension" render={({ field }) => (<FormItem><FormLabel>Giảm xóc</FormLabel><FormControl><Input placeholder="Ống lồng-giảm chấn thủy lực..." {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.trunkVolume" render={({ field }) => (<FormItem><FormLabel>Thể tích cốp</FormLabel><FormControl><Input placeholder="35L" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.groundClearance" render={({ field }) => (<FormItem><FormLabel>Khoảng sáng gầm</FormLabel><FormControl><Input placeholder="133 mm" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.maxSpeedSport" render={({ field }) => (<FormItem><FormLabel>Tốc độ tối đa (Sport)</FormLabel><FormControl><Input placeholder="70 km/h" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.maxSpeedEco" render={({ field }) => (<FormItem><FormLabel>Tốc độ tối đa (Eco)</FormLabel><FormControl><Input placeholder="75 km/h" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.range" render={({ field }) => (<FormItem><FormLabel>Quãng đường/lần sạc</FormLabel><FormControl><Input placeholder="Khoảng 134 km" {...field} /></FormControl></FormItem>)} />
-                    <FormField name="detailedSpecs.climbingAbility" render={({ field }) => (<FormItem><FormLabel>Khả năng leo dốc</FormLabel><FormControl><Input placeholder="<15s (1 người 65kg)" {...field} /></FormControl></FormItem>)} />
-                </CardContent>
-             </Card>
-          </TabsContent>
+            <TabsContent value="specs">
+                <Card>
+                    <CardHeader><CardTitle>Thông số kỹ thuật chi tiết</CardTitle></CardHeader>
+                    <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+                        <FormField name="detailedSpecs.specColors" render={({ field }) => (<FormItem><FormLabel>Màu sắc</FormLabel><FormControl><Input placeholder="VD: Đỏ, Xanh, Trắng" {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.weight" render={({ field }) => (<FormItem><FormLabel>Khối lượng (kg)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.dimensions" render={({ field }) => (<FormItem><FormLabel>Kích thước DxRxC (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.groundClearance" render={({ field }) => (<FormItem><FormLabel>Khoảng sáng gầm (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.seatHeight" render={({ field }) => (<FormItem><FormLabel>Độ cao yên (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.rimSize" render={({ field }) => (<FormItem><FormLabel>Kích thước vành</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.tires" render={({ field }) => (<FormItem><FormLabel>Lốp</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.rangePerCharge" render={({ field }) => (<FormItem><FormLabel>Quãng đường đi được/1 lần sạc (km)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.motor" render={({ field }) => (<FormItem><FormLabel>Động cơ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.controller" render={({ field }) => (<FormItem><FormLabel>Bộ điều khiển</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.brakes" render={({ field }) => (<FormItem><FormLabel>Phanh</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.display" render={({ field }) => (<FormItem><FormLabel>Đồng hồ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.maxSpeed" render={({ field }) => (<FormItem><FormLabel>Vận tốc tối đa (km/h)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.charger" render={({ field }) => (<FormItem><FormLabel>Loại sạc</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.features" render={({ field }) => (<FormItem className="md:col-span-2"><FormLabel>Tiện ích, tính năng đặc biệt</FormLabel><FormControl><Textarea rows={4} {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                    </CardContent>
+                </Card>
+            </TabsContent>
           
           {/* Description Tab */}
           <TabsContent value="description">
@@ -456,7 +459,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 <CardHeader><CardTitle>Mô tả chi tiết</CardTitle></CardHeader>
                 <CardContent>
                     <FormField name="description" render={({ field }) => (
-                        <FormItem><FormLabel>Nội dung mô tả</FormLabel><FormControl><Textarea {...field} rows={10} placeholder="Viết mô tả sản phẩm ở đây..." /></FormControl><FormMessage /></FormItem>
+                        <FormItem><FormLabel>Nội dung mô tả</FormLabel><FormControl><Textarea {...field} rows={10} placeholder="Viết mô tả sản phẩm ở đây..." value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                     )} />
                 </CardContent>
             </Card>
