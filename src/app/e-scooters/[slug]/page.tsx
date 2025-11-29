@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -59,9 +60,8 @@ export default function ScooterDetailPage() {
     const fetchScooter = async () => {
         setIsLoading(true);
         try {
-            const decodedSlug = decodeURIComponent(slug);
             const productsRef = collection(firestore, 'products');
-            const q = query(productsRef, where('name', '==', decodedSlug), limit(1));
+            const q = query(productsRef, where('slug', '==', slug), limit(1));
             const querySnapshot = await getDocs(q);
 
             if (querySnapshot.empty) {
