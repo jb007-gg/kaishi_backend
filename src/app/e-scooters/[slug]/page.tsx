@@ -41,13 +41,15 @@ function DetailPageLoading() {
 }
 
 // This is now a Client Component to fetch data
-export default function ScooterDetailPage({ params }: { params: { slug: string } }) {
+export default function ScooterDetailPage() {
   const firestore = useFirestore();
+  const params = useParams();
+  const slug = params.slug as string;
 
   // The slug is the document ID in our case
   const scooterRef = useMemoFirebase(
-    () => (firestore && params.slug ? doc(firestore, 'products', params.slug) : null),
-    [firestore, params.slug]
+    () => (firestore && slug ? doc(firestore, 'products', slug) : null),
+    [firestore, slug]
   );
 
   const { data: scooter, isLoading, error } = useDoc<Scooter>(scooterRef);
