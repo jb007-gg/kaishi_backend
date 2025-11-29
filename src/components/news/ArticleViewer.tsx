@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { format } from 'date-fns';
 import { vi } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
+import { ImageIcon } from 'lucide-react';
 
 interface NewsArticle {
   id: string;
@@ -104,11 +105,11 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
   return (
     <div className="flex flex-col lg:flex-row gap-12">
         {/* TOC Sidebar */}
-        {toc.length > 0 && (
-             <aside className="w-full lg:w-1/4 lg:flex-shrink-0">
-                <div className="sticky top-24">
-                    <h3 className="text-sm font-semibold uppercase text-muted-foreground mb-4">Mục lục</h3>
-                    <div className="relative border-l border-gray-200 dark:border-gray-700">
+        <aside className="w-full lg:w-1/4 lg:flex-shrink-0">
+            <div className="sticky top-24">
+                <h3 className="text-sm font-semibold uppercase text-muted-foreground mb-4">Mục lục</h3>
+                <div className="relative border-l border-gray-200 dark:border-gray-700">
+                    {toc.length > 0 ? (
                         <ul className="space-y-2 text-sm">
                             {toc.map(item => (
                                 <li key={item.id}>
@@ -131,10 +132,12 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
                                 </li>
                             ))}
                         </ul>
-                    </div>
+                    ) : (
+                        <p className="pl-4 text-xs text-muted-foreground">Không có tiêu đề trong bài viết này.</p>
+                    )}
                 </div>
-            </aside>
-        )}
+            </div>
+        </aside>
 
       {/* Main Content */}
       <main className="w-full min-w-0">
@@ -145,14 +148,20 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
             </h1>
           </header>
 
-          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg mb-8 shadow-lg">
-            <Image
-              src={article.thumbnailUrl}
-              alt={article.title}
-              fill
-              className="object-cover"
-              priority
-            />
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg mb-8 shadow-lg bg-muted">
+            {article.thumbnailUrl ? (
+              <Image
+                src={article.thumbnailUrl}
+                alt={article.title}
+                fill
+                className="object-cover"
+                priority
+              />
+            ) : (
+              <div className="flex h-full w-full items-center justify-center">
+                  <ImageIcon className="h-16 w-16 text-gray-400" />
+              </div>
+            )}
           </div>
 
           <div
@@ -178,4 +187,3 @@ export function ArticleViewer({ article }: { article: NewsArticle }) {
     </div>
   );
 }
-
