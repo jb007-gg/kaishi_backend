@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
@@ -10,6 +10,8 @@ import {
   orderBy,
   deleteDoc,
   doc,
+  writeBatch,
+  serverTimestamp
 } from 'firebase/firestore';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import {
@@ -34,6 +36,8 @@ import {
   Pencil,
   Trash2,
   Image as ImageIcon,
+  Upload,
+  Loader2,
 } from 'lucide-react';
 import {
   DropdownMenu,
@@ -54,14 +58,147 @@ import {
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
 import { Badge } from '@/components/ui/badge';
+import * as XLSX from 'xlsx';
+import type { DetailedSpecs } from '@/lib/types';
+
 
 // Define the structure of a Product, mirroring the Firestore schema
 interface Product {
   id: string;
   name: string;
-  category?: string; // Optional category
+  category?: string;
   coverImage?: string;
 }
+
+// Slugify function
+function slugify(text: string) {
+  return text
+    .toString()
+    .toLowerCase()
+    .trim()
+    .replace(/\s+/g, '-') // Replace spaces with -
+    .replace(/[^\w\-]+/g, '') // Remove all non-word chars
+    .replace(/\-\-+/g, '-'); // Replace multiple - with single -
+}
+
+// ImportExcelButton Component
+function ImportExcelButton() {
+  const firestore = useFirestore();
+  const { toast } = useToast();
+  const [isImporting, setIsImporting] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      parseAndImport(file);
+    }
+  };
+
+  const parseAndImport = (file: File) => {
+    setIsImporting(true);
+    const reader = new FileReader();
+
+    reader.onload = async (e) => {
+      try {
+        const data = new Uint8Array(e.target?.result as ArrayBuffer);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const sheetName = workbook.SheetNames[0];
+        const worksheet = workbook.Sheets[sheetName];
+        const json: any[] = XLSX.utils.sheet_to_json(worksheet);
+
+        if (json.length === 0) {
+          toast({ variant: 'destructive', title: 'Lỗi', description: 'File Excel rỗng hoặc không có dữ liệu.' });
+          return;
+        }
+
+        const batch = writeBatch(firestore);
+
+        json.forEach(row => {
+          if (!row.name) return; // Skip rows without a name
+
+          const slug = slugify(row.name);
+          const productRef = doc(collection(firestore, 'products'), slug);
+          
+          const detailedSpecs: Partial<DetailedSpecs> = {};
+          const productData: any = {
+            name: row.name,
+            slug: slug,
+            coverImage: "",
+            galleryImages: [],
+            category: row.category || 'scooter',
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          };
+
+          // Map spec columns to nested detailedSpecs object
+          Object.keys(row).forEach(key => {
+            if (key.startsWith('spec_')) {
+              const specKey = key.substring(5) as keyof DetailedSpecs;
+              detailedSpecs[specKey] = row[key];
+            }
+          });
+          
+          productData.detailedSpecs = detailedSpecs;
+
+          batch.set(productRef, productData);
+        });
+
+        await batch.commit();
+        
+        toast({
+          title: 'Thành công!',
+          description: `Đã nhập thành công ${json.length} sản phẩm.`,
+        });
+
+      } catch (error) {
+        console.error("Error importing products:", error);
+        toast({
+          variant: 'destructive',
+          title: 'Đã xảy ra lỗi',
+          description: 'Không thể nhập sản phẩm. Vui lòng kiểm tra file và thử lại.',
+        });
+      } finally {
+        setIsImporting(false);
+        if (fileInputRef.current) {
+          fileInputRef.current.value = ''; // Reset file input
+        }
+      }
+    };
+    
+    reader.onerror = () => {
+        toast({ variant: 'destructive', title: 'Lỗi', description: 'Không thể đọc file.' });
+        setIsImporting(false);
+    };
+
+    reader.readAsArrayBuffer(file);
+  };
+
+  return (
+    <>
+      <input
+        type="file"
+        ref={fileInputRef}
+        onChange={handleFileChange}
+        className="hidden"
+        accept=".xlsx, .xls"
+      />
+      <Button
+        onClick={() => fileInputRef.current?.click()}
+        disabled={isImporting}
+        className="bg-green-600 hover:bg-green-700"
+      >
+        {isImporting ? (
+          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+        ) : (
+          <Upload className="mr-2 h-4 w-4" />
+        )}
+        {isImporting ? 'Đang nhập...' : 'Import Excel'}
+      </Button>
+    </>
+  );
+}
+
 
 export default function AdminProductsPage() {
   const firestore = useFirestore();
@@ -121,12 +258,15 @@ export default function AdminProductsPage() {
               Thêm mới, chỉnh sửa, và quản lý tất cả sản phẩm của bạn.
             </p>
           </div>
-          <Button asChild>
-            <Link href="/admin/products/create">
-              <PlusCircle className="mr-2 h-4 w-4" />
-              Thêm sản phẩm
-            </Link>
-          </Button>
+          <div className="flex items-center gap-2">
+            <ImportExcelButton />
+            <Button asChild>
+              <Link href="/admin/products/create">
+                <PlusCircle className="mr-2 h-4 w-4" />
+                Thêm sản phẩm
+              </Link>
+            </Button>
+          </div>
         </div>
 
         <Card>
