@@ -9,7 +9,8 @@
     "build": "NODE_ENV=production next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cors:apply": "gsutil cors set cors.json gs://studio-6966167154-6fbaa.appspot.com"
   },
   "dependencies": {
     "@genkit-ai/google-genai": "^1.20.0",
@@ -39,11 +40,11 @@
     "@radix-ui/react-tooltip": "^1.1.8",
     "@supabase/ssr": "^0.5.1",
     "@supabase/supabase-js": "^2.44.4",
-    "@tiptap/extension-image": "^2.4.0",
-    "@tiptap/extension-link": "^2.4.0",
-    "@tiptap/extension-placeholder": "^2.4.0",
-    "@tiptap/react": "^2.4.0",
-    "@tiptap/starter-kit": "^2.4.0",
+    "@tiptap/extension-image": "2.4.0",
+    "@tiptap/extension-link": "2.4.0",
+    "@tiptap/extension-placeholder": "2.4.0",
+    "@tiptap/react": "2.4.0",
+    "@tiptap/starter-kit": "2.4.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "date-fns": "^3.6.0",
