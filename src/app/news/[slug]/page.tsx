@@ -85,8 +85,7 @@ export default function NewsArticlePage() {
   }
 
   if (!article) {
-    // Or a more user-friendly "Not Found" component
-    return notFound();
+    notFound();
   }
 
   return (
