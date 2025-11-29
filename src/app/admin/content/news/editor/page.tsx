@@ -60,21 +60,21 @@ import {
 } from 'lucide-react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { toast as sonnerToast } from 'sonner';
-import {
-  useEditor,
-  EditorContent,
-  BubbleMenu,
-  FloatingMenu,
-  type Editor,
-} from '@tiptap/react';
-import StarterKit from '@tiptap/starter-kit';
-import Placeholder from '@tiptap/extension-placeholder';
-import TiptapLink from '@tiptap/extension-link';
-import TiptapImage from '@tiptap/extension-image';
-import TiptapTable from '@tiptap/extension-table';
-import TableRow from '@tiptap/extension-table-row';
-import TableCell from '@tiptap/extension-table-cell';
-import TableHeader from '@tiptap/extension-table-header';
+// import {
+//   useEditor,
+//   EditorContent,
+//   BubbleMenu,
+//   FloatingMenu,
+//   type Editor,
+// } from '@tiptap/react';
+// import StarterKit from '@tiptap/starter-kit';
+// import Placeholder from '@tiptap/extension-placeholder';
+// import TiptapLink from '@tiptap/extension-link';
+// import TiptapImage from '@tiptap/extension-image';
+// import TiptapTable from '@tiptap/extension-table';
+// import TableRow from '@tiptap/extension-table-row';
+// import TableCell from '@tiptap/extension-table-cell';
+// import TableHeader from '@tiptap/extension-table-header';
 import { cn } from '@/lib/utils';
 import {
   DropdownMenu,
@@ -107,9 +107,13 @@ function slugify(text: string): string {
     .replace(/\-\-+/g, '-');
 }
 
-const TiptapMenuBar = ({ editor }: { editor: Editor | null }) => {
+const TiptapMenuBar = ({ editor }: { editor: any | null }) => {
   if (!editor) {
-    return null;
+    return (
+        <div className="flex flex-wrap items-center gap-1 p-2 border-b">
+            <p className="text-sm text-muted-foreground">Editor loading...</p>
+        </div>
+    );
   }
   
   const setLink = useCallback(() => {
@@ -285,28 +289,29 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
     },
   });
 
-  const editor = useEditor({
-    extensions: [
-      StarterKit,
-      Placeholder.configure({ placeholder: 'Bắt đầu viết tin tức của bạn ở đây...' }),
-      TiptapLink.configure({ openOnClick: false, autolink: true }),
-      TiptapImage.configure({ inline: false }),
-      TiptapTable.configure({ resizable: true }),
-      TableRow,
-      TableHeader,
-      TableCell,
-    ],
-    content: '',
-    onUpdate: ({ editor }) => {
-      form.setValue('content', editor.getHTML());
-    },
-    editorProps: {
-      attributes: {
-        class:
-          'prose dark:prose-invert min-h-[400px] max-w-none rounded-b-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
-      },
-    },
-  });
+  const editor = null; // Tiptap is temporarily disabled
+  // const editor = useEditor({
+  //   extensions: [
+  //     StarterKit,
+  //     Placeholder.configure({ placeholder: 'Bắt đầu viết tin tức của bạn ở đây...' }),
+  //     TiptapLink.configure({ openOnClick: false, autolink: true }),
+  //     TiptapImage.configure({ inline: false }),
+  //     TiptapTable.configure({ resizable: true }),
+  //     TableRow,
+  //     TableHeader,
+  //     TableCell,
+  //   ],
+  //   content: '',
+  //   onUpdate: ({ editor }) => {
+  //     form.setValue('content', editor.getHTML());
+  //   },
+  //   editorProps: {
+  //     attributes: {
+  //       class:
+  //         'prose dark:prose-invert min-h-[400px] max-w-none rounded-b-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50',
+  //     },
+  //   },
+  // });
 
   useEffect(() => {
     if (articleId && firestore) {
@@ -323,7 +328,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
             thumbnailUrl: data.thumbnailUrl || '',
           });
           setThumbnailPreview(data.thumbnailUrl || null);
-          editor?.commands.setContent(data.content || '');
+          // editor?.commands.setContent(data.content || '');
         } else {
           toast({
             variant: 'destructive',
@@ -336,7 +341,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
       };
       fetchArticle();
     }
-  }, [articleId, firestore, router, form, toast, editor]);
+  }, [articleId, firestore, router, form, toast]);
 
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -370,7 +375,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
   };
 
   async function onSubmit(values: NewsFormValues) {
-    if (!user || !editor) return;
+    if (!user) return; // Removed editor check
 
     setIsSaving(true);
     try {
@@ -498,7 +503,10 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
                       <FormControl>
                         <div className="border rounded-md">
                           <TiptapMenuBar editor={editor} />
-                          <EditorContent editor={editor} />
+                          {/* <EditorContent editor={editor} /> */}
+                          <div className="prose dark:prose-invert min-h-[400px] max-w-none rounded-b-md border border-input bg-background px-3 py-2 text-sm ring-offset-background">
+                            Tiptap editor is temporarily disabled due to dependency issues.
+                          </div>
                         </div>
                       </FormControl>
                       <FormMessage />
