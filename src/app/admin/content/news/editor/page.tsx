@@ -474,7 +474,7 @@ export function NewsEditor({ articleId }: NewsEditorProps) {
           <div className="lg:col-span-2 space-y-8">
             <Card>
               <CardHeader>
-                <CardTitle>Nội dung bài viết</CardTitle>
+                <CardTitle>Article Content</CardTitle>
               </CardHeader>
               <CardContent className="space-y-6">
                 <FormField
