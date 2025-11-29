@@ -6,12 +6,15 @@ import { doc } from 'firebase/firestore';
 import { ProductForm } from '@/components/admin/ProductForm';
 import { Skeleton } from '@/components/ui/skeleton';
 import type { Scooter } from '@/lib/types';
+import { useParams } from 'next/navigation';
 
-export default function EditProductPage({ params }: { params: { id: string } }) {
+export default function EditProductPage() {
+  const params = useParams();
+  const id = params.id as string;
   const firestore = useFirestore();
   const productRef = useMemoFirebase(
-    () => (firestore ? doc(firestore, 'products', params.id) : null),
-    [firestore, params.id]
+    () => (firestore ? doc(firestore, 'products', id) : null),
+    [firestore, id]
   );
   
   const { data: product, isLoading } = useDoc<Scooter>(productRef);
@@ -35,7 +38,7 @@ export default function EditProductPage({ params }: { params: { id: string } }) 
 
   return (
     <div>
-      <ProductForm initialData={product} productId={params.id} />
+      <ProductForm initialData={product} productId={id} />
     </div>
   );
 }
