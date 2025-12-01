@@ -4,39 +4,101 @@
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { useFirestore, useMemoFirebase } from '@/firebase';
+import { useFirestore } from '@/firebase';
 import { collection, query, where, getDocs, limit } from 'firebase/firestore';
-import type { Scooter } from '@/lib/types';
+import type { Scooter, DetailedSpecs } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 import Link from 'next/link';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 
+// SpecRow component moved inside for encapsulation
+const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
+  if (!value) return null;
+  return (
+    <div className="flex justify-between items-start py-3 border-b border-gray-100 dark:border-gray-800">
+      <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{label}</p>
+      <p className="text-sm text-gray-900 dark:text-gray-100 font-bold text-right">{value}</p>
+    </div>
+  );
+};
+
+// Specs Section component moved inside for encapsulation
+const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
+  if (!specs) return null;
+
+  const allSpecs = [
+    { label: 'Màu sắc', value: specs.specColors },
+    { label: 'Khối lượng (kg)', value: specs.weight },
+    { label: 'Kích thước DxRxC (mm)', value: specs.dimensions },
+    { label: 'Khoảng sáng gầm (mm)', value: specs.groundClearance },
+    { label: 'Độ cao yên (mm)', value: specs.seatHeight },
+    { label: 'Kích thước vành', value: specs.rimSize },
+    { label: 'Lốp', value: specs.tires },
+    { label: 'Quãng đường đi được/1 lần sạc (km)', value: specs.rangePerCharge },
+    { label: 'Động cơ', value: specs.motor },
+    { label: 'Bộ điều khiển', value: specs.controller },
+    { label: 'Phanh', value: specs.brakes },
+    { label: 'Đồng hồ', value: specs.display },
+    { label: 'Vận tốc tối đa (km/h)', value: specs.maxSpeed },
+    { label: 'Loại sạc', value: specs.charger },
+    { label: 'Tiện ích, tính năng đặc biệt', value: specs.features },
+  ].filter(spec => spec.value);
+
+  if (allSpecs.length === 0) {
+    return null;
+  }
+  
+  const half = Math.ceil(allSpecs.length / 2);
+  const column1 = allSpecs.slice(0, half);
+  const column2 = allSpecs.slice(half);
+
+  return (
+    <section className="py-20 bg-gray-50 dark:bg-black">
+      <div className="container mx-auto px-4">
+        <div className="mb-8">
+          <h2 className="text-xl font-bold uppercase text-gray-900 dark:text-white">
+            Thông số sản phẩm
+          </h2>
+          <div className="mt-2 w-24 h-1 bg-blue-600 rounded"></div>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16">
+            <div>{column1.map(spec => <SpecRow key={spec.label} {...spec} />)}</div>
+            <div>{column2.map(spec => <SpecRow key={spec.label} {...spec} />)}</div>
+        </div>
+        <div className="mt-8 text-xs text-gray-500 dark:text-gray-400 italic space-y-2">
+            <p>(*) Lưu ý: Hình ảnh xe mang tính minh họa. Phiên bản thực tế có thể có một số điểm khác biệt.</p>
+            <p>Quãng đường đi chuyển có thể thay đổi tùy thuộc vào tốc độ, tải trọng và điều kiện đường xá.</p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 
 function DetailPageLoading() {
     return (
-        <div className="min-h-screen">
-             <div className="container mx-auto px-4 pt-8 pb-16 relative">
-                <div className="relative flex flex-col items-center justify-center pt-8 md:pt-16 pb-12 md:pb-20">
+        <div className="bg-background">
+            <div className="container mx-auto px-4 py-16 relative">
+                 <div className="relative flex flex-col items-center justify-center">
                     <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
                        <Skeleton className="h-[20vw] w-4/5" />
                     </div>
-                     <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-8 w-full mt-10">
-                        <div className="order-2 lg:order-1 grid grid-cols-3 lg:grid-cols-1 gap-8 w-full lg:w-auto">
-                            <Skeleton className="h-16 w-24" />
-                            <Skeleton className="h-16 w-24" />
-                            <Skeleton className="h-16 w-24" />
+                     <div className="relative z-10 grid grid-cols-12 items-center w-full mt-10">
+                        <div className="col-span-3 text-left space-y-8">
+                           <Skeleton className="h-16 w-32" />
+                           <Skeleton className="h-16 w-32" />
+                           <Skeleton className="h-16 w-32" />
                         </div>
-                        <div className="order-1 lg:order-2 flex-shrink-0 lg:w-1/2">
+                        <div className="col-span-6">
                             <Skeleton className="w-full aspect-square" />
                         </div>
-                         <div className="order-3 flex flex-col items-center lg:items-start gap-6">
-                           <Skeleton className="h-10 w-48" />
-                           <Skeleton className="h-12 w-36" />
+                         <div className="col-span-3 flex flex-col items-end gap-6">
+                           <Skeleton className="h-16 w-32" />
+                           <Skeleton className="h-12 w-48" />
                         </div>
                     </div>
                 </div>
@@ -45,12 +107,13 @@ function DetailPageLoading() {
     );
 }
 
-
 export function ScooterDetailView({ slug }: { slug: string }) {
   const firestore = useFirestore();
   const [scooter, setScooter] = useState<Scooter | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  
+  const [selectedColor, setSelectedColor] = useState<{ name: string; hex: string } | null>(null);
 
   useEffect(() => {
     if (!firestore || !slug) {
@@ -71,7 +134,13 @@ export function ScooterDetailView({ slug }: { slug: string }) {
           setScooter(null);
         } else {
           const doc = querySnapshot.docs[0];
-          setScooter({ id: doc.id, ...(doc.data() as Omit<Scooter, 'id'>) });
+          const data = doc.data() as Omit<Scooter, 'id'>;
+          const fetchedScooter = { id: doc.id, ...data };
+          setScooter(fetchedScooter);
+
+          if (fetchedScooter.colors && fetchedScooter.colors.length > 0) {
+            setSelectedColor(fetchedScooter.colors[0]);
+          }
         }
       } catch (err: any) {
         console.error("Error fetching product:", err);
@@ -85,132 +154,121 @@ export function ScooterDetailView({ slug }: { slug: string }) {
   }, [firestore, slug]);
 
 
-  const [selectedColor, setSelectedColor] = useState(scooter?.colors && scooter.colors.length > 0 ? scooter.colors[0] : null);
-  
-  useEffect(() => {
-    if (scooter?.colors && scooter.colors.length > 0) {
-        setSelectedColor(scooter.colors[0]);
-    }
-  }, [scooter]);
-
   if (isLoading) {
     return <DetailPageLoading />;
   }
 
   if (error) {
-    return <div className="text-center py-20">Error: {error}</div>
+    return <div className="text-center py-20 bg-background">Error: {error}</div>
   }
 
   if (!scooter) {
     notFound();
   }
 
-  const mainImage = scooter.coverImage;
-  const topSpeed = scooter.highlights?.maxSpeed;
-  const range = scooter.highlights?.range;
-  const trunkCapacity = scooter.highlights?.trunkCapacity;
+  const { name, highlights, coverImage, colors } = scooter;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
-      <div className="container mx-auto px-4 pt-8 pb-16 relative overflow-hidden">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8 }}
-          className="relative flex flex-col items-center justify-center pt-8 md:pt-16 pb-12 md:pb-20"
-        >
-          <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
-            <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-700 uppercase leading-none select-none tracking-wider">
-              {scooter.name}
-            </h1>
-          </div>
-          
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-8 w-full mt-10">
+    <div className="bg-background">
+        <div className="container mx-auto px-4 py-16 relative overflow-hidden">
             <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="order-2 lg:order-1 grid grid-cols-3 lg:grid-cols-1 gap-8 text-center lg:text-left"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.8 }}
+                className="relative flex flex-col items-center justify-center"
             >
-              {topSpeed && (
-                <div>
-                  <p className="text-3xl md:text-4xl font-light">{topSpeed}</p>
-                  <p className="text-xs md:text-sm text-muted-foreground mt-1">Tốc độ tối đa</p>
-                </div>
-              )}
-              {range && (
-                <div>
-                  <p className="text-3xl md:text-4xl font-light">{range}</p>
-                  <p className="text-xs md:text-sm text-muted-foreground mt-1">Quãng đường</p>
-                </div>
-              )}
-              {trunkCapacity && (
-                <div>
-                  <p className="text-3xl md:text-4xl font-light">{trunkCapacity}</p>
-                  <p className="text-xs md:text-sm text-muted-foreground mt-1">Độ rộng cốp</p>
-                </div>
-              )}
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="order-1 lg:order-2 flex flex-col items-center flex-shrink-0 lg:w-1/2"
-            >
-              {mainImage && (
-                <Image
-                  src={mainImage}
-                  alt={`${scooter.name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
-                  width={1000}
-                  height={1000}
-                  priority
-                  className="object-contain w-full h-auto z-10"
-                />
-              )}
-               <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0"/>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-              className="order-3 flex flex-col items-center lg:items-start gap-6"
-            >
-              {scooter.colors && scooter.colors.length > 0 && (
-                <div>
-                  <h3 className="text-sm font-semibold mb-3 text-muted-foreground text-center lg:text-left">Màu sắc</h3>
-                  <div className="flex justify-center lg:justify-start items-center gap-4">
-                    {scooter.colors.map(color => (
-                      <button
-                        key={color.name}
-                        title={color.name}
-                        onClick={() => setSelectedColor(color)}
-                        className={cn(
-                          'h-8 w-8 rounded-full border-2 transition-all',
-                           selectedColor?.name === color.name
-                            ? 'border-primary ring-2 ring-primary/50'
-                            : 'border-gray-300 hover:border-gray-400'
+                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-100 dark:text-gray-800/50 uppercase leading-none select-none tracking-wider z-0">
+                    {name}
+                </h1>
+                
+                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center w-full mt-10">
+                    <motion.div
+                        initial={{ opacity: 0, x: -50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, delay: 0.4 }}
+                        className="lg:col-span-3 text-center lg:text-left space-y-8 order-2 lg:order-1 grid grid-cols-3 lg:grid-cols-1 mb-8 lg:mb-0"
+                    >
+                        {highlights?.maxSpeed && (
+                            <div>
+                                <p className="text-3xl md:text-4xl font-light">{highlights.maxSpeed}</p>
+                                <p className="text-xs md:text-sm text-muted-foreground mt-1">Tốc độ tối đa</p>
+                            </div>
                         )}
-                        style={{ backgroundColor: color.hex }}
-                        aria-label={`Select ${color.name} color`}
-                      />
-                    ))}
-                  </div>
+                        {highlights?.range && (
+                            <div>
+                                <p className="text-3xl md:text-4xl font-light">{highlights.range}</p>
+                                <p className="text-xs md:text-sm text-muted-foreground mt-1">Quãng đường</p>
+                            </div>
+                        )}
+                        {highlights?.trunkCapacity && (
+                            <div>
+                                <p className="text-3xl md:text-4xl font-light">{highlights.trunkCapacity}</p>
+                                <p className="text-xs md:text-sm text-muted-foreground mt-1">Độ rộng cốp</p>
+                            </div>
+                        )}
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.8 }}
+                        className="lg:col-span-6 flex flex-col items-center order-1 lg:order-2"
+                    >
+                        {coverImage && (
+                            <Image
+                                src={coverImage}
+                                alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
+                                width={1000}
+                                height={1000}
+                                priority
+                                className="object-contain w-full h-auto z-10"
+                            />
+                        )}
+                    </motion.div>
+
+                    <motion.div
+                        initial={{ opacity: 0, x: 50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, delay: 0.4 }}
+                        className="lg:col-span-3 flex flex-col items-center lg:items-end gap-6 order-3 mt-8 lg:mt-0"
+                    >
+                        {colors && colors.length > 0 && (
+                            <div>
+                                <h3 className="text-sm font-semibold mb-3 text-muted-foreground text-center lg:text-right">Màu sắc</h3>
+                                <div className="flex justify-center lg:justify-end items-center gap-4">
+                                    {colors.map(color => (
+                                        <button
+                                            key={color.name}
+                                            title={color.name}
+                                            onClick={() => setSelectedColor(color)}
+                                            className={cn(
+                                                'h-8 w-8 rounded-full border-2 transition-all',
+                                                selectedColor?.name === color.name
+                                                    ? 'border-primary ring-2 ring-primary/50'
+                                                    : 'border-gray-300 hover:border-gray-400'
+                                            )}
+                                            style={{ backgroundColor: color.hex }}
+                                            aria-label={`Select ${color.name} color`}
+                                        />
+                                    ))}
+                                </div>
+                            </div>
+                        )}
+                        <Button size="lg" className="px-8 py-6 text-base" asChild>
+                            <Link href={`/booking?model=${scooter.slug}`}>ĐẶT CỌC NGAY</Link>
+                        </Button>
+                    </motion.div>
                 </div>
-              )}
-              <Button size="lg" className="px-8 py-6 text-base" asChild>
-                <Link href={`/booking?model=${scooter.slug}`}>ĐẶT CỌC NGAY</Link>
-              </Button>
             </motion.div>
-          </div>
-        </motion.div>
-      </div>
-      {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
-      <ConsultationForm />
-      <div className="bg-white dark:bg-black">
-        <BestSellerSection />
-      </div>
+        </div>
+        
+        {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
+        
+        <ConsultationForm />
+
+        <div className="bg-white dark:bg-black">
+            <BestSellerSection />
+        </div>
     </div>
   );
 }
