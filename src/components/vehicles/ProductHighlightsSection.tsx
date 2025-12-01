@@ -94,8 +94,8 @@ export function ProductHighlightsSection() {
             viewport={viewportConfig}
           >
             <Image
-              src="/images/product/zgoo.webp"
-              alt="Zgoo E-Scooter"
+              src="/images/product/daruma-blue-transparent.webp"
+              alt="Daruma Blue E-Scooter"
               width={800}
               height={800}
               className="object-contain w-full h-auto"
