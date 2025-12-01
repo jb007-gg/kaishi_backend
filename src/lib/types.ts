@@ -46,7 +46,7 @@ export type ScooterImage = {
 export type ScooterColor = {
   name: string;
   hex: string;
-  imageUrl: string;
+  imageUrl?: string;
 };
 
 export type Scooter = {
@@ -68,5 +68,7 @@ export type Scooter = {
   colors?: ScooterColor[];
   detailedSpecs?: DetailedSpecs;
 };
+
+    
 
     

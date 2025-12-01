@@ -35,10 +35,11 @@ export const scooters: Scooter[] = [
   {
     id: 'zgoo-1',
     slug: 'zgoo',
-    name: 'Zgoo',
+    name: 'DARUMA',
     description: 'The Electron Zgoo is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience. Embrace the future of urban mobility with the Zgoo e-scooter.',
     tags: ['E-Scooter', 'Urban', 'Commuter'],
     showcaseImageId: 'e-scooter-zgoo',
+    coverImage: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-black.png',
     images: [
       {
         id: 'e-scooter-zgoo-front',
@@ -65,11 +66,11 @@ export const scooters: Scooter[] = [
       trunkCapacity: '14 lít',
     },
     colors: [
-      { name: 'Arctic White', hex: '#FFFFFF', imageUrl: '/images/product/zgoo_white.png' },
-      { name: 'Stealth Black', hex: '#000000', imageUrl: '/images/product/zgoo_black.png' },
-      { name: 'Cobalt Blue', hex: '#0047AB', imageUrl: '/images/product/zgoo_blue.png' },
-      { name: 'Racing Red', hex: '#FF0000', imageUrl: '/images/product/zgoo_red.png' },
-      { name: 'Moss Green', hex: '#8A9A5B', imageUrl: '/images/product/zgoo_green.png' },
+      { name: 'Đen', hex: '#000000', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-black.png' },
+      { name: 'Xanh rêu', hex: '#556B2F', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-green.png' },
+      { name: 'Trắng ngọc trai', hex: '#F0EAD6', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-white.png' },
+      { name: 'Đỏ mận', hex: '#9B2D30', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-red.png' },
+      { name: 'Xám đá', hex: '#8C92AC', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-grey.png' },
     ],
     detailedSpecs: zgooSpecs,
   },
@@ -80,6 +81,7 @@ export const scooters: Scooter[] = [
     description: 'Elegance meets efficiency. The Feliz features a timeless design, extended range, and smart features for the discerning urban rider.',
     tags: ['E-Scooter', 'Style', 'Premium'],
     showcaseImageId: 'e-scooter-feliz',
+    coverImage: '/images/product/feliz2025_d.webp',
     images: [
       {
         id: 'e-scooter-feliz-front',
@@ -106,10 +108,10 @@ export const scooters: Scooter[] = [
       trunkCapacity: '22 lít',
     },
     colors: [
-      { name: 'Pearl White', hex: '#FDFCF5', imageUrl: '/images/product/feliz_white.png' },
-      { name: 'Matte Black', hex: '#1C1C1C', imageUrl: '/images/product/feliz_black.png' },
-      { name: 'Sapphire Blue', hex: '#0F52BA', imageUrl: '/images/product/feliz_blue.png' },
-      { name: 'Titanium Gray', hex: '#808080', imageUrl: '/images/product/feliz_gray.png' },
+      { name: 'Pearl White', hex: '#FDFCF5' },
+      { name: 'Matte Black', hex: '#1C1C1C' },
+      { name: 'Sapphire Blue', hex: '#0F52BA' },
+      { name: 'Titanium Gray', hex: '#808080' },
     ],
     detailedSpecs: felizSpecs,
   },
@@ -120,6 +122,7 @@ export const scooters: Scooter[] = [
     description: 'Unleash the power. The DragonFly is built for performance, with rapid acceleration and a sporty design that stands out from the crowd.',
     tags: ['E-Scooter', 'Performance', 'Sport'],
     showcaseImageId: 'e-scooter-dragonfly',
+    coverImage: '/images/product/VfDrgnFly.webp',
     images: [
       {
         id: 'e-scooter-dragonfly-front',
@@ -146,10 +149,10 @@ export const scooters: Scooter[] = [
       trunkCapacity: '18 lít',
     },
     colors: [
-      { name: 'Viper Green', hex: '#56F505', imageUrl: '/images/product/dragonfly_green.png' },
-      { name: 'Gunmetal Gray', hex: '#53565A', imageUrl: '/images/product/dragonfly_gray.png' },
-      { name: 'Electric Yellow', hex: '#FFD700', imageUrl: '/images/product/dragonfly_yellow.png' },
-      { name: 'Pure Black', hex: '#000000', imageUrl: '/images/product/dragonfly_black.png' },
+      { name: 'Viper Green', hex: '#56F505' },
+      { name: 'Gunmetal Gray', hex: '#53565A' },
+      { name: 'Electric Yellow', hex: '#FFD700' },
+      { name: 'Pure Black', hex: '#000000' },
     ],
     detailedSpecs: dragonflySpecs,
   },
@@ -160,6 +163,7 @@ export const scooters: Scooter[] = [
     description: 'The Verox model combines a sporty look with cutting edge technology for the ultimate ride.',
     tags: ['E-Scooter', 'Performance', 'Sport'],
     showcaseImageId: 'e-scooter-verox',
+    coverImage: '/images/product/verox_d.webp',
     images: [
       {
         id: 'e-scooter-verox-front',
@@ -186,11 +190,13 @@ export const scooters: Scooter[] = [
       trunkCapacity: '20 lít',
     },
     colors: [
-      { name: 'Viper Green', hex: '#56F505', imageUrl: '/images/product/verox_green.png' },
-      { name: 'Gunmetal Gray', hex: '#53565A', imageUrl: '/images/product/verox_gray.png' },
-      { name: 'Electric Yellow', hex: '#FFD700', imageUrl: '/images/product/verox_yellow.png' },
-      { name: 'Pure Black', hex: '#000000', imageUrl: '/images/product/verox_black.png' },
+      { name: 'Viper Green', hex: '#56F505' },
+      { name: 'Gunmetal Gray', hex: '#53565A' },
+      { name: 'Electric Yellow', hex: '#FFD700' },
+      { name: 'Pure Black', hex: '#000000' },
     ],
     detailedSpecs: veroxSpecs,
   },
 ];
+
+    
