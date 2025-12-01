@@ -9,7 +9,6 @@ import { collection, query, where, getDocs, limit } from 'firebase/firestore';
 import type { Scooter } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
 import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 import Link from 'next/link';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
@@ -69,7 +68,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
         const querySnapshot = await getDocs(q);
 
         if (querySnapshot.empty) {
-          setScooter(null); // This will trigger notFound()
+          setScooter(null);
         } else {
           const doc = querySnapshot.docs[0];
           setScooter({ id: doc.id, ...(doc.data() as Omit<Scooter, 'id'>) });
@@ -112,7 +111,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
   const trunkCapacity = scooter.highlights?.trunkCapacity;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 pt-8 pb-16 relative overflow-hidden">
         <motion.div
           initial={{ opacity: 0 }}
@@ -207,7 +206,6 @@ export function ScooterDetailView({ slug }: { slug: string }) {
           </div>
         </motion.div>
       </div>
-      <ProductHighlightsSection />
       {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
       <ConsultationForm />
       <div className="bg-white dark:bg-black">
