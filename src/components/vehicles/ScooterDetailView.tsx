@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -31,20 +30,22 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
           transition={{ duration: 0.8 }}
           className="relative flex flex-col items-center justify-center pt-8 md:pt-16 pb-12 md:pb-20"
         >
-          {/* Background Text */}
+          {/* Background Text - SOLID & HIGH CONTRAST */}
           <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
-            <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-100 dark:text-gray-800 uppercase leading-none select-none tracking-wider">
+            <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-800/50 uppercase leading-none select-none tracking-wider">
               {scooter.name}
             </h1>
           </div>
 
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 w-full items-center">
-            {/* Left Specs */}
+          {/* "Tight Cluster" Layout */}
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-center gap-8 w-full">
+            
+            {/* Left Specs - Pulled Inward */}
             <motion.div
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="order-2 lg:order-1 col-span-12 lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-10 text-center lg:text-left"
+              className="order-2 lg:order-1 grid grid-cols-3 lg:grid-cols-1 gap-8 text-center lg:text-left w-full lg:w-auto"
             >
               {topSpeed && (
                 <div>
@@ -71,7 +72,7 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.8 }}
-              className="order-1 lg:order-2 col-span-12 lg:col-span-6 flex flex-col items-center"
+              className="order-1 lg:order-2 flex flex-col items-center flex-shrink-0 lg:w-1/2"
             >
               {mainImage && (
                 <Image
@@ -84,15 +85,15 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
                 />
               )}
               {/* Contact Shadow */}
-              <div className="w-3/4 h-8 bg-black/20 rounded-full blur-xl -mt-8 z-0" />
+              <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
             </motion.div>
 
-            {/* Right Color Selector & CTA */}
+            {/* Right Color Selector & CTA - Pulled Inward */}
             <motion.div
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.8, delay: 0.4 }}
-              className="order-3 col-span-12 lg:col-span-3 flex flex-col items-center lg:items-start gap-6"
+              className="order-3 flex flex-col items-center lg:items-start gap-6"
             >
               {scooter.colors && scooter.colors.length > 0 && (
                 <div>
