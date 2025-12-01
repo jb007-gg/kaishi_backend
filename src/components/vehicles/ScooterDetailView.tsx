@@ -32,7 +32,7 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
         >
           {/* Background Text - SOLID & HIGH CONTRAST */}
           <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
-            <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-800/50 uppercase leading-none select-none tracking-wider">
+            <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-100 dark:text-gray-800 uppercase leading-none select-none tracking-wider">
               {scooter.name}
             </h1>
           </div>
