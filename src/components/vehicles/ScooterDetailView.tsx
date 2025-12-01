@@ -11,31 +11,41 @@ import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
 import Link from 'next/link';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
+import { motion } from 'framer-motion';
 
 export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
-  const [selectedColor, setSelectedColor] = useState(scooter.colors ? scooter.colors[0] : null);
+  const [selectedColor, setSelectedColor] = useState(scooter.colors && scooter.colors.length > 0 ? scooter.colors[0] : null);
   const mainImage = scooter.coverImage;
 
-  // Determine which specs to use: new highlights or old specifications
   const topSpeed = scooter.highlights?.maxSpeed;
   const range = scooter.highlights?.range;
   const trunkCapacity = scooter.highlights?.trunkCapacity;
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
-      <div className="container mx-auto px-4 py-8 relative">
-        <div className="relative flex flex-col items-center justify-center pt-8 md:pt-16 pb-12 md:pb-20">
-          
+      <div className="container mx-auto px-4 pt-8 pb-16 relative overflow-hidden">
+        {/* Main Showcase Section */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.8 }}
+          className="relative flex flex-col items-center justify-center pt-8 md:pt-16 pb-12 md:pb-20"
+        >
           {/* Background Text */}
           <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
             <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-100 dark:text-gray-800 uppercase leading-none select-none tracking-wider">
               {scooter.name}
             </h1>
           </div>
-          
+
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 w-full items-center">
             {/* Left Specs */}
-            <div className="order-2 lg:order-1 col-span-12 lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4 lg:space-y-10 text-center lg:text-left">
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="order-2 lg:order-1 col-span-12 lg:col-span-3 grid grid-cols-3 lg:grid-cols-1 gap-4 lg:gap-10 text-center lg:text-left"
+            >
               {topSpeed && (
                 <div>
                   <p className="text-3xl md:text-4xl font-light">{topSpeed}</p>
@@ -54,10 +64,15 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
                   <p className="text-xs md:text-sm text-muted-foreground mt-1">Độ rộng cốp</p>
                 </div>
               )}
-            </div>
+            </motion.div>
 
-            {/* Center Image */}
-            <div className="order-1 lg:order-2 col-span-12 lg:col-span-6">
+            {/* Center Image with Shadow */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+              className="order-1 lg:order-2 col-span-12 lg:col-span-6 flex flex-col items-center"
+            >
               {mainImage && (
                 <Image
                   src={mainImage}
@@ -65,16 +80,23 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
                   width={1000}
                   height={1000}
                   priority
-                  className="object-cover w-full h-auto"
+                  className="object-contain w-full h-auto z-10"
                 />
               )}
-            </div>
+              {/* Contact Shadow */}
+              <div className="w-3/4 h-8 bg-black/20 rounded-full blur-xl -mt-8 z-0" />
+            </motion.div>
 
-            {/* Right Pricing & Color */}
-            <div className="order-3 col-span-12 lg:col-span-3 flex flex-col items-center lg:items-start gap-8 lg:space-y-10 text-center lg:text-left">
-              
+            {/* Right Color Selector & CTA */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="order-3 col-span-12 lg:col-span-3 flex flex-col items-center lg:items-start gap-6"
+            >
               {scooter.colors && scooter.colors.length > 0 && (
                 <div>
+                  <h3 className="text-sm font-semibold mb-3 text-muted-foreground text-center lg:text-left">Màu sắc</h3>
                   <div className="flex justify-center lg:justify-start items-center gap-4">
                     {scooter.colors.map(color => (
                       <button
@@ -94,20 +116,17 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
                   </div>
                 </div>
               )}
-            </div>
-          </div>
-          
-          <div className="mt-12 md:mt-16 text-center">
-            <Button size="lg" className="px-10 py-6 text-base" asChild>
+              <Button size="lg" className="px-8 py-6 text-base" asChild>
                 <Link href={`/booking?model=${scooter.slug}`}>ĐẶT CỌC NGAY</Link>
-            </Button>
+              </Button>
+            </motion.div>
           </div>
-        </div>
+        </motion.div>
       </div>
       <ProductHighlightsSection />
       {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
       <ConsultationForm />
-      <div className="bg-white">
+      <div className="bg-white dark:bg-black">
         <BestSellerSection />
       </div>
     </div>

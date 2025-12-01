@@ -99,7 +99,7 @@ export function ScooterProductCard({ scooter, autoplay = false }: ScooterProduct
         </div>
         <div className="mt-4">
           <Button asChild size="sm" className="w-full rounded-full bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 text-xs h-auto">
-            <Link href={`/booking?model=${scooter.slug}`}>
+            <Link href={`/e-scooters/${scooter.slug}`}>
               MUA NGAY <ChevronRight className="ml-1 h-3 w-3" />
             </Link>
           </Button>
