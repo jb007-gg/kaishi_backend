@@ -21,7 +21,7 @@ export function ScooterDetailView({ scooter }: { scooter: Scooter }) {
   const trunkCapacity = scooter.highlights?.trunkCapacity;
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
+    <div className="min-h-screen">
       <div className="container mx-auto px-4 pt-8 pb-16 relative overflow-hidden">
         {/* Main Showcase Section */}
         <motion.div

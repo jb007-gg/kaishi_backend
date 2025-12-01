@@ -67,7 +67,7 @@ export default function RootLayout({
       
       <body
         className={cn(
-          'min-h-screen bg-background font-body antialiased',
+          'min-h-screen font-body antialiased',
           isAdminPage ? '' : 'flex flex-col'
         )}
       >
