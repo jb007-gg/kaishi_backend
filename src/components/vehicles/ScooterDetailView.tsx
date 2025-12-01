@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -14,6 +13,77 @@ import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { motion } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ShieldCheck, Droplets, Gem, Settings2 } from 'lucide-react';
+
+
+const FeatureItem = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string }) => (
+  <div className={cn("flex items-start gap-4", className)}>
+    <div className="flex-shrink-0">
+      <div className="w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
+        <Icon className="w-6 h-6 text-primary" />
+      </div>
+    </div>
+    <div>
+      <h3 className="font-bold text-base uppercase">{title}</h3>
+      <p className="text-sm text-muted-foreground mt-1">{description}</p>
+    </div>
+  </div>
+);
+
+const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
+  return (
+    <section className="py-20">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          {/* Left Features */}
+          <div className="space-y-12 order-2 lg:order-1">
+            <FeatureItem 
+              icon={ShieldCheck}
+              title="An toàn"
+              description="Hệ thống phanh với phanh đĩa trước & phanh cơ sau giúp đảm bảo an toàn trên hành trình di chuyển."
+            />
+             <FeatureItem 
+              icon={Settings2}
+              title="Hệ thống giảm xóc"
+              description="Hệ thống giảm chấn thủy lực cho phép người dùng di chuyển êm ái trên nhiều dạng địa hình."
+            />
+          </div>
+
+          {/* Center Image */}
+          <div className="order-1 lg:order-2">
+            {scooter.coverImage && (
+                 <Image
+                    src={scooter.coverImage}
+                    alt={scooter.name}
+                    width={800}
+                    height={800}
+                    className="object-contain w-full h-auto"
+                />
+            )}
+          </div>
+          
+          {/* Right Features */}
+          <div className="space-y-12 order-3">
+             <FeatureItem 
+              icon={Gem}
+              title="Màu sắc thời thượng"
+              description="Phiên bản màu mới Xanh Oliu mang đến trải nghiệm đa phong cách cho khách hàng."
+              className="lg:text-right lg:flex-row-reverse"
+            />
+             <FeatureItem 
+              icon={Droplets}
+              title="Chống nước"
+              description="Tiêu chuẩn chống nước IP67. Động cơ có khả năng chống nước vượt trội ở mức nước ngập sâu 0,5m trong thời gian 30 Phút."
+               className="lg:text-right lg:flex-row-reverse"
+            />
+          </div>
+
+        </div>
+      </div>
+    </section>
+  )
+};
+
 
 // SpecRow component moved inside for encapsulation
 const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
@@ -224,6 +294,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                                 className="object-contain w-full h-auto z-10"
                             />
                         )}
+                         <div className="w-3/4 h-8 bg-black/5 rounded-full blur-2xl -mt-8 z-0" />
                     </motion.div>
 
                     <motion.div
@@ -262,6 +333,8 @@ export function ScooterDetailView({ slug }: { slug: string }) {
             </motion.div>
         </div>
         
+        <ProductFeaturesSection scooter={scooter} />
+
         {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
         
         <ConsultationForm />
