@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -159,15 +158,15 @@ function DetailPageLoading() {
                        <Skeleton className="h-[20vw] w-4/5" />
                     </div>
                      <div className="relative z-10 grid grid-cols-12 items-center w-full mt-10">
-                        <div className="col-span-3 text-left space-y-8">
+                        <div className="col-span-2 text-left space-y-8">
                            <Skeleton className="h-16 w-32" />
                            <Skeleton className="h-16 w-32" />
                            <Skeleton className="h-16 w-32" />
                         </div>
-                        <div className="col-span-6">
+                        <div className="col-span-8">
                             <Skeleton className="w-full aspect-square" />
                         </div>
-                         <div className="col-span-3 flex flex-col items-end gap-6">
+                         <div className="col-span-2 flex flex-col items-end gap-6">
                            <Skeleton className="h-16 w-32" />
                            <Skeleton className="h-12 w-48" />
                         </div>
@@ -248,7 +247,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                 transition={{ duration: 0.8 }}
                 className="relative flex flex-col items-center justify-center"
             >
-                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-800 uppercase leading-none select-none tracking-wider z-0">
+                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-800 dark:text-gray-200 uppercase leading-none select-none tracking-wider z-0">
                     {name}
                 </h1>
                 
@@ -258,7 +257,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="col-span-3 text-center lg:text-left space-y-8"
+                        className="col-span-2 text-center lg:text-right space-y-8"
                     >
                         {highlights?.maxSpeed && (
                             <div>
@@ -285,7 +284,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.8 }}
-                        className="col-span-6 flex flex-col items-center"
+                        className="col-span-8 flex flex-col items-center"
                     >
                         {coverImage ? (
                             <Image
@@ -309,12 +308,12 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, x: 50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="col-span-3 flex flex-col items-center lg:items-end gap-6"
+                        className="col-span-2 flex flex-col items-center lg:items-start gap-6"
                     >
                         {colors && colors.length > 0 && (
                             <div>
-                                <h3 className="text-sm font-semibold mb-3 text-muted-foreground text-center lg:text-right">Màu sắc</h3>
-                                <div className="flex justify-center lg:justify-end items-center gap-4">
+                                <h3 className="text-sm font-semibold mb-3 text-muted-foreground text-center lg:text-left">Màu sắc</h3>
+                                <div className="flex justify-center lg:justify-start items-center gap-4">
                                     {colors.map(color => (
                                         <button
                                             key={color.name}
