@@ -55,7 +55,7 @@ const imageVariant = {
 
 export function ProductHighlightsSection() {
   return (
-    <section className="py-20 bg-white dark:bg-gray-900/50 overflow-x-hidden">
+    <section className="py-20 bg-transparent overflow-x-hidden">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* Left Column */}
