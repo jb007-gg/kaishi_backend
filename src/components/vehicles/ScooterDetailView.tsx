@@ -111,7 +111,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
   const trunkCapacity = scooter.highlights?.trunkCapacity;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900/50">
       <div className="container mx-auto px-4 pt-8 pb-16 relative overflow-hidden">
         <motion.div
           initial={{ opacity: 0 }}
@@ -120,7 +120,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
           className="relative flex flex-col items-center justify-center pt-8 md:pt-16 pb-12 md:pb-20"
         >
           <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
-            <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-100 dark:text-gray-800 uppercase leading-none select-none tracking-wider">
+            <h1 className="text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-700 uppercase leading-none select-none tracking-wider">
               {scooter.name}
             </h1>
           </div>
@@ -168,6 +168,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                   className="object-contain w-full h-auto z-10"
                 />
               )}
+               <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0"/>
             </motion.div>
 
             <motion.div
