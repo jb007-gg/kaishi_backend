@@ -1,5 +1,5 @@
 
-import type { Vehicle, Scooter, DetailedSpecs } from './types';
+import type { Vehicle, Scooter, DetailedSpecs, ScooterColor } from './types';
 
 const zgooSpecs: DetailedSpecs = {
   specColors: 'Đỏ tươi, Đen nhám, Đen bóng, Xanh rêu, Trắng ngọc trai',
@@ -30,106 +30,6 @@ const veroxSpecs: DetailedSpecs = {
     rangePerCharge: 'Khoảng 110 km',
     maxSpeed: '85 km/h',
 };
-
-
-export const vehicles: Vehicle[] = [
-  {
-    id: '1',
-    slug: 'aura',
-    name: 'Electron Aura',
-    description:
-      "The Electron Aura is a masterpiece of design and engineering, a luxury sedan that redefines the electric driving experience. With its sleek, aerodynamic profile and a serene, spacious interior, the Aura delivers breathtaking performance and unparalleled comfort. It's more than a car; it's your personal sanctuary on the road.",
-    tags: ['Sedan', 'Luxury', 'Performance'],
-    images: [
-      { id: 'aura-1', alt: 'Front view of the Electron Aura sedan' },
-      { id: 'aura-2', alt: 'Side profile of the Electron Aura sedan' },
-      { id: 'aura-3', alt: 'Interior dashboard of the Electron Aura' },
-    ],
-    specifications: {
-      range: '402 miles',
-      topSpeed: '155 mph',
-      acceleration: '0-60 mph in 3.1s',
-    },
-    features: [
-      'Panoramic Glass Roof',
-      'Autopilot',
-      '22-speaker Premium Audio',
-      'Heated and Ventilated Seats',
-      'Wireless Phone Charging',
-      'Adaptive Air Suspension',
-    ],
-    colors: [
-      { name: 'Stellar White', hex: '#FFFFFF' },
-      { name: 'Midnight Black', hex: '#000000' },
-      { name: 'Neptune Blue', hex: '#36454F' },
-      { name: 'Crimson Red', hex: '#990000' },
-    ],
-  },
-  {
-    id: '2',
-    slug: 'nebula',
-    name: 'Electron Nebula',
-    description:
-      'The Electron Nebula is the ultimate all-electric SUV, built for adventure and everyday life. Offering versatile space, all-wheel drive capability, and a commanding presence, the Nebula is ready for any journey. Its robust construction and advanced safety features provide peace of mind for you and your family, wherever the road takes you.',
-    tags: ['SUV', 'Family', 'Adventure'],
-    images: [
-      { id: 'nebula-1', alt: 'Front view of the Electron Nebula SUV' },
-      { id: 'nebula-2', alt: 'Electron Nebula SUV in a mountain landscape' },
-      { id: 'nebula-3', alt: 'Spacious interior of the Electron Nebula SUV' },
-    ],
-    specifications: {
-      range: '375 miles',
-      topSpeed: '130 mph',
-      acceleration: '0-60 mph in 4.5s',
-    },
-    features: [
-      'Seven Seat Configuration',
-      'All-Wheel Drive',
-      'Towing Package',
-      'Off-Road Modes',
-      'Expansive Cargo Space',
-      'HEPA Air Filtration',
-    ],
-    colors: [
-      { name: 'Alpine Silver', hex: '#C0C0C0' },
-      { name: 'Forest Green', hex: '#228B22' },
-      { name: 'Oceanic Blue', hex: '#0077be' },
-      { name: 'Obsidian Black', hex: '#080808' },
-    ],
-  },
-  {
-    id: '3',
-    slug: 'pulse',
-    name: 'Electron Pulse',
-    description:
-      'The Electron Pulse is a dynamic and agile hatchback designed for the vibrant energy of city life. Its compact size makes it perfect for navigating tight streets, while its surprisingly spacious interior and smart storage solutions adapt to your lifestyle. The Pulse is your fun, efficient, and stylish partner for urban exploration.',
-    tags: ['Hatchback', 'City', 'Efficient'],
-    images: [
-      { id: 'pulse-1', alt: 'Front view of the Electron Pulse hatchback' },
-      { id: 'pulse-2', alt: 'Electron Pulse hatchback driving through a city' },
-      { id: 'pulse-3', alt: 'Compact and modern interior of the Electron Pulse' },
-    ],
-    specifications: {
-      range: '280 miles',
-      topSpeed: '115 mph',
-      acceleration: '0-60 mph in 5.8s',
-    },
-    features: [
-      'Agile Handling',
-      'Smart Connectivity',
-      '360° Camera System',
-      'Fast Charging Ready',
-      'Regenerative Braking',
-      'Compact Footprint',
-    ],
-    colors: [
-      { name: 'Solar Yellow', hex: '#FFD700' },
-      { name: 'Electric Lime', hex: '#7CFC00' },
-      { name: 'Aqua Marine', hex: '#7FFFD4' },
-      { name: 'Graphite Gray', hex: '#696969' },
-    ],
-  },
-];
 
 export const scooters: Scooter[] = [
   {
@@ -165,10 +65,11 @@ export const scooters: Scooter[] = [
       trunkCapacity: '14 lít',
     },
     colors: [
-      { name: 'Arctic White', hex: '#FFFFFF' },
-      { name: 'Stealth Black', hex: '#000000' },
-      { name: 'Cobalt Blue', hex: '#0047AB' },
-      { name: 'Racing Red', hex: '#FF0000' },
+      { name: 'Arctic White', hex: '#FFFFFF', imageUrl: '/images/product/zgoo_white.png' },
+      { name: 'Stealth Black', hex: '#000000', imageUrl: '/images/product/zgoo_black.png' },
+      { name: 'Cobalt Blue', hex: '#0047AB', imageUrl: '/images/product/zgoo_blue.png' },
+      { name: 'Racing Red', hex: '#FF0000', imageUrl: '/images/product/zgoo_red.png' },
+      { name: 'Moss Green', hex: '#8A9A5B', imageUrl: '/images/product/zgoo_green.png' },
     ],
     detailedSpecs: zgooSpecs,
   },
@@ -205,10 +106,10 @@ export const scooters: Scooter[] = [
       trunkCapacity: '22 lít',
     },
     colors: [
-      { name: 'Pearl White', hex: '#FDFCF5' },
-      { name: 'Matte Black', hex: '#1C1C1C' },
-      { name: 'Sapphire Blue', hex: '#0F52BA' },
-      { name: 'Titanium Gray', hex: '#808080' },
+      { name: 'Pearl White', hex: '#FDFCF5', imageUrl: '/images/product/feliz_white.png' },
+      { name: 'Matte Black', hex: '#1C1C1C', imageUrl: '/images/product/feliz_black.png' },
+      { name: 'Sapphire Blue', hex: '#0F52BA', imageUrl: '/images/product/feliz_blue.png' },
+      { name: 'Titanium Gray', hex: '#808080', imageUrl: '/images/product/feliz_gray.png' },
     ],
     detailedSpecs: felizSpecs,
   },
@@ -245,10 +146,10 @@ export const scooters: Scooter[] = [
       trunkCapacity: '18 lít',
     },
     colors: [
-      { name: 'Viper Green', hex: '#56F505' },
-      { name: 'Gunmetal Gray', hex: '#53565A' },
-      { name: 'Electric Yellow', hex: '#FFD700' },
-      { name: 'Pure Black', hex: '#000000' },
+      { name: 'Viper Green', hex: '#56F505', imageUrl: '/images/product/dragonfly_green.png' },
+      { name: 'Gunmetal Gray', hex: '#53565A', imageUrl: '/images/product/dragonfly_gray.png' },
+      { name: 'Electric Yellow', hex: '#FFD700', imageUrl: '/images/product/dragonfly_yellow.png' },
+      { name: 'Pure Black', hex: '#000000', imageUrl: '/images/product/dragonfly_black.png' },
     ],
     detailedSpecs: dragonflySpecs,
   },
@@ -285,13 +186,11 @@ export const scooters: Scooter[] = [
       trunkCapacity: '20 lít',
     },
     colors: [
-      { name: 'Viper Green', hex: '#56F505' },
-      { name: 'Gunmetal Gray', hex: '#53565A' },
-      { name: 'Electric Yellow', hex: '#FFD700' },
-      { name: 'Pure Black', hex: '#000000' },
+      { name: 'Viper Green', hex: '#56F505', imageUrl: '/images/product/verox_green.png' },
+      { name: 'Gunmetal Gray', hex: '#53565A', imageUrl: '/images/product/verox_gray.png' },
+      { name: 'Electric Yellow', hex: '#FFD700', imageUrl: '/images/product/verox_yellow.png' },
+      { name: 'Pure Black', hex: '#000000', imageUrl: '/images/product/verox_black.png' },
     ],
     detailedSpecs: veroxSpecs,
   },
 ];
-
-    

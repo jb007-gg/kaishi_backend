@@ -6,15 +6,15 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { useFirestore } from '@/firebase';
 import { collection, query, where, getDocs, limit } from 'firebase/firestore';
-import type { Scooter, DetailedSpecs } from '@/lib/types';
+import type { Scooter, DetailedSpecs, ScooterColor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ShieldCheck, Droplets, Gem, Settings2 } from 'lucide-react';
+import { ShieldCheck, Droplets, Gem, Settings2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 
 const FeatureItem = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string }) => (
@@ -85,8 +85,6 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
   )
 };
 
-
-// SpecRow component moved inside for encapsulation
 const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
   if (!value) return null;
   return (
@@ -97,7 +95,6 @@ const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
   );
 };
 
-// Specs Section component moved inside for encapsulation
 const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
   if (!specs) return null;
 
@@ -149,7 +146,6 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
   );
 }
 
-
 function DetailPageLoading() {
     return (
         <div className="bg-gray-50 dark:bg-gray-900/50">
@@ -178,13 +174,70 @@ function DetailPageLoading() {
     );
 }
 
+interface ColorSelectorProps {
+  colors: ScooterColor[];
+  selectedColor: ScooterColor;
+  onColorSelect: (color: ScooterColor) => void;
+}
+
+const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, onColorSelect }) => {
+  return (
+    <div className="flex flex-col items-center lg:items-start gap-4">
+       <div className="w-full flex justify-between items-center">
+        <h3 className="text-sm font-semibold text-muted-foreground">{selectedColor.name}</h3>
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground">
+            <ChevronLeft />
+          </Button>
+          <Button variant="ghost" size="icon" className="h-6 w-6 text-muted-foreground">
+            <ChevronRight />
+          </Button>
+        </div>
+      </div>
+      <div className="flex justify-center lg:justify-start items-center gap-3">
+        {colors.map((color) => (
+          <button
+            key={color.name}
+            title={color.name}
+            onClick={() => onColorSelect(color)}
+            className="relative"
+            aria-label={`Select ${color.name} color`}
+          >
+            <div
+              className={cn(
+                'h-9 w-9 rounded-full transition-all duration-200',
+                 // Glossy effect using gradient
+                'bg-gradient-to-br from-white/30 to-transparent',
+                 // Inner shadow for depth
+                'shadow-[inset_0_2px_4px_rgba(0,0,0,0.2)]',
+                // Drop shadow for lift
+                'shadow-lg'
+              )}
+              style={{ backgroundColor: color.hex }}
+            />
+            {selectedColor.name === color.name && (
+              <motion.div
+                layoutId="activeColorRing"
+                className="absolute -inset-1 border-2 border-primary rounded-full"
+                transition={{ type: 'spring', stiffness: 300, damping: 25 }}
+              />
+            )}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+
 export function ScooterDetailView({ slug }: { slug: string }) {
   const firestore = useFirestore();
   const [scooter, setScooter] = useState<Scooter | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   
-  const [selectedColor, setSelectedColor] = useState<{ name: string; hex: string } | null>(null);
+  const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
+  const [currentImage, setCurrentImage] = useState<string | null>(null);
 
   useEffect(() => {
     if (!firestore || !slug) {
@@ -210,7 +263,11 @@ export function ScooterDetailView({ slug }: { slug: string }) {
           setScooter(fetchedScooter);
 
           if (fetchedScooter.colors && fetchedScooter.colors.length > 0) {
-            setSelectedColor(fetchedScooter.colors[0]);
+            const initialColor = fetchedScooter.colors[0];
+            setSelectedColor(initialColor);
+            setCurrentImage(initialColor.imageUrl);
+          } else if (fetchedScooter.coverImage) {
+            setCurrentImage(fetchedScooter.coverImage);
           }
         }
       } catch (err: any) {
@@ -225,6 +282,11 @@ export function ScooterDetailView({ slug }: { slug: string }) {
   }, [firestore, slug]);
 
 
+  const handleColorSelect = (color: ScooterColor) => {
+    setSelectedColor(color);
+    setCurrentImage(color.imageUrl);
+  };
+
   if (isLoading) {
     return <DetailPageLoading />;
   }
@@ -237,10 +299,10 @@ export function ScooterDetailView({ slug }: { slug: string }) {
     notFound();
   }
 
-  const { name, highlights, coverImage, colors } = scooter;
+  const { name, highlights, colors } = scooter;
 
   return (
-    <div className="bg-gray-50 dark:bg-gray-900/50">
+    <div className="bg-gray-50 dark:bg-black/80">
         <div className="container mx-auto px-4 py-16 relative overflow-hidden">
             <motion.div
                 initial={{ opacity: 0 }}
@@ -248,7 +310,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                 transition={{ duration: 0.8 }}
                 className="relative flex flex-col items-center justify-center"
             >
-                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-800 uppercase leading-none select-none tracking-wider z-0">
+                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-800 uppercase leading-none select-none tracking-wider z-0">
                     {name}
                 </h1>
                 
@@ -287,20 +349,31 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         transition={{ duration: 0.8 }}
                         className="col-span-12 lg:col-span-8 flex flex-col items-center"
                     >
-                        {coverImage ? (
-                            <Image
-                                src={coverImage}
-                                alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
-                                width={1000}
-                                height={1000}
-                                priority
-                                className="object-contain w-full h-auto z-10"
-                            />
-                        ) : (
-                             <div className="w-full h-auto aspect-square bg-gray-200 flex items-center justify-center rounded-lg z-10">
-                                <p className="text-muted-foreground">No image</p>
-                             </div>
-                        )}
+                        <AnimatePresence mode="wait">
+                            <motion.div
+                                key={currentImage}
+                                initial={{ opacity: 0, scale: 0.9 }}
+                                animate={{ opacity: 1, scale: 1 }}
+                                exit={{ opacity: 0, scale: 0.9 }}
+                                transition={{ duration: 0.3 }}
+                                className="relative w-full"
+                            >
+                                {currentImage ? (
+                                    <Image
+                                        src={currentImage}
+                                        alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
+                                        width={1000}
+                                        height={1000}
+                                        priority
+                                        className="object-contain w-full h-auto z-10"
+                                    />
+                                ) : (
+                                    <div className="w-full h-auto aspect-square bg-gray-200 flex items-center justify-center rounded-lg z-10">
+                                        <p className="text-muted-foreground">No image</p>
+                                    </div>
+                                )}
+                            </motion.div>
+                        </AnimatePresence>
                          <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
                     </motion.div>
 
@@ -309,29 +382,14 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, x: 50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="col-span-12 lg:col-span-2 flex flex-col items-center lg:items-start gap-6 mt-8 lg:mt-0"
+                        className="col-span-12 lg:col-span-2 flex flex-col items-center lg:items-start gap-8 mt-8 lg:mt-0"
                     >
-                        {colors && colors.length > 0 && (
-                            <div>
-                                <h3 className="text-sm font-semibold mb-3 text-muted-foreground text-center lg:text-left">Màu sắc</h3>
-                                <div className="flex justify-center lg:justify-start items-center gap-4">
-                                    {colors.map(color => (
-                                        <button
-                                            key={color.name}
-                                            title={color.name}
-                                            onClick={() => setSelectedColor(color)}
-                                            className={cn(
-                                                'h-8 w-8 rounded-full border-2 transition-all',
-                                                selectedColor?.name === color.name
-                                                    ? 'border-primary ring-2 ring-primary/50'
-                                                    : 'border-gray-300 hover:border-gray-400'
-                                            )}
-                                            style={{ backgroundColor: color.hex }}
-                                            aria-label={`Select ${color.name} color`}
-                                        />
-                                    ))}
-                                </div>
-                            </div>
+                       {colors && colors.length > 0 && selectedColor && (
+                          <ColorSelector 
+                            colors={colors}
+                            selectedColor={selectedColor}
+                            onColorSelect={handleColorSelect}
+                          />
                         )}
                         <Button size="lg" className="px-8 py-6 text-base" asChild>
                             <Link href={`/booking?model=${scooter.slug}`}>ĐẶT CỌC NGAY</Link>
