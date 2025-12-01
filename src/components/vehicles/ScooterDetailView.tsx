@@ -168,7 +168,6 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                   className="object-contain w-full h-auto z-10"
                 />
               )}
-              <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
             </motion.div>
 
             <motion.div
