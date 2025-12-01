@@ -1,14 +1,31 @@
 'use client';
 
 import { useParams } from 'next/navigation';
-import { ScooterDetailView } from '@/components/vehicles/ScooterDetailView';
+import { scooters } from '@/lib/data';
+import { notFound } from 'next/navigation';
+import { ProductHighlightsSection } from '@/components/vehicles/ProductHighlightsSection';
+import { ProductSpecsSection } from '@/components/vehicles/ProductSpecsSection';
+import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
+import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 
-// This is now a Client Component that only passes the slug
 export default function ScooterDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
 
-  // We simply render the detail view and pass the slug to it.
-  // The ScooterDetailView component will handle its own data fetching.
-  return <ScooterDetailView slug={slug} />;
+  const scooter = scooters.find(s => s.slug === slug);
+
+  if (!scooter) {
+    notFound();
+  }
+
+  return (
+    <div>
+      <ProductHighlightsSection scooter={scooter} />
+      <ProductSpecsSection specs={scooter.detailedSpecs} />
+      <ConsultationForm />
+      <div className="bg-white dark:bg-black">
+        <BestSellerSection />
+      </div>
+    </div>
+  );
 }
