@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -247,7 +248,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                 transition={{ duration: 0.8 }}
                 className="relative flex flex-col items-center justify-center"
             >
-                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-800 dark:text-gray-200 uppercase leading-none select-none tracking-wider z-0">
+                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-800 uppercase leading-none select-none tracking-wider z-0">
                     {name}
                 </h1>
                 
@@ -257,7 +258,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="col-span-2 text-center lg:text-right space-y-8"
+                        className="col-span-12 lg:col-span-2 text-center lg:text-right space-y-8"
                     >
                         {highlights?.maxSpeed && (
                             <div>
@@ -284,7 +285,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.8 }}
-                        className="col-span-8 flex flex-col items-center"
+                        className="col-span-12 lg:col-span-8 flex flex-col items-center"
                     >
                         {coverImage ? (
                             <Image
@@ -300,7 +301,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                                 <p className="text-muted-foreground">No image</p>
                              </div>
                         )}
-                        <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
+                         <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
                     </motion.div>
 
                     {/* RIGHT INTERACTION */}
@@ -308,7 +309,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, x: 50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="col-span-2 flex flex-col items-center lg:items-start gap-6"
+                        className="col-span-12 lg:col-span-2 flex flex-col items-center lg:items-start gap-6 mt-8 lg:mt-0"
                     >
                         {colors && colors.length > 0 && (
                             <div>
