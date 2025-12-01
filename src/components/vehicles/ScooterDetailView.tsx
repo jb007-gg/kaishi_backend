@@ -248,7 +248,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                 transition={{ duration: 0.8 }}
                 className="relative flex flex-col items-center justify-center"
             >
-                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-800 uppercase leading-none select-none tracking-wider z-0">
+                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-800 uppercase leading-none select-none tracking-wider z-0">
                     {name}
                 </h1>
                 
@@ -258,7 +258,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="col-span-12 lg:col-span-2 text-center lg:text-right space-y-8"
+                        className="col-span-12 lg:col-span-2 text-center lg:text-left space-y-8"
                     >
                         {highlights?.maxSpeed && (
                             <div>
