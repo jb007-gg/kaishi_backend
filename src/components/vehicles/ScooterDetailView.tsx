@@ -152,7 +152,7 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
 
 function DetailPageLoading() {
     return (
-        <div className="bg-background">
+        <div className="bg-gray-50 dark:bg-gray-900/50">
             <div className="container mx-auto px-4 py-16 relative">
                  <div className="relative flex flex-col items-center justify-center">
                     <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
@@ -240,7 +240,7 @@ export function ScooterDetailView({ slug }: { slug: string }) {
   const { name, highlights, coverImage, colors } = scooter;
 
   return (
-    <div className="bg-background">
+    <div className="bg-gray-50 dark:bg-gray-900/50">
         <div className="container mx-auto px-4 py-16 relative overflow-hidden">
             <motion.div
                 initial={{ opacity: 0 }}
@@ -248,16 +248,17 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                 transition={{ duration: 0.8 }}
                 className="relative flex flex-col items-center justify-center"
             >
-                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-100 dark:text-gray-800/50 uppercase leading-none select-none tracking-wider z-0">
+                <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-200 dark:text-gray-800 uppercase leading-none select-none tracking-wider z-0">
                     {name}
                 </h1>
                 
-                <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-center w-full mt-10">
+                <div className="relative z-10 grid grid-cols-12 items-center w-full mt-10">
+                    {/* LEFT SPECS */}
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="lg:col-span-3 text-center lg:text-left space-y-8 order-2 lg:order-1 grid grid-cols-3 lg:grid-cols-1 mb-8 lg:mb-0"
+                        className="col-span-3 text-center lg:text-left space-y-8"
                     >
                         {highlights?.maxSpeed && (
                             <div>
@@ -279,11 +280,12 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         )}
                     </motion.div>
 
+                    {/* CENTER IMAGE */}
                     <motion.div
                         initial={{ opacity: 0, scale: 0.8 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.8 }}
-                        className="lg:col-span-6 flex flex-col items-center order-1 lg:order-2"
+                        className="col-span-6 flex flex-col items-center"
                     >
                         {coverImage ? (
                             <Image
@@ -299,14 +301,15 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                                 <p className="text-muted-foreground">No image</p>
                              </div>
                         )}
-                         <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
+                        <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
                     </motion.div>
 
+                    {/* RIGHT INTERACTION */}
                     <motion.div
                         initial={{ opacity: 0, x: 50 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8, delay: 0.4 }}
-                        className="lg:col-span-3 flex flex-col items-center lg:items-end gap-6 order-3 mt-8 lg:mt-0"
+                        className="col-span-3 flex flex-col items-center lg:items-end gap-6"
                     >
                         {colors && colors.length > 0 && (
                             <div>
