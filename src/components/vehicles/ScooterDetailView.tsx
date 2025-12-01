@@ -284,14 +284,16 @@ export function ScooterDetailView({ slug }: { slug: string }) {
                         transition={{ duration: 0.8 }}
                         className="lg:col-span-6 flex flex-col items-center order-1 lg:order-2"
                     >
-                        <Image
-                            src="/images/product/iss.png"
-                            alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
-                            width={1000}
-                            height={1000}
-                            priority
-                            className="object-contain w-full h-auto z-10"
-                        />
+                        {coverImage && (
+                            <Image
+                                src={coverImage}
+                                alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
+                                width={1000}
+                                height={1000}
+                                priority
+                                className="object-contain w-full h-auto z-10"
+                            />
+                        )}
                          <div className="w-3/4 h-8 bg-black/5 rounded-full blur-2xl -mt-8 z-0" />
                     </motion.div>
 
