@@ -111,7 +111,7 @@ export function Header() {
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
             <Image
-              src="/images/logo_kaishi.png"
+              src="/logo.png"
               alt="Kaishi Electric Vehicles"
               width={120}
               height={38}
@@ -190,7 +190,7 @@ export function Header() {
                       onClick={() => setIsMobileMenuOpen(false)}
                     >
                       <Image
-                        src="/images/logo_kaishi.png"
+                        src="/logo.png"
                         alt="Kaishi Electric Vehicles"
                         width={150}
                         height={48}

@@ -23,7 +23,7 @@ export function Footer() {
           <div className="space-y-4">
              <Link href="/">
                 <Image 
-                    src="/images/logo_kaishi.png" 
+                    src="/logo.png" 
                     alt="Kaishi Việt Nhật Logo"
                     width={160}
                     height={40}

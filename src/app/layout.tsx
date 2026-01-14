@@ -1,3 +1,4 @@
+
 'use client';
 import Script from 'next/script';
 import './globals.css';
@@ -22,7 +23,7 @@ const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
   "url": "https://www.electron-motors.com",
-  "logo": "https://www.electron-motors.com/images/logo_kaishi.png",
+  "logo": "https://www.electron-motors.com/logo.png",
   "name": "Electron Motors",
   "description": "Leading provider of electric vehicle solutions",
   "contactPoint": {

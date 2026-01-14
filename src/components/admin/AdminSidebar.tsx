@@ -116,7 +116,7 @@ export function AdminSidebar({
       <div className="flex items-center justify-between h-20 px-4 border-b border-gray-200">
         <Link href="/admin/dashboard" className="flex items-center gap-2">
           <Image
-            src="/images/logo_kaishi.png"
+            src="/logo.png"
             alt="Kaishi EV Logo"
             width={120}
             height={38}
