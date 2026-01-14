@@ -30,22 +30,17 @@ const navLinks = [
   { href: '/e-scooters', label: 'Xe máy điện' },
   { href: '#', label: 'Phụ kiện' },
   {
-    label: 'Dịch vụ & Hướng dẫn',
+    label: 'Dịch Vụ Bảo Hành & Hướng Dẫn Sử Dụng',
     children: [
       {
         href: '/warranty-policy',
-        title: 'Chính sách bảo hành',
-        description: 'Thông tin chi tiết về chính sách bảo hành sản phẩm.',
+        title: 'Bảo Hành & Bảo Dưỡng',
+        description: 'Thông tin chi tiết về chính sách bảo hành, bảo dưỡng sản phẩm.',
       },
       {
         href: '/user-manuals',
-        title: 'Hướng dẫn sử dụng',
-        description: 'Tài liệu hướng dẫn sử dụng các dòng xe.',
-      },
-      {
-        href: '/service-centers',
-        title: 'Trung tâm dịch vụ',
-        description: 'Tìm kiếm các trung tâm dịch vụ gần bạn.',
+        title: 'Hướng Dẫn Sử Dụng',
+        description: 'Tài liệu và video hướng dẫn sử dụng các dòng xe.',
       },
     ],
   },
