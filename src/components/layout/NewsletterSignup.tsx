@@ -1,11 +1,21 @@
-
 'use client';
 
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
+import { useEffect, useState } from 'react';
 
 export function NewsletterSignup() {
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+        setIsClient(true);
+    }, []);
+
+    if (!isClient) {
+        return null; 
+    }
+
   return (
     <section className="relative py-20 text-white" data-ai-hint="newsletter signup">
       {/* Background Image */}

@@ -7,10 +7,15 @@ import { FirebaseClientProvider } from '@/firebase';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { NewsletterSignup } from '@/components/layout/NewsletterSignup';
 import { LeadGenPopup } from '@/components/promotional/LeadGenPopup';
 import { ChatbotWidget } from '@/components/layout/ChatbotWidget';
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
+import dynamic from 'next/dynamic';
+
+const NewsletterSignup = dynamic(
+  () => import('@/components/layout/NewsletterSignup').then(mod => mod.NewsletterSignup),
+  { ssr: false }
+);
 
 
 const organizationSchema = {
