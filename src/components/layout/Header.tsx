@@ -5,7 +5,7 @@ import * as React from 'react';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Menu, User, Search, ChevronDown } from 'lucide-react';
+import { Menu, User, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -30,7 +30,7 @@ const navLinks = [
   { href: '/e-scooters', label: 'Xe máy điện' },
   { href: '#', label: 'Phụ kiện' },
   {
-    label: 'Dịch vụ bảo hành & Hướng dẫn sử dụng',
+    label: 'Dịch vụ & Hướng dẫn',
     children: [
       {
         href: '/warranty-policy',
@@ -95,7 +95,9 @@ export function Header() {
 
   return (
     <>
-      <div className="h-2 bg-green-200/80"></div>
+      <div className="bg-primary text-primary-foreground text-xs text-center py-1.5 px-4">
+        <span>Giao hàng miễn phí cho tất cả các đơn đặt hàng</span>
+      </div>
       <header
         className={cn(
           'sticky top-0 z-50 w-full',
@@ -145,7 +147,7 @@ export function Header() {
                   </NavigationMenuItem>
                 ) : (
                   <NavigationMenuItem key={link.label}>
-                    <Link href={link.href!} legacyBehavior passHref>
+                    <Link href={link.href!} passHref>
                       <NavigationMenuLink
                         className={navigationMenuTriggerStyle()}
                       >
