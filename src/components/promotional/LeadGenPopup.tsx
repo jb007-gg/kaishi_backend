@@ -78,8 +78,6 @@ export function LeadGenPopup() {
     },
   });
 
-  const promoImage = scooters.find((s) => s.slug === 'feliz');
-
   const handleSubmit = (values: z.infer<typeof formSchema>) => {
     console.log(values);
     toast({
@@ -248,6 +246,58 @@ export function LeadGenPopup() {
                           </FormItem>
                       )}
                     />
+                    
+                    <FormField
+                      control={form.control}
+                      name="productInterest"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="font-semibold mb-3 block text-sm text-muted-foreground">Dòng xe quan tâm</FormLabel>
+                          <div className="flex border-b border-gray-200 mb-4">
+                              <button type="button" onClick={() => setActiveTab('cao-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'cao-cap' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground hover:text-primary')}>Cao cấp</button>
+                              <button type="button" onClick={() => setActiveTab('trung-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'trung-cap' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground hover:text-primary')}>Trung cấp</button>
+                              <button type="button" onClick={() => setActiveTab('pho-thong')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'pho-thong' ? 'border-b-2 border-primary text-primary' : 'text-muted-foreground hover:text-primary')}>Phổ thông</button>
+                          </div>
+                          <FormControl>
+                            <RadioGroup
+                              onValueChange={field.onChange}
+                              defaultValue={field.value}
+                              className="grid grid-cols-2 gap-x-4 gap-y-2"
+                            >
+                              {vehicleModels[activeTab].map(model => (
+                                  <FormItem key={model} className="flex items-center">
+                                      <FormControl>
+                                        <RadioGroupItem value={model} id={`promo-${model}`} />
+                                      </FormControl>
+                                      <Label htmlFor={`promo-${model}`} className="ml-2 text-sm font-normal cursor-pointer">{model}</Label>
+                                  </FormItem>
+                              ))}
+                            </RadioGroup>
+                          </FormControl>
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name="terms"
+                      render={({ field }) => (
+                        <FormItem className="flex items-start space-x-2 pt-4">
+                          <FormControl>
+                            <Checkbox
+                                checked={field.value}
+                                onCheckedChange={field.onChange}
+                                id="terms-promo"
+                              />
+                          </FormControl>
+                          <Label htmlFor="terms-promo" className="text-xs text-muted-foreground leading-relaxed">
+                              Tôi đồng ý cho phép Công ty TNHH Kaishi Việt Nhật xử lý dữ liệu cá nhân của tôi theo{' '}
+                              <a href="#" className="underline hover:text-primary">Chính sách Bảo vệ Dữ liệu cá nhân.</a>
+                          </Label>
+                        </FormItem>
+                      )}
+                    />
+
                     <Button type="submit" size="lg" className="w-full h-12 mt-6">
                       GỬI THÔNG TIN
                     </Button>
@@ -255,81 +305,13 @@ export function LeadGenPopup() {
                 </div>
 
                 {/* Right Side: Image/Ad */}
-                <div className="hidden md:flex flex-col bg-blue-600 text-white p-8 overflow-y-auto order-1 md:order-2">
-                  <div className="text-right mb-4">
-                    <p className="text-3xl font-bold">RA MẮT FELIZ</p>
-                    <p className="text-sm opacity-90">PHIÊN BẢN 02 PIN</p>
-                  </div>
-
-                  {promoImage && (
-                    <div className="relative aspect-[4/3] w-full">
-                        <Image
-                            src={promoImage.images[0].url}
-                            alt={promoImage.name}
-                            fill
-                            className="object-contain"
-                        />
-                    </div>
-                  )}
-
-                    <div className="mt-4 text-center">
-                        <p className="text-sm opacity-80">QUÃNG ĐƯỜNG LÊN ĐẾN</p>
-                        <p className="text-3xl font-bold">262KM/LẦN SẠC</p>
-                    </div>
-                    
-                    <div className="flex-grow flex flex-col justify-end mt-6">
-                      <FormField
-                        control={form.control}
-                        name="productInterest"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel className="font-semibold mb-3 block">Dòng xe quan tâm</FormLabel>
-                            <div className="flex border-b border-white/30 mb-4">
-                                <button type="button" onClick={() => setActiveTab('cao-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'cao-cap' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Cao cấp</button>
-                                <button type="button" onClick={() => setActiveTab('trung-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'trung-cap' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Trung cấp</button>
-                                <button type="button" onClick={() => setActiveTab('pho-thong')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'pho-thong' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Phổ thông</button>
-                            </div>
-                            <FormControl>
-                              <RadioGroup
-                                onValueChange={field.onChange}
-                                defaultValue={field.value}
-                                className="grid grid-cols-2 gap-x-4 gap-y-2"
-                              >
-                                {vehicleModels[activeTab].map(model => (
-                                    <FormItem key={model} className="flex items-center">
-                                        <FormControl>
-                                          <RadioGroupItem value={model} id={`promo-${model}`} className="text-white border-white" />
-                                        </FormControl>
-                                        <Label htmlFor={`promo-${model}`} className="ml-2 text-sm cursor-pointer">{model}</Label>
-                                    </FormItem>
-                                ))}
-                              </RadioGroup>
-                            </FormControl>
-                          </FormItem>
-                        )}
-                      />
-
-                        <FormField
-                          control={form.control}
-                          name="terms"
-                          render={({ field }) => (
-                            <FormItem className="flex items-start space-x-2 mt-6">
-                              <FormControl>
-                                <Checkbox
-                                    checked={field.value}
-                                    onCheckedChange={field.onChange}
-                                    id="terms-promo"
-                                    className="border-white data-[state=checked]:bg-white data-[state=checked]:text-blue-600 mt-1"
-                                  />
-                              </FormControl>
-                              <Label htmlFor="terms-promo" className="text-xs opacity-90 leading-relaxed">
-                                  Tôi đồng ý cho phép Công ty TNHH Kaishi Việt Nhật xử lý dữ liệu cá nhân của tôi theo{' '}
-                                  <a href="#" className="underline hover:opacity-100">Chính sách Bảo vệ Dữ liệu cá nhân.</a>
-                              </Label>
-                            </FormItem>
-                          )}
-                        />
-                    </div>
+                <div className="relative hidden md:flex flex-col bg-gray-100 text-white overflow-hidden order-1 md:order-2">
+                    <Image
+                        src="/banner/Popup.jpg"
+                        alt="Kaishi Promotion"
+                        fill
+                        className="object-cover"
+                    />
                 </div>
               </form>
             </Form>
