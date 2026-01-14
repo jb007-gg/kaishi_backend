@@ -26,38 +26,50 @@ const heroSlides = [
   {
     id: 1,
     image: {
-        imageUrl: '/images/banner/zgoo_flazz_d.webp',
-        description: 'Zgoo and Flazz e-scooters',
-        imageHint: 'e-scooter revolution'
+        imageUrl: '/banner/banner 1.jpg',
+        description: 'E-scooter banner 1',
+        imageHint: 'e-scooter'
     },
-    headline: '',
-    subheadline: '',
-    buttonText: '',
-    buttonLink: '',
   },
   {
     id: 2,
     image: {
-        imageUrl: '/images/banner/kv-28_10.webp',
-        description: 'Special promotion banner',
-        imageHint: 'e-scooter promotion'
+        imageUrl: '/banner/banner 2.jpg',
+        description: 'E-scooter banner 2',
+        imageHint: 'e-scooter'
     },
-    headline: '',
-    subheadline: '',
-    buttonText: '',
-    buttonLink: '',
   },
   {
     id: 3,
     image: {
-        imageUrl: '/images/banner/banner_2_d.webp',
-        description: 'Person riding an e-scooter in a city',
-        imageHint: 'e-scooter lifestyle'
+        imageUrl: '/banner/banner 3.jpg',
+        description: 'E-scooter banner 3',
+        imageHint: 'e-scooter'
     },
-    headline: '',
-    subheadline: '',
-    buttonText: '',
-    buttonLink: '',
+  },
+  {
+    id: 4,
+    image: {
+        imageUrl: '/banner/banner 4.jpg',
+        description: 'E-scooter banner 4',
+        imageHint: 'e-scooter'
+    },
+  },
+  {
+    id: 5,
+    image: {
+        imageUrl: '/banner/banner 5.jpg',
+        description: 'E-scooter banner 5',
+        imageHint: 'e-scooter'
+    },
+  },
+  {
+    id: 6,
+    image: {
+        imageUrl: '/banner/banner 6.jpg',
+        description: 'E-scooter banner 6',
+        imageHint: 'e-scooter'
+    },
   },
 ];
 
