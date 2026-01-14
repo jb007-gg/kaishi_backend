@@ -69,8 +69,8 @@
   }
 }
 
-/* Custom Tiptap Styles */
 @layer components {
+  /* Custom Tiptap Styles */
   .ProseMirror {
     @apply min-h-[400px];
   }
@@ -80,5 +80,20 @@
   }
   .ProseMirror h1, .ProseMirror h2, .ProseMirror h3 {
     @apply font-bold;
+  }
+
+  /* Custom Navigation Styles */
+  .navigation-menu-trigger-style {
+    @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors;
+    @apply hover:bg-accent hover:text-accent-foreground;
+    @apply focus:bg-accent focus:text-accent-foreground focus:outline-none;
+    @apply disabled:pointer-events-none disabled:opacity-50;
+    @apply data-[active]:bg-accent/50 data-[state=open]:bg-accent/50;
+    @apply px-4 py-2 h-10 w-max;
+    @apply bg-transparent; /* Ensure it's transparent by default */
+  }
+
+  .navigation-menu-trigger-style .lucide-chevron-down {
+     @apply relative top-[1px] ml-1 h-3 w-3 transition duration-200 group-data-[state=open]:rotate-180;
   }
 }
