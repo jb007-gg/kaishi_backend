@@ -39,7 +39,7 @@ export function LeadGenPopup() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="relative w-full max-w-md max-h-[90vh] overflow-hidden"
+            className="relative w-auto max-h-[90vh] rounded-lg overflow-hidden shadow-2xl"
           >
             <Button
               variant="ghost"
@@ -51,14 +51,13 @@ export function LeadGenPopup() {
               <span className="sr-only">Đóng</span>
             </Button>
             
-            <div className="relative aspect-[3/4] w-full">
-              <Image
-                  src="/banner/Popup.jpg"
-                  alt="Kaishi Promotion"
-                  fill
-                  className="object-cover rounded-lg"
-              />
-            </div>
+            <Image
+                src="/banner/Popup.jpg"
+                alt="Kaishi Promotion"
+                width={600}
+                height={800}
+                className="object-contain w-auto h-auto max-h-[90vh]"
+            />
           </motion.div>
         </div>
       )}
