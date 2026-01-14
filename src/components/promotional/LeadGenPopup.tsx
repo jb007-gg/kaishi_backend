@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -40,7 +39,7 @@ export function LeadGenPopup() {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="relative bg-white rounded-lg shadow-2xl w-full max-w-md max-h-[90vh] overflow-hidden"
+            className="relative w-full max-w-md max-h-[90vh] overflow-hidden"
           >
             <Button
               variant="ghost"
@@ -57,7 +56,7 @@ export function LeadGenPopup() {
                   src="/banner/Popup.jpg"
                   alt="Kaishi Promotion"
                   fill
-                  className="object-cover"
+                  className="object-cover rounded-lg"
               />
             </div>
           </motion.div>
