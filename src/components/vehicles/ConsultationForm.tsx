@@ -67,8 +67,6 @@ export function ConsultationForm() {
     },
   });
 
-  const { formState: { isValid } } = form;
-
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
@@ -339,11 +337,7 @@ export function ConsultationForm() {
                 />
                 <Button
                   type="submit"
-                  disabled={!isValid}
-                  className={cn(
-                    "w-full h-12 text-base font-bold uppercase text-white",
-                    isValid ? "bg-[#1A73E8] hover:bg-blue-700" : "bg-gray-400 cursor-not-allowed"
-                  )}
+                  className="w-full h-12 text-base font-bold uppercase text-white bg-[#1A73E8] hover:bg-blue-700"
                 >
                   Đăng ký
                 </Button>

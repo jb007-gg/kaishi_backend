@@ -1,6 +1,10 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,49 +23,67 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { scooters } from '@/lib/data';
 import { cn } from '@/lib/utils';
 import { useToast } from '@/hooks/use-toast';
-
-type Tab = 'cao-cap' | 'trung-cap' | 'pho-thong';
-
-const vehicleModels = {
-  'cao-cap': ['Zgoo', 'Vero X'],
-  'trung-cap': ['Feliz S', 'Klara S'],
-  'pho-thong': ['Motio', 'Evo Neo', 'Evo Grand'],
-};
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from '@/components/ui/form';
 
 export function LeadGenPopup() {
+  type Tab = 'cao-cap' | 'trung-cap' | 'pho-thong';
+
+  const vehicleModels = {
+    'cao-cap': ['Zgoo', 'Vero X'],
+    'trung-cap': ['Feliz S', 'Klara S'],
+    'pho-thong': ['Motio', 'Evo Neo', 'Evo Grand'],
+  };
+
+  const formSchema = z.object({
+    name: z.string().min(2, { message: "Họ và tên là bắt buộc." }),
+    phone: z.string().regex(/^[0-9]{10}$/, { message: "Số điện thoại không hợp lệ." }),
+    email: z.string().email({ message: "Địa chỉ email không hợp lệ." }).optional().or(z.literal('')),
+    province: z.string().optional(),
+    district: z.string().optional(),
+    purchaseTime: z.string().optional(),
+    productInterest: z.string().optional(),
+    terms: z.boolean().optional(),
+  });
+  
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>('pho-thong');
   const { toast } = useToast();
 
   useEffect(() => {
-    // Show popup on initial load
     const timer = setTimeout(() => {
       setIsOpen(true);
-    }, 1500); // Delay for a smoother experience
+    }, 1500);
 
     return () => clearTimeout(timer);
   }, []);
 
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: '',
+      phone: '',
+      email: '',
+    },
+  });
+
   const promoImage = scooters.find((s) => s.slug === 'feliz');
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    // Basic form validation check
-    const form = event.currentTarget;
-    if (form.checkValidity()) {
-        toast({
-            title: 'Đăng ký thành công!',
-            description: 'Cảm ơn bạn đã quan tâm. Chúng tôi sẽ liên hệ lại sớm.',
-        });
-        setIsOpen(false);
-    } else {
-        toast({
-            variant: 'destructive',
-            title: 'Lỗi',
-            description: 'Vui lòng điền đầy đủ các trường thông tin bắt buộc.',
-        });
-        form.reportValidity();
-    }
+  const handleSubmit = (values: z.infer<typeof formSchema>) => {
+    console.log(values);
+    toast({
+        title: 'Đăng ký thành công!',
+        description: 'Cảm ơn bạn đã quan tâm. Chúng tôi sẽ liên hệ lại sớm.',
+    });
+    setIsOpen(false);
+    form.reset();
   };
 
 
@@ -112,52 +134,121 @@ export function LeadGenPopup() {
                 </p>
               </div>
 
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <Input placeholder="Họ và tên *" required className="h-11" />
-                <Input type="tel" placeholder="Số điện thoại *" required className="h-11" pattern="[0-9]{10}" />
-                <Input type="email" placeholder="Email *" required className="h-11" />
-                
-                <div>
-                    <label className="text-sm font-medium text-muted-foreground">Lựa chọn địa điểm</label>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
-                        <Select required>
-                            <SelectTrigger className="h-11">
-                                <SelectValue placeholder="Tỉnh/Thành phố *" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="hanoi">Hà Nội</SelectItem>
-                                <SelectItem value="hcm">TP. Hồ Chí Minh</SelectItem>
-                                <SelectItem value="danang">Đà Nẵng</SelectItem>
-                            </SelectContent>
-                        </Select>
-                        <Select required>
-                            <SelectTrigger className="h-11">
-                                <SelectValue placeholder="Phường/Xã *" />
-                            </SelectTrigger>
-                            <SelectContent>
-                                <SelectItem value="d1">Quận 1</SelectItem>
-                                <SelectItem value="d2">Quận Ba Đình</SelectItem>
-                                <SelectItem value="d3">Quận Hải Châu</SelectItem>
-                            </SelectContent>
-                        </Select>
-                    </div>
-                </div>
+              <Form {...form}>
+                <form onSubmit={form.handleSubmit(handleSubmit)} className="space-y-4">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input placeholder="Họ và tên *" {...field} className="h-11" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input type="tel" placeholder="Số điện thoại *" {...field} className="h-11" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormControl>
+                          <Input type="email" placeholder="Email" {...field} className="h-11" />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                  
+                  <div>
+                      <label className="text-sm font-medium text-muted-foreground">Lựa chọn địa điểm</label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                          <FormField
+                            control={form.control}
+                            name="province"
+                            render={({ field }) => (
+                                <FormItem>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl>
+                                            <SelectTrigger className="h-11">
+                                                <SelectValue placeholder="Tỉnh/Thành phố" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            <SelectItem value="hanoi">Hà Nội</SelectItem>
+                                            <SelectItem value="hcm">TP. Hồ Chí Minh</SelectItem>
+                                            <SelectItem value="danang">Đà Nẵng</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                          />
+                          <FormField
+                            control={form.control}
+                            name="district"
+                            render={({ field }) => (
+                                <FormItem>
+                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl>
+                                            <SelectTrigger className="h-11">
+                                                <SelectValue placeholder="Phường/Xã" />
+                                            </SelectTrigger>
+                                        </FormControl>
+                                        <SelectContent>
+                                            <SelectItem value="d1">Quận 1</SelectItem>
+                                            <SelectItem value="d2">Quận Ba Đình</SelectItem>
+                                            <SelectItem value="d3">Quận Hải Châu</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                          />
+                      </div>
+                  </div>
 
-                <Select required>
-                    <SelectTrigger className="h-11">
-                        <SelectValue placeholder="Thời gian Quý khách dự kiến mua xe? *" />
-                    </SelectTrigger>
-                    <SelectContent>
-                        <SelectItem value="now">Trong vòng 1 tuần</SelectItem>
-                        <SelectItem value="month">Trong vòng 1 tháng</SelectItem>
-                        <SelectItem value="3-months">Trong vòng 3 tháng</SelectItem>
-                    </SelectContent>
-                </Select>
+                  <FormField
+                    control={form.control}
+                    name="purchaseTime"
+                    render={({ field }) => (
+                        <FormItem>
+                             <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                <FormControl>
+                                    <SelectTrigger className="h-11">
+                                        <SelectValue placeholder="Thời gian Quý khách dự kiến mua xe?" />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent>
+                                    <SelectItem value="now">Trong vòng 1 tuần</SelectItem>
+                                    <SelectItem value="month">Trong vòng 1 tháng</SelectItem>
+                                    <SelectItem value="3-months">Trong vòng 3 tháng</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                  />
+                  
 
-                <Button type="submit" size="lg" className="w-full h-12 mt-6">
-                  GỬI THÔNG TIN
-                </Button>
-              </form>
+                  <Button type="submit" size="lg" className="w-full h-12 mt-6">
+                    GỬI THÔNG TIN
+                  </Button>
+                </form>
+              </Form>
             </div>
 
             {/* Right Side: Image/Ad */}
@@ -184,29 +275,57 @@ export function LeadGenPopup() {
                 </div>
                 
                 <div className="flex-grow flex flex-col justify-end mt-6">
-                    <p className="font-semibold mb-3">Dòng xe quan tâm</p>
-                    <div className="flex border-b border-white/30 mb-4">
-                        <button onClick={() => setActiveTab('cao-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'cao-cap' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Cao cấp</button>
-                        <button onClick={() => setActiveTab('trung-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'trung-cap' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Trung cấp</button>
-                        <button onClick={() => setActiveTab('pho-thong')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'pho-thong' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Phổ thông</button>
-                    </div>
+                  <FormField
+                    control={form.control}
+                    name="productInterest"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="font-semibold mb-3 block">Dòng xe quan tâm</FormLabel>
+                        <div className="flex border-b border-white/30 mb-4">
+                            <button type="button" onClick={() => setActiveTab('cao-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'cao-cap' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Cao cấp</button>
+                            <button type="button" onClick={() => setActiveTab('trung-cap')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'trung-cap' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Trung cấp</button>
+                            <button type="button" onClick={() => setActiveTab('pho-thong')} className={cn('px-3 py-2 text-sm font-medium', activeTab === 'pho-thong' ? 'border-b-2 border-white' : 'opacity-70 hover:opacity-100')}>Phổ thông</button>
+                        </div>
+                        <FormControl>
+                          <RadioGroup
+                            onValueChange={field.onChange}
+                            defaultValue={vehicleModels[activeTab][0]}
+                            className="grid grid-cols-2 gap-x-4 gap-y-2"
+                          >
+                            {vehicleModels[activeTab].map(model => (
+                                <FormItem key={model} className="flex items-center">
+                                    <FormControl>
+                                      <RadioGroupItem value={model} id={`promo-${model}`} className="text-white border-white" />
+                                    </FormControl>
+                                    <Label htmlFor={`promo-${model}`} className="ml-2 text-sm cursor-pointer">{model}</Label>
+                                </FormItem>
+                            ))}
+                          </RadioGroup>
+                        </FormControl>
+                      </FormItem>
+                    )}
+                  />
 
-                    <RadioGroup defaultValue={vehicleModels[activeTab][0]} className="grid grid-cols-2 gap-x-4 gap-y-2">
-                        {vehicleModels[activeTab].map(model => (
-                            <div key={model} className="flex items-center">
-                                <RadioGroupItem value={model} id={model} className="text-white border-white" />
-                                <Label htmlFor={model} className="ml-2 text-sm cursor-pointer">{model}</Label>
-                            </div>
-                        ))}
-                    </RadioGroup>
-
-                    <div className="flex items-start space-x-2 mt-6">
-                        <Checkbox id="terms-promo" required className="border-white data-[state=checked]:bg-white data-[state=checked]:text-blue-600 mt-1" />
-                        <Label htmlFor="terms-promo" className="text-xs opacity-90 leading-relaxed">
-                            Tôi đồng ý cho phép Công ty TNHH Kaishi Việt Nhật xử lý dữ liệu cá nhân của tôi theo{' '}
-                            <a href="#" className="underline hover:opacity-100">Chính sách Bảo vệ Dữ liệu cá nhân.</a>
-                        </Label>
-                    </div>
+                    <FormField
+                      control={form.control}
+                      name="terms"
+                      render={({ field }) => (
+                        <FormItem className="flex items-start space-x-2 mt-6">
+                           <FormControl>
+                             <Checkbox
+                                checked={field.value}
+                                onCheckedChange={field.onChange}
+                                id="terms-promo"
+                                className="border-white data-[state=checked]:bg-white data-[state=checked]:text-blue-600 mt-1"
+                              />
+                           </FormControl>
+                          <Label htmlFor="terms-promo" className="text-xs opacity-90 leading-relaxed">
+                              Tôi đồng ý cho phép Công ty TNHH Kaishi Việt Nhật xử lý dữ liệu cá nhân của tôi theo{' '}
+                              <a href="#" className="underline hover:opacity-100">Chính sách Bảo vệ Dữ liệu cá nhân.</a>
+                          </Label>
+                        </FormItem>
+                      )}
+                    />
                 </div>
             </div>
           </motion.div>
