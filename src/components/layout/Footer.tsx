@@ -4,15 +4,7 @@ import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Phone, Mail, Send, Facebook, Youtube } from 'lucide-react';
-
-// A simple component for the Zalo icon as it's not in Lucide
-const ZaloIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" {...props}>
-        <path d="M16.5 20.505a2.5 2.5 0 0 1-2.482-2.99l.86-4.99H9.122l-1.04 4.97a2.5 2.5 0 0 1-2.48 3.02H3.5l3.86-18h3.28l-1.06 4.94h4.94l.86-4.94h3.28L18.5 20.505h-2z" />
-    </svg>
-);
-
+import { Phone, Mail } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -41,7 +33,7 @@ export function Footer() {
             <ul className="space-y-3 text-sm">
               <li><Link href="/about" className="hover:text-primary transition-colors">Giới thiệu</Link></li>
               <li><Link href="/e-scooters" className="hover:text-primary transition-colors">Xe máy điện</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">Tin tức</Link></li>
+              <li><Link href="/news" className="hover:text-primary transition-colors">Tin tức</Link></li>
               <li><Link href="#" className="hover:text-primary transition-colors">Showroom & Đại lý</Link></li>
               <li><Link href="#" className="hover:text-primary transition-colors">Điều khoản chính sách</Link></li>
             </ul>
@@ -53,33 +45,27 @@ export function Footer() {
             <ul className="space-y-4 text-sm">
               <li className="flex items-center gap-3">
                 <Phone className="h-5 w-5 text-primary" />
-                <a href="tel:0396112998" className="text-blue-600 text-lg font-bold hover:underline">0396 112 998</a>
+                <a href="tel:0964994991" className="text-blue-600 font-semibold hover:underline">0964.994.991</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-5 w-5 text-primary" />
+                <a href="tel:0868605998" className="text-blue-600 font-semibold hover:underline">0868.605.998</a>
+              </li>
+              <li className="flex items-center gap-3">
+                <Phone className="h-5 w-5 text-primary" />
+                <a href="tel:0976990266" className="text-blue-600 font-semibold hover:underline">0976.990.266</a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="h-5 w-5 text-primary" />
-                <a href="mailto:lienhe@kaishi.vn" className="hover:underline">lienhe@kaishi.vn</a>
+                <a href="mailto:kaishivietnhat@gmail.com" className="hover:underline">kaishivietnhat@gmail.com</a>
               </li>
             </ul>
           </div>
-          
-          
-
         </div>
 
         {/* Bottom Footer */}
         <div className="border-t border-gray-200 dark:border-gray-700 pt-8 flex flex-col sm:flex-row justify-between items-center gap-6">
-          <p className="text-xs text-center sm:text-left">&copy; {new Date().getFullYear()} Kaishi Viet Nhat. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-             <div className="flex space-x-5">
-              <Link href="#" aria-label="Facebook" className="hover:text-primary transition-colors"><Facebook size={22} /></Link>
-              <Link href="#" aria-label="YouTube" className="hover:text-primary transition-colors"><Youtube size={22} /></Link>
-              <Link href="#" aria-label="Zalo" className="hover:text-primary transition-colors"><ZaloIcon /></Link>
-            </div>
-            {/* Placeholder for the official seal */}
-            <div className="h-10 w-28 bg-gray-300 dark:bg-gray-600 rounded flex items-center justify-center text-xs text-gray-500 dark:text-gray-400">
-                Badge
-            </div>
-          </div>
+          <p className="text-xs text-center sm:text-left">&copy; 2026 Kaishi Viet Nhat. All rights reserved.</p>
         </div>
       </div>
     </footer>
