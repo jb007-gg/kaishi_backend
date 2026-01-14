@@ -45,12 +45,12 @@ export function NewsletterSignup() {
           </div>
         </form>
 
-        <p className="mt-6 text-xs text-gray-300 max-w-xl mx-auto">
+        <div className="mt-6 text-xs text-gray-300 max-w-xl mx-auto">
           Bằng cách đăng ký, Quý khách xác nhận đã đọc, hiểu và đồng ý với{' '}
           <a href="#" className="underline hover:text-white">
             Chính sách Quyền riêng tư của Kaishi Việt Nhật.
           </a>
-        </p>
+        </div>
       </div>
     </section>
   );
