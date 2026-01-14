@@ -42,15 +42,13 @@ const productInterest = {
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Họ và tên là bắt buộc.' }),
   phone: z.string().regex(/^[0-9]{10}$/, { message: 'Số điện thoại không hợp lệ.' }),
-  email: z.string().email({ message: 'Địa chỉ email không hợp lệ.' }),
-  province: z.string().nonempty({ message: 'Vui lòng chọn Tỉnh/Thành phố.' }),
-  district: z.string().nonempty({ message: 'Vui lòng chọn Quận/Huyện.' }),
-  productInterest: z.string({ required_error: 'Vui lòng chọn một dòng xe.' }),
-  purchaseTime: z.string({ required_error: 'Vui lòng chọn thời gian dự kiến.' }),
-  installment: z.string({ required_error: 'Vui lòng chọn nhu cầu trả góp.' }),
-  terms: z.boolean().refine((val) => val === true, {
-    message: 'Bạn phải đồng ý với điều khoản.',
-  }),
+  email: z.string().email({ message: 'Địa chỉ email không hợp lệ.' }).optional().or(z.literal('')),
+  province: z.string().optional(),
+  district: z.string().optional(),
+  productInterest: z.string().optional(),
+  purchaseTime: z.string().optional(),
+  installment: z.string().optional(),
+  terms: z.boolean().optional(),
 });
 
 
@@ -129,7 +127,7 @@ export function ConsultationForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormControl>
-                      <Input type="email" placeholder="Email *" {...field} className="h-12 bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 rounded-sm" />
+                      <Input type="email" placeholder="Email" {...field} className="h-12 bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 rounded-sm" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -151,7 +149,7 @@ export function ConsultationForm() {
                             <SelectTrigger className="h-12 bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 rounded-sm">
                               <div className="flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-gray-500" />
-                                <SelectValue placeholder="Tỉnh/Thành phố *" />
+                                <SelectValue placeholder="Tỉnh/Thành phố" />
                               </div>
                             </SelectTrigger>
                           </FormControl>
@@ -175,7 +173,7 @@ export function ConsultationForm() {
                             <SelectTrigger className="h-12 bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 rounded-sm">
                               <div className="flex items-center gap-2">
                                 <MapPin className="h-4 w-4 text-gray-500" />
-                                <SelectValue placeholder="Quận/Huyện *" />
+                                <SelectValue placeholder="Quận/Huyện" />
                               </div>
                             </SelectTrigger>
                            </FormControl>
@@ -276,7 +274,7 @@ export function ConsultationForm() {
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                       <FormControl>
                         <SelectTrigger className="h-12 bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 rounded-sm">
-                          <SelectValue placeholder="Thời gian Quý khách dự kiến mua xe? *" />
+                          <SelectValue placeholder="Thời gian Quý khách dự kiến mua xe?" />
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
@@ -298,7 +296,7 @@ export function ConsultationForm() {
                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                        <FormControl>
                         <SelectTrigger className="h-12 bg-white dark:bg-gray-900 border-gray-300 dark:border-gray-700 rounded-sm">
-                          <SelectValue placeholder="Quý khách có nhu cầu mua trả góp không? *" />
+                          <SelectValue placeholder="Quý khách có nhu cầu mua trả góp không?" />
                         </SelectTrigger>
                        </FormControl>
                       <SelectContent>
