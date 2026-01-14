@@ -75,28 +75,48 @@ export default function DownloadAssetsPage() {
     });
 
     assetUrls.forEach((url, index) => {
-      setTimeout(() => {
-        try {
-            const link = document.createElement('a');
-            link.href = url;
-            link.target = '_blank'; // Open in new tab as a fallback
-            
-            // Extract a clean filename from the URL
-            const urlPath = new URL(url).pathname;
-            const decodedPath = decodeURIComponent(urlPath);
-            const filename = decodedPath.substring(decodedPath.lastIndexOf('/') + 1);
+        setTimeout(async () => {
+            try {
+                // Fetch the image data as a blob
+                const response = await fetch(url);
+                if (!response.ok) {
+                    throw new Error(`Failed to fetch image: ${response.statusText}`);
+                }
+                const blob = await response.blob();
+                
+                // Create a temporary URL for the blob
+                const blobUrl = window.URL.createObjectURL(blob);
 
-            link.download = filename || `asset-${index + 1}`;
-            
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-        } catch (error) {
-            console.error(`Failed to download ${url}:`, error);
-            // If direct download fails, open in a new tab
-            window.open(url, '_blank');
-        }
-      }, index * 300); // Stagger downloads to avoid browser blocking
+                // Create a link element to trigger the download
+                const link = document.createElement('a');
+                link.href = blobUrl;
+                
+                // Clean up the URL to create a valid filename
+                const urlPath = new URL(url).pathname;
+                const decodedPath = decodeURIComponent(urlPath);
+                const filename = decodedPath.substring(decodedPath.lastIndexOf('/') + 1);
+
+                link.download = filename || `asset-${index + 1}`;
+                
+                // Trigger the download
+                document.body.appendChild(link);
+                link.click();
+                
+                // Clean up
+                document.body.removeChild(link);
+                window.URL.revokeObjectURL(blobUrl);
+
+            } catch (error) {
+                console.error(`Failed to download ${url}:`, error);
+                toast({
+                    variant: 'destructive',
+                    title: 'Tải xuống thất bại',
+                    description: `Không thể tải tệp từ ${url}. Có thể do lỗi CORS.`,
+                });
+                // Fallback to opening in a new tab if fetch fails
+                window.open(url, '_blank');
+            }
+        }, index * 300); // Stagger downloads to avoid browser blocking
     });
   }, [assetUrls]);
 

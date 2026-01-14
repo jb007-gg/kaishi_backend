@@ -1,3 +1,4 @@
+
 rules_version = '2';
 
 // Vui lòng xem tài liệu tại https://firebase.google.com/docs/storage/security
@@ -5,10 +6,17 @@ service firebase.storage {
   match /b/{bucket}/o {
 
     // Cho phép người dùng đã xác thực đọc và ghi vào thư mục 'news_images'.
-    // Điều này rất quan trọng cho trình soạn thảo tin tức để tải ảnh lên.
-    // Đối với môi trường production, bạn nên thắt chặt các quy tắc này hơn nữa,
-    // ví dụ: chỉ cho phép admin ghi hoặc xác thực kích thước/loại tệp.
     match /news_images/{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Cho phép người dùng đã xác thực đọc và ghi vào thư mục 'products'.
+    match /products/{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+
+    // Cho phép người dùng đã xác thực đọc và ghi vào thư mục 'certificates'.
+    match /certificates/{allPaths=**} {
       allow read, write: if request.auth != null;
     }
 
