@@ -13,6 +13,20 @@ const zgooSpecs: DetailedSpecs = {
   weight: '10 +/- 1 kg'
 };
 
+const gogoSSpecs: DetailedSpecs = {
+  ...zgooSpecs,
+  specColors: 'Xanh cửu long, Xanh rêu, Đỏ mận, Đen bóng, Trắng ngọc trai',
+  rangePerCharge: 'Khoảng 80 km',
+  maxSpeed: '45 km/h',
+};
+
+const fushikaS1Specs: DetailedSpecs = {
+  ...zgooSpecs,
+  specColors: 'Đen, Xám, Trắng, Đỏ, Xanh',
+  rangePerCharge: 'Khoảng 75 km',
+  maxSpeed: '42 km/h',
+};
+
 const felizSpecs: DetailedSpecs = {
   ...zgooSpecs,
   rangePerCharge: 'Khoảng 112 km',
@@ -33,128 +47,59 @@ const veroxSpecs: DetailedSpecs = {
 
 export const scooters: Scooter[] = [
   {
-    id: 'zgoo-1',
-    slug: 'zgoo',
+    id: 'daruma',
+    slug: 'daruma',
     name: 'DARUMA',
-    description: 'The Electron Zgoo is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience. Embrace the future of urban mobility with the Zgoo e-scooter.',
+    description: 'The DARUMA is your ideal companion for navigating the bustling city streets. With its smart design, impressive range, and agile performance, it transforms your daily commute into an enjoyable experience.',
     tags: ['E-Scooter', 'Urban', 'Commuter'],
-    showcaseImageId: 'e-scooter-zgoo',
-    coverImage: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-black.png',
-    images: [
-      {
-        id: 'e-scooter-zgoo-front',
-        url: '/images/product/zgoo.webp',
-        alt: 'Front view of Zgoo',
-        description: 'Hệ thống đèn Full LED và đèn pha projector.'
-      },
-      {
-        id: 'e-scooter-zgoo-side',
-        url: '/images/product/zgoo_side.webp',
-        alt: 'Side view of Zgoo',
-        description: 'Thiết kế hiện đại, phù hợp với mọi lứa tuổi.'
-      },
-      {
-        id: 'e-scooter-zgoo-rear',
-        url: '/images/product/zgoo_rear.webp',
-        alt: 'Rear view of Zgoo',
-        description: 'Phanh tái sinh giúp thu hồi năng lượng khi giảm ga.'
-      }
-    ],
+    coverImage: '/images/products/daruma.png',
+    galleryImages: ['/images/products/daruma.png'],
     highlights: {
       topSpeed: '39 km/h',
       range: '70 km',
       trunkCapacity: '14 lít',
     },
     colors: [
-      { name: 'Đen', hex: '#000000', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-black.png' },
-      { name: 'Xanh rêu', hex: '#556B2F', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-green.png' },
-      { name: 'Trắng ngọc trai', hex: '#F0EAD6', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-white.png' },
-      { name: 'Đỏ mận', hex: '#9B2D30', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-red.png' },
-      { name: 'Xám đá', hex: '#8C92AC', imageUrl: 'https://storage.googleapis.com/stey-public/studio-hosting-assets/scooter-grey.png' },
+      { name: 'Đen', hex: '#000000', imageUrl: '/images/products/daruma.png' },
+      { name: 'Trắng', hex: '#FFFFFF', imageUrl: '/images/products/daruma.png' },
     ],
     detailedSpecs: zgooSpecs,
   },
   {
-    id: 'feliz-1',
-    slug: 'feliz',
-    name: 'Feliz',
-    description: 'Elegance meets efficiency. The Feliz features a timeless design, extended range, and smart features for the discerning urban rider.',
+    id: 'gogo-s',
+    slug: 'gogo-s',
+    name: 'GOGO S',
+    description: 'Elegance meets efficiency. The GOGO S features a timeless design, extended range, and smart features for the discerning urban rider.',
     tags: ['E-Scooter', 'Style', 'Premium'],
-    showcaseImageId: 'e-scooter-feliz',
-    coverImage: '/images/product/feliz2025_d.webp',
-    images: [
-      {
-        id: 'e-scooter-feliz-front',
-        url: '/images/product/feliz2025_d.webp',
-        alt: 'Front view of Feliz',
-        description: 'Hệ thống đèn Full LED và đèn pha projector.'
-      },
-      {
-        id: 'e-scooter-feliz-side',
-        url: '/images/product/feliz2025_side.webp',
-        alt: 'Side view of Feliz',
-        description: 'Cốp xe dung tích lớn 22L, tối ưu sức chứa.'
-      },
-      {
-        id: 'e-scooter-feliz-rear',
-        url: '/images/product/feliz2025_rear.webp',
-        alt: 'Rear view of Feliz',
-        description: 'Phanh tái sinh giúp thu hồi năng lượng hiệu quả.'
-      }
-    ],
+    coverImage: '/images/products/gogo-s.png',
+    galleryImages: ['/images/products/gogo-s.png'],
     highlights: {
-      topSpeed: '60 km/h',
-      range: '112 km',
-      trunkCapacity: '22 lít',
+      topSpeed: '45 km/h',
+      range: '80 km',
+      trunkCapacity: '20 lít',
     },
     colors: [
-      { name: 'Pearl White', hex: '#FDFCF5' },
-      { name: 'Matte Black', hex: '#1C1C1C' },
-      { name: 'Sapphire Blue', hex: '#0F52BA' },
-      { name: 'Titanium Gray', hex: '#808080' },
+       { name: 'Xanh', hex: '#3B82F6', imageUrl: '/images/products/gogo-s.png' },
     ],
-    detailedSpecs: felizSpecs,
+    detailedSpecs: gogoSSpecs,
   },
   {
-    id: 'dragonfly-1',
-    slug: 'dragonfly',
-    name: 'DragonFly',
-    description: 'Unleash the power. The DragonFly is built for performance, with rapid acceleration and a sporty design that stands out from the crowd.',
+    id: 'fushika-s1',
+    slug: 'fushika-s1',
+    name: 'FUSHIKA S1',
+    description: 'Unleash the power. The FUSHIKA S1 is built for performance, with rapid acceleration and a sporty design that stands out from the crowd.',
     tags: ['E-Scooter', 'Performance', 'Sport'],
-    showcaseImageId: 'e-scooter-dragonfly',
-    coverImage: '/images/product/VfDrgnFly.webp',
-    images: [
-      {
-        id: 'e-scooter-dragonfly-front',
-        url: '/images/product/VfDrgnFly.webp',
-        alt: 'Front view of DragonFly',
-        description: 'Thiết kế thể thao, mạnh mẽ và cá tính.'
-      },
-      {
-        id: 'e-scooter-dragonfly-side',
-        url: '/images/product/VfDrgnFly_side.webp',
-        alt: 'Side view of DragonFly',
-        description: 'Động cơ mạnh mẽ cho khả năng tăng tốc vượt trội.'
-      },
-      {
-        id: 'e-scooter-dragonfly-rear',
-        url: '/images/product/VfDrgnFly_rear.webp',
-        alt: 'Rear view of DragonFly',
-        description: 'Hệ thống phanh an toàn, hiệu quả cao.'
-      }
-    ],
+    coverImage: '/images/products/fushika-s1.png',
+    galleryImages: ['/images/products/fushika-s1.png'],
     highlights: {
-      topSpeed: '75 km/h',
-      range: '90 km/1 lần sạc',
+      topSpeed: '42 km/h',
+      range: '75 km/1 lần sạc',
       trunkCapacity: '18 lít',
     },
     colors: [
-      { name: 'Viper Green', hex: '#56F505' },
-      { name: 'Gunmetal Gray', hex: '#53565A' },
-      { name: 'Electric Yellow', hex: '#FFD700' },
-      { name: 'Pure Black', hex: '#000000' },
+      { name: 'Đen', hex: '#000000', imageUrl: '/images/products/fushika-s1.png' },
     ],
-    detailedSpecs: dragonflySpecs,
+    detailedSpecs: fushikaS1Specs,
   },
     {
     id: 'verox-1',
@@ -162,7 +107,6 @@ export const scooters: Scooter[] = [
     name: 'Verox',
     description: 'The Verox model combines a sporty look with cutting edge technology for the ultimate ride.',
     tags: ['E-Scooter', 'Performance', 'Sport'],
-    showcaseImageId: 'e-scooter-verox',
     coverImage: '/images/product/verox_d.webp',
     images: [
       {
@@ -197,6 +141,40 @@ export const scooters: Scooter[] = [
     ],
     detailedSpecs: veroxSpecs,
   },
+   {
+    id: 'k-one-x',
+    slug: 'k-one-x',
+    name: 'K-ONE-X',
+    coverImage: '/images/products/k-one-x.png',
+  },
+  {
+    id: 'tennis',
+    slug: 'tennis',
+    name: 'TENNIS',
+    coverImage: '/images/products/tennis.png',
+  },
+  {
+    id: 'fushima',
+    slug: 'fushima',
+    name: 'FUSHIMA',
+    coverImage: '/images/products/fushima.png',
+  },
+  {
+    id: 'k-one',
+    slug: 'k-one',
+    name: 'K-ONE',
+    coverImage: '/images/products/k-one.png',
+  },
+  {
+    id: 's-one',
+    slug: 's-one',
+    name: 'S-ONE',
+    coverImage: '/images/products/s-one.png',
+  },
+   {
+    id: 's-five',
+    slug: 's-five',
+    name: 'S-FIVE',
+    coverImage: '/images/products/s-five.png',
+  },
 ];
-
-    
