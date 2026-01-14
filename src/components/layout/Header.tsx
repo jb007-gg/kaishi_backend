@@ -95,9 +95,6 @@ export function Header() {
 
   return (
     <>
-      <div className="bg-primary text-primary-foreground text-xs text-center py-1.5 px-4">
-        <span>Giao hàng miễn phí cho tất cả các đơn đặt hàng</span>
-      </div>
       <header
         className={cn(
           'sticky top-0 z-50 w-full',
@@ -147,8 +144,8 @@ export function Header() {
                   </NavigationMenuItem>
                 ) : (
                   <NavigationMenuItem key={link.label}>
-                    <NavigationMenuLink asChild className={navigationMenuTriggerStyle()}>
-                      <Link href={link.href!}>
+                    <NavigationMenuLink asChild>
+                      <Link href={link.href!} className={navigationMenuTriggerStyle()}>
                         {link.label}
                       </Link>
                     </NavigationMenuLink>
