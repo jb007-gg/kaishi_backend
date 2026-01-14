@@ -33,26 +33,26 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 
-export function LeadGenPopup() {
-  type Tab = 'cao-cap' | 'trung-cap' | 'pho-thong';
+type Tab = 'cao-cap' | 'trung-cap' | 'pho-thong';
 
-  const vehicleModels = {
+const vehicleModels = {
     'cao-cap': ['Zgoo', 'Vero X'],
     'trung-cap': ['Feliz S', 'Klara S'],
     'pho-thong': ['Motio', 'Evo Neo', 'Evo Grand'],
-  };
+};
 
-  const formSchema = z.object({
-    name: z.string().min(2, { message: "Họ và tên là bắt buộc." }),
-    phone: z.string().regex(/^[0-9]{10}$/, { message: "Số điện thoại không hợp lệ." }),
-    email: z.string().email({ message: "Địa chỉ email không hợp lệ." }).optional().or(z.literal('')),
-    province: z.string().optional(),
-    district: z.string().optional(),
-    purchaseTime: z.string().optional(),
-    productInterest: z.string().optional(),
-    terms: z.boolean().optional(),
-  });
-  
+const formSchema = z.object({
+  name: z.string().min(2, { message: "Họ và tên là bắt buộc." }),
+  phone: z.string().regex(/^[0-9]{10}$/, { message: "Số điện thoại không hợp lệ." }),
+  email: z.string().email({ message: "Địa chỉ email không hợp lệ." }).optional().or(z.literal('')),
+  province: z.string().optional(),
+  district: z.string().optional(),
+  purchaseTime: z.string().optional(),
+  productInterest: z.string().optional(),
+  terms: z.boolean().optional(),
+});
+
+export function LeadGenPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>('pho-thong');
   const { toast } = useToast();
