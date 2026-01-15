@@ -9,7 +9,6 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
-import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ShieldCheck, Droplets, Gem, Settings2 } from 'lucide-react';
@@ -246,13 +245,7 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
 
 
 export function ScooterDetailView({ productId }: { productId: string }) {
-  const firestore = useFirestore();
-  const productRef = useMemoFirebase(
-    () => (firestore && productId ? doc(firestore, 'products', productId) : null),
-    [firestore, productId]
-  );
-  
-  const { data: scooter, isLoading, error } = useDoc<Scooter>(productRef);
+  const scooter = useMemo(() => scooters.find(s => s.slug === productId), [productId]);
 
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -264,9 +257,9 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         setSelectedColor(initialColor);
       }
       
-      if (!selectedImage) {
-        const firstGalleryImage = scooter.galleryImages?.[0] ?? scooter.coverImage;
-        setSelectedImage(firstGalleryImage ?? null);
+      const firstGalleryImage = scooter.galleryImages?.[0];
+      if (firstGalleryImage && !selectedImage) {
+        setSelectedImage(firstGalleryImage);
       }
     }
   }, [scooter, selectedColor, selectedImage]);
@@ -275,23 +268,20 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     if (!scooter) return [];
     const imageSet = new Set<string>();
     (scooter.galleryImages || []).forEach(img => imageSet.add(img));
+    (scooter.colors || []).forEach(color => {
+      if (color.imageUrl) imageSet.add(color.imageUrl)
+    });
     return Array.from(imageSet);
   }, [scooter]);
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
-    if(color.imageUrl && gallery.includes(color.imageUrl)) {
+    if(color.imageUrl) {
         setSelectedImage(color.imageUrl);
+    } else if (scooter?.galleryImages?.[0]) {
+        setSelectedImage(scooter.galleryImages[0]);
     }
   };
-
-  if (isLoading) {
-    return <DetailPageLoading />;
-  }
-  
-  if (error) {
-      return <div className="text-center py-20">Lỗi khi tải dữ liệu sản phẩm. Vui lòng thử lại.</div>;
-  }
 
   if (!scooter) {
     return notFound();
@@ -415,9 +405,6 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         
         <ConsultationForm scooters={scooters} />
 
-        <div className="bg-white dark:bg-black">
-            <BestSellerSection />
-        </div>
     </div>
   );
 }
