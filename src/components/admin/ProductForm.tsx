@@ -180,19 +180,19 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     },
   });
   
+  // State for gallery and certificate images to ensure UI updates
+  const [galleryImages, setGalleryImages] = useState<string[]>(form.getValues('galleryImages'));
+  const [certificateImages, setCertificateImages] = useState<string[]>(form.getValues('certificateImages'));
+
+  useEffect(() => {
+    setGalleryImages(form.getValues('galleryImages'));
+    setCertificateImages(form.getValues('certificateImages'));
+  }, [form]);
+
+
   const { fields: colorFields, append: appendColor, remove: removeColor } = useFieldArray({
     control: form.control,
     name: "colors"
-  });
-  
-  const { fields: galleryFields, append: appendGallery, remove: removeGallery } = useFieldArray({
-    control: form.control,
-    name: "galleryImages"
-  });
-  
-  const { fields: certificateFields, append: appendCertificate, remove: removeCertificate } = useFieldArray({
-    control: form.control,
-    name: "certificateImages"
   });
 
   const { fields: featureFields } = useFieldArray({
@@ -301,7 +301,9 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const file = e.target.files?.[0];
     if (!file) return;
     await handleFileUpload(file, 'gallery', (url) => {
-        appendGallery(url);
+      const newImages = [...galleryImages, url];
+      setGalleryImages(newImages);
+      form.setValue('galleryImages', newImages, { shouldDirty: true });
     });
     if (galleryImageInputRef.current) galleryImageInputRef.current.value = '';
   };
@@ -309,14 +311,28 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const handleCertificateImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (certificateFields.length >= 2) {
+    if (certificateImages.length >= 2) {
       toast({ variant: 'destructive', title: 'Đã đạt giới hạn', description: 'Bạn chỉ có thể tải lên tối đa 2 ảnh chứng chỉ.' });
       return;
     }
     await handleFileUpload(file, 'certificates', (url) => {
-        appendCertificate(url);
+      const newImages = [...certificateImages, url];
+      setCertificateImages(newImages);
+      form.setValue('certificateImages', newImages, { shouldDirty: true });
     });
     if (certificateImageInputRef.current) certificateImageInputRef.current.value = '';
+  };
+
+  const removeGalleryImage = (index: number) => {
+    const newImages = galleryImages.filter((_, i) => i !== index);
+    setGalleryImages(newImages);
+    form.setValue('galleryImages', newImages, { shouldDirty: true });
+  };
+
+  const removeCertificateImage = (index: number) => {
+    const newImages = certificateImages.filter((_, i) => i !== index);
+    setCertificateImages(newImages);
+    form.setValue('certificateImages', newImages, { shouldDirty: true });
   };
 
   const handleColorImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -584,10 +600,10 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                             <Upload className="mr-2 h-4 w-4" /> Tải ảnh
                         </Button>
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
-                            {galleryFields.map((field, index) => (
-                                <div key={field.id} className="relative aspect-square">
-                                    {field.value && <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
-                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
+                            {galleryImages.map((url, index) => (
+                                <div key={url} className="relative aspect-square">
+                                    <Image src={url} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGalleryImage(index)}>
                                         <X className="h-4 w-4" />
                                     </Button>
                                 </div>
@@ -601,14 +617,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <CardDescription>Tải lên các ảnh chứng nhận, kiểm định chất lượng cho sản phẩm. (Tối đa 2 ảnh)</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <Button type="button" variant="outline" className="w-full" onClick={() => certificateImageInputRef.current?.click()} disabled={certificateFields.length >= 2}>
+                        <Button type="button" variant="outline" className="w-full" onClick={() => certificateImageInputRef.current?.click()} disabled={certificateImages.length >= 2}>
                             <Upload className="mr-2 h-4 w-4" /> Tải ảnh
                         </Button>
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
-                            {certificateFields.map((field, index) => (
-                                <div key={field.id} className="relative aspect-square">
-                                    <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
-                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
+                            {certificateImages.map((url, index) => (
+                                <div key={url} className="relative aspect-square">
+                                    <Image src={url} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificateImage(index)}>
                                         <X className="h-4 w-4" />
                                     </Button>
                                 </div>
