@@ -202,123 +202,139 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       form.setValue('slug', slugify(title), { shouldValidate: true });
     }
   };
+
+  const uploadFile = (
+    file: File,
+    path: string,
+    onProgress: (id: string, progress: number) => void
+  ): Promise<{ url: string; fileId: string }> => {
+    return new Promise((resolve, reject) => {
+      const { storage } = initializeFirebase();
+      const fileId = `${uuidv4()}-${file.name}`;
+      const fullPath = `${path}/${fileId}`;
+      const fileRef = storageRef(storage, fullPath);
+      const uploadTask = uploadBytesResumable(fileRef, file);
   
-const uploadFile = (file: File, path: string): Promise<string> => {
-  return new Promise((resolve, reject) => {
-    const { storage } = initializeFirebase();
-    const fileId = `${uuidv4()}-${file.name}`;
-    const fullPath = `${path}/${fileId}`;
-    const fileRef = storageRef(storage, fullPath);
-    const uploadTask = uploadBytesResumable(fileRef, file);
-
-    const cleanup = () => {
-      setUploadProgress(prev => {
-        const newProgress = { ...prev };
-        delete newProgress[fileId];
-        return newProgress;
-      });
-    };
-
-    uploadTask.on('state_changed',
-      (snapshot) => {
-        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-        setUploadProgress(prev => ({ ...prev, [fileId]: progress }));
-      },
-      (error) => {
-        console.error("Upload failed:", error);
-        cleanup();
-        reject(error);
-      },
-      async () => {
-        try {
-          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-          resolve(downloadURL);
-        } catch (error) {
-          console.error("Failed to get download URL:", error);
+      uploadTask.on(
+        'state_changed',
+        (snapshot) => {
+          const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+          onProgress(fileId, progress);
+        },
+        (error) => {
+          console.error('Upload failed:', error);
+          onProgress(fileId, -1); // Indicate error
           reject(error);
-        } finally {
-          cleanup();
+        },
+        async () => {
+          try {
+            const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+            resolve({ url: downloadURL, fileId });
+          } catch (error) {
+            console.error('Failed to get download URL:', error);
+            onProgress(fileId, -1); // Indicate error
+            reject(error);
+          }
         }
+      );
+    });
+  };
+  
+  const handleFileUpload = async (
+    file: File,
+    path: string,
+    onSuccess: (url: string) => void
+  ) => {
+    const slug = productId || form.getValues('slug');
+    if (!slug) {
+      toast({
+        variant: 'destructive',
+        title: 'Lỗi',
+        description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.',
+      });
+      return;
+    }
+  
+    let fileId: string | null = null;
+  
+    const onProgress = (id: string, progress: number) => {
+      fileId = id;
+      if (progress < 0) { // Error case
+        setUploadProgress((prev) => {
+          const newProgress = { ...prev };
+          delete newProgress[id];
+          return newProgress;
+        });
+      } else {
+        setUploadProgress((prev) => ({ ...prev, [id]: progress }));
       }
-    );
-  });
-};
+    };
+  
+    try {
+      const result = await uploadFile(file, `${path}/${slug}`, onProgress);
+      onSuccess(result.url);
+      toast({
+        title: 'Thành công',
+        description: 'Ảnh đã được tải lên.',
+      });
+    } catch (error) {
+      toast({
+        variant: 'destructive',
+        title: 'Tải lên thất bại',
+        description: 'Không thể tải ảnh lên.',
+      });
+    } finally {
+      // Cleanup progress bar after success or failure
+      if (fileId) {
+        setUploadProgress((prev) => {
+          const newProgress = { ...prev };
+          delete newProgress[fileId!];
+          return newProgress;
+        });
+      }
+    }
+  };
 
   const handleCoverImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    const slug = productId || form.getValues('slug');
-    if (!slug) {
-        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
-        return;
-    }
-
-    try {
-      const url = await uploadFile(file, `products/${slug}`);
-      form.setValue('coverImage', url, { shouldDirty: true });
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải lên ảnh bìa.' });
-    }
+    await handleFileUpload(file, 'products', (url) => {
+        form.setValue('coverImage', url, { shouldDirty: true });
+    });
   };
   
   const handleGalleryImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    const slug = productId || form.getValues('slug');
-    if (!slug) {
-        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
-        return;
-    }
-
-    try {
-        const url = await uploadFile(file, `products/${slug}/gallery`);
+    await handleFileUpload(file, 'products', (url) => {
         appendGallery(url);
-    } catch (error) {
-        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải ảnh lên.' });
-    }
+    });
   };
   
   const handleCertificateImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-
-    const currentImages = form.getValues('certificateImages');
-    if (currentImages.length >= 2) {
+    if (certificateFields.length >= 2) {
       toast({ variant: 'destructive', title: 'Đã đạt giới hạn', description: 'Bạn chỉ có thể tải lên tối đa 2 ảnh chứng chỉ.' });
       return;
     }
-    
-    try {
-        const url = await uploadFile(file, 'certificates');
+    await handleFileUpload(file, 'certificates', (url) => {
         appendCertificate(url);
-    } catch (error) {
-        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải ảnh chứng chỉ lên.' });
-    }
+    });
   };
 
   const handleColorImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file || selectedColorIndex === null) return;
     
-    const slug = productId || form.getValues('slug');
-    if (!slug) {
-      toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
-      return;
-    }
+    await handleFileUpload(file, 'products', (url) => {
+        const current_color = colorFields[selectedColorIndex];
+        updateColor(selectedColorIndex, { ...current_color, imageUrl: url });
+    });
 
-    try {
-      const url = await uploadFile(file, `products/${slug}/colors`);
-      const current_color = colorFields[selectedColorIndex];
-      updateColor(selectedColorIndex, { ...current_color, imageUrl: url });
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải lên ảnh màu.' });
-    } finally {
-      setSelectedColorIndex(null);
-      if (colorImageInputRef.current) {
+    setSelectedColorIndex(null);
+    if (colorImageInputRef.current) {
         colorImageInputRef.current.value = '';
-      }
     }
   };
 
@@ -331,22 +347,13 @@ const uploadFile = (file: File, path: string): Promise<string> => {
     const file = e.target.files?.[0];
     if (!file || selectedFeatureIndex === null) return;
     
-    const slug = productId || form.getValues('slug');
-    if (!slug) {
-      toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
-      return;
-    }
+    await handleFileUpload(file, 'products', (url) => {
+        form.setValue(`productFeatures.${selectedFeatureIndex}.imageUrl`, url, { shouldDirty: true });
+    });
 
-    try {
-      const url = await uploadFile(file, `products/${slug}/features`);
-      form.setValue(`productFeatures.${selectedFeatureIndex}.imageUrl`, url, { shouldDirty: true });
-    } catch (error) {
-      toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải lên ảnh tính năng.' });
-    } finally {
-      setSelectedFeatureIndex(null);
-      if (featureImageInputRef.current) {
+    setSelectedFeatureIndex(null);
+    if (featureImageInputRef.current) {
         featureImageInputRef.current.value = '';
-      }
     }
   };
 
@@ -693,4 +700,3 @@ const uploadFile = (file: File, path: string): Promise<string> => {
     </Form>
   );
 }
-
