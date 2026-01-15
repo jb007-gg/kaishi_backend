@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
@@ -67,6 +68,12 @@ const colorSchema = z.object({
   imageUrl: z.string().optional(),
 });
 
+const featureSchema = z.object({
+  title: z.string().optional(),
+  description: z.string().optional(),
+  imageUrl: z.string().optional(),
+});
+
 
 const formSchema = z.object({
   name: z.string().min(2, 'Tên sản phẩm là bắt buộc.'),
@@ -76,6 +83,7 @@ const formSchema = z.object({
   galleryImages: z.array(z.string()).default([]),
   certificateImages: z.array(z.string()).default([]),
   colors: z.array(colorSchema).default([]),
+  productFeatures: z.array(featureSchema).default(Array(4).fill({ title: '', description: '', imageUrl: '' })),
   description: z.string().optional(),
   highlights: z.object({
     maxSpeed: z.string().optional(),
@@ -120,8 +128,12 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const [isSaving, setIsSaving] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
   const colorImageInputRef = useRef<HTMLInputElement>(null);
+  const featureImageInputRef = useRef<HTMLInputElement>(null);
   const [selectedColorIndex, setSelectedColorIndex] = useState<number | null>(null);
+  const [selectedFeatureIndex, setSelectedFeatureIndex] = useState<number | null>(null);
   
+  const defaultFeatures = Array(4).fill({ title: '', description: '', imageUrl: '' });
+
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: initialData ? {
@@ -130,6 +142,9 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         highlights: initialData.highlights ?? {},
         detailedSpecs: initialData.detailedSpecs ?? {},
         colors: initialData.colors ?? [],
+        productFeatures: initialData.productFeatures && initialData.productFeatures.length === 4 
+            ? initialData.productFeatures 
+            : defaultFeatures,
     } : {
       name: '',
       slug: '',
@@ -138,6 +153,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       galleryImages: [],
       certificateImages: [],
       colors: [],
+      productFeatures: defaultFeatures,
       description: '',
       highlights: {
         maxSpeed: '',
@@ -172,6 +188,11 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const { fields: certificateFields, append: appendCertificate, remove: removeCertificate } = useFieldArray({
     control: form.control,
     name: "certificateImages"
+  });
+
+  const { fields: featureFields } = useFieldArray({
+    control: form.control,
+    name: "productFeatures"
   });
 
 
@@ -218,8 +239,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    const slug = productId || slugify(form.getValues('name'));
-    if (!slug && !productId) {
+    const slug = productId || form.getValues('slug');
+    if (!slug) {
         toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
         return;
     }
@@ -236,8 +257,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    const slug = productId || slugify(form.getValues('name'));
-    if (!slug && !productId) {
+    const slug = productId || form.getValues('slug');
+    if (!slug) {
         toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
         return;
     }
@@ -247,7 +268,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
             files.map(file => uploadFile(file, `products/${slug}/gallery`))
         );
         urls.forEach(url => appendGallery(url));
-    } catch (error) {
+    } catch (error) => {
         toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Một hoặc nhiều ảnh đã không tải lên được.' });
     }
   };
@@ -256,12 +277,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
     
-    const slug = productId || slugify(form.getValues('name'));
-    if (!slug && !productId) {
-        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
-        return;
-    }
-
     try {
         const urls = await Promise.all(
             files.map(file => uploadFile(file, 'certificates'))
@@ -276,8 +291,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const file = e.target.files?.[0];
     if (!file || selectedColorIndex === null) return;
     
-    const slug = productId || slugify(form.getValues('name'));
-    if (!slug && !productId) {
+    const slug = productId || form.getValues('slug');
+    if (!slug) {
       toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
       return;
     }
@@ -300,6 +315,35 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     setSelectedColorIndex(index);
     colorImageInputRef.current?.click();
   };
+
+  const handleFeatureImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || selectedFeatureIndex === null) return;
+    
+    const slug = productId || form.getValues('slug');
+    if (!slug) {
+      toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
+      return;
+    }
+
+    try {
+      const url = await uploadFile(file, `products/${slug}/features`);
+      form.setValue(`productFeatures.${selectedFeatureIndex}.imageUrl`, url, { shouldDirty: true });
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải lên ảnh tính năng.' });
+    } finally {
+      setSelectedFeatureIndex(null);
+      if (featureImageInputRef.current) {
+        featureImageInputRef.current.value = '';
+      }
+    }
+  };
+
+  const triggerFeatureImageUpload = (index: number) => {
+    setSelectedFeatureIndex(index);
+    featureImageInputRef.current?.click();
+  };
+
 
   async function onSubmit(data: ProductFormValues) {
     setIsSaving(true);
@@ -341,6 +385,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <input type="file" ref={colorImageInputRef} onChange={handleColorImageUpload} className="hidden" accept="image/*" />
+        <input type="file" ref={featureImageInputRef} onChange={handleFeatureImageUpload} className="hidden" accept="image/*" />
         <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold">
                 {initialData ? 'Chỉnh sửa Sản phẩm' : 'Tạo Sản phẩm mới'}
@@ -357,9 +402,10 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         </div>
 
         <Tabs defaultValue="info" className="w-full">
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="info">Thông tin Sản phẩm</TabsTrigger>
             <TabsTrigger value="media">Quản lý Ảnh</TabsTrigger>
+            <TabsTrigger value="features">Quản lý Tính năng</TabsTrigger>
           </TabsList>
           
           <TabsContent value="info" className="mt-6">
@@ -567,10 +613,68 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 )}
             </div>
           </TabsContent>
+          <TabsContent value="features" className="mt-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {featureFields.map((field, index) => (
+                <Card key={field.id}>
+                    <CardHeader>
+                        <CardTitle>Tính năng {index + 1}</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <FormField
+                            control={form.control}
+                            name={`productFeatures.${index}.imageUrl`}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Ảnh tính năng</FormLabel>
+                                    <FormControl>
+                                        <div 
+                                            onClick={() => triggerFeatureImageUpload(index)}
+                                            className="w-full aspect-video border-2 border-dashed rounded-md flex items-center justify-center text-muted-foreground hover:bg-muted/50 transition-colors cursor-pointer relative"
+                                        >
+                                            {field.value ? (
+                                                <Image src={field.value} alt={`Feature ${index+1}`} fill className="object-cover rounded-md" />
+                                            ) : (
+                                                <div className="flex flex-col items-center">
+                                                    <Upload className="h-8 w-8 mb-2" />
+                                                    <span>Tải ảnh lên</span>
+                                                </div>
+                                            )}
+                                        </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                        <FormField
+                            control={form.control}
+                            name={`productFeatures.${index}.title`}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Tiêu đề</FormLabel>
+                                    <FormControl><Input placeholder="VD: Cốp siêu rộng" {...field} value={field.value ?? ''} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                         <FormField
+                            control={form.control}
+                            name={`productFeatures.${index}.description`}
+                            render={({ field }) => (
+                                <FormItem>
+                                    <FormLabel>Mô tả</FormLabel>
+                                    <FormControl><Textarea placeholder="Mô tả ngắn gọn" {...field} value={field.value ?? ''} /></FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+                    </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
         </Tabs>
       </form>
     </Form>
   );
 }
-
-    

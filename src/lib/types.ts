@@ -1,4 +1,5 @@
 
+
 export type Vehicle = {
   id: string;
   slug: string;
@@ -37,6 +38,12 @@ export type ScooterColor = {
   imageUrl?: string;
 };
 
+export type ProductFeature = {
+  title: string;
+  description: string;
+  imageUrl: string;
+};
+
 export type Scooter = {
   id: string;
   slug: string;
@@ -54,6 +61,7 @@ export type Scooter = {
   };
   colors?: ScooterColor[];
   detailedSpecs?: DetailedSpecs;
+  productFeatures?: ProductFeature[];
 };
 
 export interface NewsArticle {

@@ -4,7 +4,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { notFound, useParams } from 'next/navigation';
-import type { Scooter, DetailedSpecs, ScooterColor } from '@/lib/types';
+import type { Scooter, DetailedSpecs, ScooterColor, ProductFeature } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
@@ -53,57 +53,44 @@ const FeatureItem = ({
 );
 
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
-    const features = [
-        {
-            imageSrc: "https://picsum.photos/seed/scooter-trunk/400/400",
-            title: "Cốp siêu rộng",
-            align: 'right'
-        },
-        {
-            imageSrc: "https://picsum.photos/seed/scooter-motor/400/400",
-            title: "Động cơ mạnh mẽ",
-            align: 'right'
-        },
-        {
-            imageSrc: "https://picsum.photos/seed/disc-brake/400/400",
-            title: "Phanh đĩa chống trượt",
-            align: 'left'
-        },
-        {
-            imageSrc: "https://picsum.photos/seed/led-display/400/400",
-            title: "Đồng hồ LED",
-            align: 'left'
-        },
-    ];
+  if (!scooter.productFeatures || scooter.productFeatures.length < 4) {
+    return null;
+  }
+  
+  // Assuming the order is fixed: 0, 1 for left; 2, 3 for right.
+  const leftFeatures = scooter.productFeatures.slice(0, 2);
+  const rightFeatures = scooter.productFeatures.slice(2, 4);
 
-    return (
-        <section className="py-20 bg-gray-50 dark:bg-black">
-            <div className="container mx-auto px-4">
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                    <div className="space-y-10 flex flex-col items-center sm:items-start">
-                        <FeatureItem {...features[0]} />
-                        <FeatureItem {...features[1]} />
-                    </div>
-                    
-                    <div className="relative aspect-square max-w-md mx-auto lg:max-w-none order-first lg:order-none">
-                         {scooter.coverImage && (
-                            <Image
-                                src={scooter.coverImage}
-                                alt={scooter.name}
-                                fill
-                                className="object-contain"
-                            />
-                        )}
-                    </div>
-                    
-                    <div className="space-y-10 flex flex-col items-center sm:items-end">
-                        <FeatureItem {...features[2]} />
-                        <FeatureItem {...features[3]} />
-                    </div>
-                </div>
-            </div>
-        </section>
-    );
+  return (
+    <section className="py-20 bg-gray-50 dark:bg-black">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+          <div className="space-y-10 flex flex-col items-center sm:items-start">
+            {leftFeatures.map((feature, index) => (
+              feature.imageUrl && <FeatureItem key={index} imageSrc={feature.imageUrl} title={feature.title} align="left" />
+            ))}
+          </div>
+          
+          <div className="relative aspect-square max-w-md mx-auto lg:max-w-none order-first lg:order-none">
+            {scooter.coverImage && (
+              <Image
+                src={scooter.coverImage}
+                alt={scooter.name}
+                fill
+                className="object-contain"
+              />
+            )}
+          </div>
+          
+          <div className="space-y-10 flex flex-col items-center sm:items-end">
+             {rightFeatures.map((feature, index) => (
+              feature.imageUrl && <FeatureItem key={index} imageSrc={feature.imageUrl} title={feature.title} align="right" />
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 };
 
 const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
@@ -267,7 +254,13 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
 
 
 export function ScooterDetailView({ productId }: { productId: string }) {
-  const scooter = useMemo(() => scooters.find(s => s.slug === productId), [productId]);
+  const firestore = useFirestore();
+  const productRef = useMemoFirebase(
+    () => (firestore ? doc(firestore, 'products', productId) : null),
+    [firestore, productId]
+  );
+  
+  const { data: scooter, isLoading } = useDoc<Scooter>(productRef);
 
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -279,7 +272,6 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         setSelectedColor(initialColor);
       }
       
-      // Prioritize color-specific image, fallback to cover image, then first gallery image.
       const imageToShow = initialColor?.imageUrl || scooter.coverImage || scooter.galleryImages?.[0];
       if (imageToShow && !selectedImage) {
           setSelectedImage(imageToShow);
@@ -296,6 +288,10 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         setSelectedImage(scooter.coverImage);
     }
   };
+
+  if (isLoading) {
+      return <DetailPageLoading />;
+  }
 
   if (!scooter) {
     return notFound();
