@@ -112,40 +112,6 @@ const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
   );
 };
 
-const ProductGallerySection = ({ images }: { images?: string[] }) => {
-  if (!images || images.length === 0) {
-    return null;
-  }
-
-  return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="mb-10 text-center">
-          <h2 className="text-xl font-bold uppercase text-foreground inline-block relative">
-            HÌNH ẢNH CHI TIẾT
-            <div className="mt-2 w-1/2 h-1 bg-primary mx-auto"></div>
-          </h2>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {images.map((image, index) => (
-            <div key={index} className="w-full">
-                <div className="bg-white p-4 rounded-lg shadow-md aspect-video">
-                    <Image
-                        src={image}
-                        alt={`Gallery image ${index + 1}`}
-                        width={800}
-                        height={450}
-                        className="object-contain w-full h-full"
-                    />
-                </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
 const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
   const allSpecs = useMemo(() => {
       if (!specs) return [];
@@ -470,8 +436,6 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
       </div>
         
         <ProductFeaturesSection scooter={scooter} />
-
-        <ProductGallerySection images={scooter.galleryImages} />
 
         <ProductSpecsSection specs={scooter.detailedSpecs} />
         
