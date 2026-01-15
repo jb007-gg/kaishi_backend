@@ -1,3 +1,4 @@
+
 'use client';
 
 import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike, PauseCircle, Bolt } from 'lucide-react';
@@ -59,17 +60,17 @@ const chargerTypes = [
   {
     title: 'SẠC 60V - 20AH',
     models: 'FushikaS1, GOGO S, DARUMA, KS450 S, GOGOLOKS 1',
-    imageUrl: 'https://picsum.photos/seed/charger-60v/400/400',
+    imageUrl: '/images/hdsd/Picture7.jpg',
   },
   {
     title: 'SẠC 48V - 12AH',
     models: 'K1, B133',
-    imageUrl: 'https://picsum.photos/seed/charger-48v-12ah/400/400',
+    imageUrl: '/images/hdsd/Picture8.jpg',
   },
   {
     title: 'SẠC 48V - 20AH',
     models: 'S2, K1, XMAN II',
-    imageUrl: 'https://picsum.photos/seed/charger-48v-20ah/400/400',
+    imageUrl: '/images/hdsd/Picture9.jpg',
   },
 ];
 
@@ -106,7 +107,7 @@ export default function UserManualsPage() {
 
                 <SubSection title="2. Bộ khóa điều khiển điện tử.">
                     <div className="relative w-full max-w-sm h-64 mx-auto my-4 bg-muted rounded-lg flex items-center justify-center">
-                       <Image src="https://picsum.photos/seed/remote/400/250" layout="fill" objectFit="contain" alt="Remote control" className="p-4" data-ai-hint="scooter remote" />
+                       <Image src="/images/hdsd/Picture3.jpg" layout="fill" objectFit="contain" alt="Remote control" className="p-4" data-ai-hint="scooter remote" />
                     </div>
                 </SubSection>
                 
@@ -160,12 +161,9 @@ export default function UserManualsPage() {
                     <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-200">Hướng Dẫn Sạc Điện An Toàn</h2>
                     <p className="mt-2 text-muted-foreground">Thực hiện đúng cách để bảo vệ ắc quy và phòng chống rủi ro.</p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-0.5 rounded-xl overflow-hidden shadow-lg max-w-2xl mx-auto mb-10">
-                    <div className="relative aspect-square">
+                <div className="relative w-full max-w-lg mx-auto rounded-xl overflow-hidden shadow-lg mb-10">
+                    <div className="relative aspect-[4/3]">
                         <Image src="/images/hdsd/Picture6.jpg" layout="fill" objectFit="cover" alt="Charging scooter" data-ai-hint="scooter charging" />
-                    </div>
-                    <div className="relative aspect-square">
-                         <Image src="https://picsum.photos/seed/charging-port/600/600" layout="fill" objectFit="cover" alt="Charging port" data-ai-hint="charging port" />
                     </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
