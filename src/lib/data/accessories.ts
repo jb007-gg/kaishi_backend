@@ -11,181 +11,181 @@ export const ALL_ACCESSORIES: Accessory[] = [
     {
         id: 'bonhuadauxes2',
         name: 'Bộ nhựa đầu xe S2',
-        imageUrl: '/images/pk/bonhuadauxes2.webp',
+        imageUrl: '/images/pk/bonhuadauxes2.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'boopdauvespadentron',
         name: 'Bộ ốp đầu Vespa đèn tròn',
-        imageUrl: '/images/pk/boopdauvespadentron.webp',
+        imageUrl: '/images/pk/boopdauvespadentron.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'boopdauvespadenvuong',
         name: 'Bộ ốp đầu Vespa đèn vuông',
-        imageUrl: '/images/pk/boopdauvespadenvuong.webp',
+        imageUrl: '/images/pk/boopdauvespadenvuong.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'chanbunsauxem',
         name: 'Chắn bùn sau X-Men',
-        imageUrl: '/images/pk/chanbunsauxem.webp',
+        imageUrl: '/images/pk/chanbunsauxem.jpg',
         category: 'Khác'
     },
     {
         id: 'chanbunsauxes2',
         name: 'Chắn bùn sau S2',
-        imageUrl: '/images/pk/chanbunsauxes2.webp',
+        imageUrl: '/images/pk/chanbunsauxes2.jpg',
         category: 'Khác'
     },
     {
         id: 'chanbunsauxevespa',
         name: 'Chắn bùn sau Vespa',
-        imageUrl: '/images/pk/chanbunsauxevespa.webp',
+        imageUrl: '/images/pk/chanbunsauxevespa.jpg',
         category: 'Khác'
     },
     {
         id: 'chanbuntruocachanbuntruocbxegogoks1',
         name: 'Chắn bùn trước Gogo KS1',
-        imageUrl: '/images/pk/chanbuntruocachanbuntruocbxegogoks1.webp',
+        imageUrl: '/images/pk/chanbuntruocachanbuntruocbxegogoks1.jpg',
         category: 'Khác'
     },
     {
         id: 'chanbuntruocbchanbuntruocaxevespa',
         name: 'Chắn bùn trước Vespa',
-        imageUrl: '/images/pk/chanbuntruocbchanbuntruocaxevespa.webp',
+        imageUrl: '/images/pk/chanbuntruocbchanbuntruocaxevespa.jpg',
         category: 'Khác'
     },
     {
         id: 'copxem',
         name: 'Cốp xe X-Men',
-        imageUrl: '/images/pk/copxem.webp',
+        imageUrl: '/images/pk/copxem.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'copxemopbinhxemmatnatruocxemchanbuntruocxem',
         name: 'Bộ ốp nhựa xe X-Men',
-        imageUrl: '/images/pk/copxemopbinhxemmatnatruocxemchanbuntruocxem.webp',
+        imageUrl: '/images/pk/copxemopbinhxemmatnatruocxemchanbuntruocxem.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'denhauxem',
         name: 'Đèn hậu xe X-Men',
-        imageUrl: '/images/pk/denhauxem.webp',
+        imageUrl: '/images/pk/denhauxem.jpg',
         category: 'Đèn'
     },
     {
         id: 'denhauxes2',
         name: 'Đèn hậu xe S2',
-        imageUrl: '/images/pk/denhauxes2.webp',
+        imageUrl: '/images/pk/denhauxes2.jpg',
         category: 'Đèn'
     },
     {
         id: 'denhauxevespadentron',
         name: 'Đèn hậu Vespa đèn tròn',
-        imageUrl: '/images/pk/denhauxevespadentron.webp',
+        imageUrl: '/images/pk/denhauxevespadentron.jpg',
         category: 'Đèn'
     },
     {
         id: 'denhauxevespadenvuong',
         name: 'Đèn hậu Vespa đèn vuông',
-        imageUrl: '/images/pk/denhauxevespadenvuong.webp',
+        imageUrl: '/images/pk/denhauxevespadenvuong.jpg',
         category: 'Đèn'
     },
     {
         id: 'denhauxexmanii',
         name: 'Đèn hậu xe X-Men II',
-        imageUrl: '/images/pk/denhauxexmanii.webp',
+        imageUrl: '/images/pk/denhauxexmanii.jpg',
         category: 'Đèn'
     },
     {
         id: 'denphaxes2',
         name: 'Đèn pha xe S2',
-        imageUrl: '/images/pk/denphaxes2.webp',
+        imageUrl: '/images/pk/denphaxes2.jpg',
         category: 'Đèn'
     },
     {
         id: 'denphaxevespa',
         name: 'Đèn pha xe Vespa',
-        imageUrl: '/images/pk/denphaxevespa.webp',
+        imageUrl: '/images/pk/denphaxevespa.jpg',
         category: 'Đèn'
     },
     {
         id: 'denphaxexmanii',
         name: 'Đèn pha xe X-Men II',
-        imageUrl: '/images/pk/denphaxexmanii.webp',
+        imageUrl: '/images/pk/denphaxexmanii.jpg',
         category: 'Đèn'
     },
     {
         id: 'densoibienxes2',
         name: 'Đèn soi biển xe S2',
-        imageUrl: '/images/pk/densoibienxes2.webp',
+        imageUrl: '/images/pk/densoibienxes2.jpg',
         category: 'Đèn'
     },
     {
         id: 'donghoxes2',
         name: 'Đồng hồ xe S2',
-        imageUrl: '/images/pk/donghoxes2.webp',
+        imageUrl: '/images/pk/donghoxes2.jpg',
         category: 'Phụ tùng'
     },
     {
         id: 'matkinhdonghonhuaopdausaunhuaopdautruocxegogo',
         name: 'Bộ ốp nhựa & mặt kính đồng hồ Gogo',
-        imageUrl: '/images/pk/matkinhdonghonhuaopdausaunhuaopdautruocxegogo.webp',
+        imageUrl: '/images/pk/matkinhdonghonhuaopdausaunhuaopdautruocxegogo.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'matnaduoixes2',
         name: 'Mặt nạ dưới xe S2',
-        imageUrl: '/images/pk/matnaduoixes2.webp',
+        imageUrl: '/images/pk/matnaduoixes2.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'matnatoxevespa',
         name: 'Mặt nạ to xe Vespa',
-        imageUrl: '/images/pk/matnatoxevespa.webp',
+        imageUrl: '/images/pk/matnatoxevespa.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'matnatruocxem',
         name: 'Mặt nạ trước xe X-Men',
-        imageUrl: '/images/pk/matnatruocxem.webp',
+        imageUrl: '/images/pk/matnatruocxem.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'matnavespadentron',
         name: 'Mặt nạ Vespa đèn tròn',
-        imageUrl: '/images/pk/matnavespadentron.webp',
+        imageUrl: '/images/pk/matnavespadentron.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'matnaxegogoks1',
         name: 'Mặt nạ xe Gogo KS1',
-        imageUrl: '/images/pk/matnaxegogoks1.webp',
+        imageUrl: '/images/pk/matnaxegogoks1.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'matnaxes2',
         name: 'Mặt nạ xe S2',
-        imageUrl: '/images/pk/matnaxes2.webp',
+        imageUrl: '/images/pk/matnaxes2.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'nhuaduoidenhauxevespa',
         name: 'Nhựa đuôi đèn hậu Vespa',
-        imageUrl: '/images/pk/nhuaduoidenhauxevespa.webp',
+        imageUrl: '/images/pk/nhuaduoidenhauxevespa.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'nhuagamtruocxegogoks1',
         name: 'Nhựa gầm trước xe Gogo KS1',
-        imageUrl: '/images/pk/nhuagamtruocxegogoks1.webp',
+        imageUrl: '/images/pk/nhuagamtruocxegogoks1.jpg',
         category: 'Dàn áo'
     },
     {
         id: 'nhuaop2bendechantraiphaixegogoks1',
         name: 'Nhựa ốp 2 bên để chân Gogo KS1',
-        imageUrl: '/images/pk/nhuaop2bendechantraiphaixegogoks1.webp',
+        imageUrl: '/images/pk/nhuaop2bendechantraiphaixegogoks1.jpg',
         category: 'Dàn áo'
     },
      {
