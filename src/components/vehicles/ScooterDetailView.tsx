@@ -35,58 +35,77 @@ const FeatureItem = ({ icon: Icon, title, description, className }: { icon: Reac
   </div>
 );
 
-const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
-  return (
-    <section className="py-20">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          {/* Left Features */}
-          <div className="space-y-12 order-2 lg:order-1">
-            <FeatureItem 
-              icon={ShieldCheck}
-              title="An toàn"
-              description="Hệ thống phanh với phanh đĩa trước & phanh cơ sau giúp đảm bảo an toàn trên hành trình di chuyển."
-            />
-             <FeatureItem 
-              icon={Settings2}
-              title="Hệ thống giảm xóc"
-              description="Hệ thống giảm chấn thủy lực cho phép người dùng di chuyển êm ái trên nhiều dạng địa hình."
-            />
-          </div>
+const ProductFeaturesSection = () => {
+    const features = [
+        {
+            title: 'Giảm xóc lò xo',
+            image: 'https://picsum.photos/seed/shock-absorber/400/300'
+        },
+        {
+            title: 'Đồng hồ điện tử',
+            image: 'https://picsum.photos/seed/dashboard-digital/400/300'
+        },
+        {
+            title: 'Động cơ mạnh mẽ',
+            image: 'https://picsum.photos/seed/scooter-motor/400/300'
+        },
+        {
+            title: 'Phanh cơ chống trượt',
+            image: 'https://picsum.photos/seed/scooter-brake/400/300'
+        }
+    ];
 
-          {/* Center Image */}
-          <div className="order-1 lg:order-2">
-            {scooter.coverImage && (
-                 <Image
-                    src={scooter.coverImage}
-                    alt={scooter.name}
-                    width={800}
-                    height={800}
-                    className="object-contain w-full h-auto"
-                />
-            )}
-          </div>
-          
-          {/* Right Features */}
-          <div className="space-y-12 order-3">
-             <FeatureItem 
-              icon={Gem}
-              title="Màu sắc thời thượng"
-              description="Phiên bản màu mới Xanh Oliu mang đến trải nghiệm đa phong cách cho khách hàng."
-              className="lg:text-right lg:flex-row-reverse"
-            />
-             <FeatureItem 
-              icon={Droplets}
-              title="Chống nước"
-              description="Tiêu chuẩn chống nước IP67. Động cơ có khả năng chống nước vượt trội ở mức nước ngập sâu 0,5m trong thời gian 30 Phút."
-               className="lg:text-right lg:flex-row-reverse"
-            />
-          </div>
+    const mainImage = {
+        src: '/images/products/k-one-x.png', // Placeholder for B133, using k-one-x
+        alt: 'Kaishi B133 Scooter',
+        title: 'B133'
+    };
 
-        </div>
-      </div>
-    </section>
-  )
+    const leftFeatures = features.slice(0, 2);
+    const rightFeatures = features.slice(2, 4);
+
+    return (
+        <section className="py-20 bg-gray-50 dark:bg-black">
+            <div className="container mx-auto px-4">
+                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-center">
+                    {/* Left Features */}
+                    <div className="space-y-8 flex flex-col items-center lg:items-end">
+                        {leftFeatures.map(feature => (
+                            <div key={feature.title} className="text-center w-48">
+                                <div className="bg-white rounded-lg shadow-md p-2 mb-3">
+                                    <Image src={feature.image} alt={feature.title} width={400} height={300} className="rounded-md object-cover aspect-[4/3]" />
+                                </div>
+                                <p className="text-sm font-semibold">{feature.title}</p>
+                            </div>
+                        ))}
+                    </div>
+
+                    {/* Center Image */}
+                    <div className="lg:col-span-2 text-center order-first lg:order-none">
+                         <div className="flex justify-center items-center mb-4">
+                            <Image src="/logo-icon.png" alt="Kaishi Logo" width={40} height={40} />
+                            <span className="ml-2 text-2xl font-bold tracking-widest">KAISHI</span>
+                         </div>
+                         <p className="text-sm text-muted-foreground mb-2">Kaishi - Đi là thích</p>
+                         <h2 className="text-7xl font-bold text-yellow-400 mb-6">{mainImage.title}</h2>
+                         <Image src={mainImage.src} alt={mainImage.alt} width={600} height={600} className="mx-auto object-contain" />
+                    </div>
+                    
+                    {/* Right Features */}
+                    <div className="space-y-8 flex flex-col items-center lg:items-start">
+                        {rightFeatures.map(feature => (
+                            <div key={feature.title} className="text-center w-48">
+                                <div className="bg-white rounded-lg shadow-md p-2 mb-3">
+                                    <Image src={feature.image} alt={feature.title} width={400} height={300} className="rounded-md object-cover aspect-[4/3]" />
+                                </div>
+                                <p className="text-sm font-semibold">{feature.title}</p>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
 };
 
 const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
@@ -271,6 +290,10 @@ export function ScooterDetailView({ productId }: { productId: string }) {
   const gallery = useMemo(() => {
     if (!scooter) return [];
     const imageSet = new Set<string>();
+    // Add cover image first if it exists
+    if (scooter.coverImage) {
+        imageSet.add(scooter.coverImage);
+    }
     (scooter.galleryImages || []).forEach(img => imageSet.add(img));
     (scooter.colors || []).forEach(color => {
       if (color.imageUrl) imageSet.add(color.imageUrl)
@@ -278,12 +301,13 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     return Array.from(imageSet);
   }, [scooter]);
 
+
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
     if(color.imageUrl) {
         setSelectedImage(color.imageUrl);
-    } else if (scooter?.galleryImages?.[0]) {
-        setSelectedImage(scooter.galleryImages[0]);
+    } else if (gallery.length > 0) {
+        setSelectedImage(gallery[0]);
     }
   };
 
@@ -306,40 +330,13 @@ export function ScooterDetailView({ productId }: { productId: string }) {
                 {name}
             </h1>
             
-             <div className="relative z-10 grid grid-cols-12 items-center w-full mt-10">
-                {/* LEFT SPECS */}
-                <motion.div
-                    initial={{ opacity: 0, x: -50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, delay: 0.4 }}
-                    className="col-span-12 lg:col-span-2 text-center lg:text-right space-y-8"
-                >
-                    {highlights?.maxSpeed && (
-                        <div>
-                            <p className="text-3xl md:text-4xl font-light">{highlights.maxSpeed}</p>
-                            <p className="text-xs md:text-sm text-muted-foreground mt-1">Tốc độ tối đa</p>
-                        </div>
-                    )}
-                    {highlights?.range && (
-                        <div>
-                            <p className="text-3xl md:text-4xl font-light">{highlights.range}</p>
-                            <p className="text-xs md:text-sm text-muted-foreground mt-1">Quãng đường</p>
-                        </div>
-                    )}
-                    {highlights?.trunkCapacity && (
-                        <div>
-                            <p className="text-3xl md:text-4xl font-light">{highlights.trunkCapacity}</p>
-                            <p className="text-xs md:text-sm text-muted-foreground mt-1">Độ rộng cốp</p>
-                        </div>
-                    )}
-                </motion.div>
-
+             <div className="relative z-10 grid grid-cols-1 items-center w-full mt-10">
                 {/* CENTER IMAGE */}
                 <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.8 }}
-                    className="col-span-12 lg:col-span-8 flex flex-col items-center order-first lg:order-none"
+                    className="col-span-12 lg:col-span-8 lg:col-start-3 flex flex-col items-center"
                 >
                     <AnimatePresence mode="wait">
                         <motion.div
@@ -348,7 +345,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ duration: 0.3 }}
-                            className="relative w-full aspect-square"
+                            className="relative w-full max-w-4xl aspect-square"
                         >
                             {selectedImage ? (
                                 <Image
@@ -366,27 +363,10 @@ export function ScooterDetailView({ productId }: { productId: string }) {
                         </motion.div>
                     </AnimatePresence>
                     <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl mt-4 z-0" />
-                    
-                    {/* Gallery Thumbnails */}
-                    {gallery.length > 1 && (
-                      <div className="flex gap-4 mt-8 flex-wrap justify-center">
-                          {gallery.map(imgUrl => (
-                              <button key={imgUrl} onClick={() => setSelectedImage(imgUrl)} className={cn("w-16 h-16 rounded-md overflow-hidden border-2 transition-all", selectedImage === imgUrl ? "border-primary" : "border-transparent hover:border-gray-300")}>
-                                  <Image src={imgUrl} alt="gallery thumbnail" width={64} height={64} className="object-cover w-full h-full" />
-                              </button>
-                          ))}
-                      </div>
-                    )}
                 </motion.div>
 
-                {/* RIGHT INTERACTION */}
-                <motion.div
-                    initial={{ opacity: 0, x: 50 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.8, delay: 0.4 }}
-                    className="col-span-12 lg:col-span-2 flex flex-col items-center lg:items-start gap-8 mt-8 lg:mt-0"
-                >
-                   {colors && colors.length > 0 && selectedColor && (
+                <div className="col-span-12 flex flex-col md:flex-row justify-center items-center gap-8 lg:gap-16 mt-8">
+                     {colors && colors.length > 0 && selectedColor && (
                       <ColorSelector 
                         colors={colors}
                         selectedColor={selectedColor}
@@ -396,12 +376,22 @@ export function ScooterDetailView({ productId }: { productId: string }) {
                     <Button size="lg" className="px-8 py-6 text-base" asChild>
                         <Link href={`/booking?model=${scooter.slug}`}>ĐẶT CỌC NGAY</Link>
                     </Button>
-                </motion.div>
+                </div>
+                 {/* Gallery Thumbnails */}
+                    {gallery.length > 1 && (
+                      <div className="flex gap-4 mt-12 flex-wrap justify-center">
+                          {gallery.map(imgUrl => (
+                              <button key={imgUrl} onClick={() => setSelectedImage(imgUrl)} className={cn("w-20 h-20 rounded-md overflow-hidden border-2 transition-all p-1 bg-white shadow", selectedImage === imgUrl ? "border-primary" : "border-transparent hover:border-gray-300")}>
+                                  <Image src={imgUrl} alt="gallery thumbnail" width={64} height={64} className="object-contain w-full h-full" />
+                              </button>
+                          ))}
+                      </div>
+                    )}
             </div>
         </motion.div>
       </div>
         
-        <ProductFeaturesSection scooter={scooter} />
+        <ProductFeaturesSection />
 
         {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
         

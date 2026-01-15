@@ -36,9 +36,9 @@ export const scooters: Scooter[] = [
     coverImage: '/images/products/daruma.png',
     galleryImages: ['/images/products/daruma.png', '/images/products/daruma-white.png'],
     certificateImages: [
-      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.appspot.com/o/certificates%2Fchung-nhan-1.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.appspot.com/o/certificates%2Fchung-nhan-2.jpg?alt=media',
-      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.appspot.com/o/certificates%2Fchung-nhan-3.jpg?alt=media',
+      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.firebasestorage.app/o/certificates%2Fdaruma%2Fcert-1.jpg?alt=media&token=f20fb9d8-5eac-4753-8cfa-0a12d95452d5',
+      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.firebasestorage.app/o/certificates%2Fdaruma%2Fcert-2.jpg?alt=media&token=aff33d33-f4fa-450e-844a-0625f805155c',
+      
     ],
     highlights: {
       maxSpeed: '39 km/h',
@@ -59,7 +59,10 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Style', 'Premium'],
     coverImage: '/images/products/gogo-s.png',
     galleryImages: ['/images/products/gogo-s.png'],
-    certificateImages: [],
+    certificateImages: [
+      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.firebasestorage.app/o/certificates%2Fgogo-s%2Fcert-1.jpg?alt=media&token=cac0e07c-7893-4cbc-9004-bfadce3f2f83',
+      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.firebasestorage.app/o/certificates%2Fgogo-s%2Fcert-2.jpg?alt=media&token=6002b08f-7d5d-4948-a5a6-53bad6c86174',
+    ],
     highlights: {
       maxSpeed: '45 km/h',
       range: '80 km',
@@ -78,7 +81,9 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Performance', 'Sport'],
     coverImage: '/images/products/fushika-s1.png',
     galleryImages: ['/images/products/fushika-s1.png'],
-    certificateImages: [],
+    certificateImages: [
+      ''
+    ],
     highlights: {
       maxSpeed: '42 km/h',
       range: '75 km',
