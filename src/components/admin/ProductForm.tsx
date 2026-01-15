@@ -268,7 +268,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   
     try {
       setUploadProgress((prev) => ({ ...prev, [fileId]: 0 }));
-      const url = await uploadFile(file, `${path}/${slug}`, (progress) => {
+      const url = await uploadFile(file, `products/${slug}/${path}`, (progress) => {
           setUploadProgress((prev) => ({ ...prev, [fileId]: progress }));
       });
       onSuccess(url);
@@ -290,7 +290,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const handleCoverImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    await handleFileUpload(file, 'products', (url) => {
+    await handleFileUpload(file, 'cover', (url) => {
         form.setValue('coverImage', url, { shouldDirty: true });
     });
     if (coverImageInputRef.current) coverImageInputRef.current.value = '';
@@ -299,7 +299,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const handleGalleryImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    await handleFileUpload(file, 'products', (url) => {
+    await handleFileUpload(file, 'gallery', (url) => {
         const currentImages = form.getValues('galleryImages') || [];
         form.setValue('galleryImages', [...currentImages, url], { shouldDirty: true });
     });
@@ -324,7 +324,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const file = e.target.files?.[0];
     if (!file || selectedColorIndex === null) return;
     
-    await handleFileUpload(file, 'products', (url) => {
+    await handleFileUpload(file, 'colors', (url) => {
       form.setValue(`colors.${selectedColorIndex}.imageUrl`, url, { shouldDirty: true });
     });
 
@@ -343,7 +343,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const file = e.target.files?.[0];
     if (!file || selectedFeatureIndex === null) return;
     
-    await handleFileUpload(file, 'products', (url) => {
+    await handleFileUpload(file, 'features', (url) => {
         form.setValue(`productFeatures.${selectedFeatureIndex}.imageUrl`, url, { shouldDirty: true });
     });
 
@@ -487,9 +487,9 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                                     />
                                 </div>
                                 <div className="flex items-center gap-2 flex-shrink-0">
-                                   {field.imageUrl ? (
+                                   {form.watch(`colors.${index}.imageUrl`) ? (
                                         <div className="relative w-16 h-16">
-                                            <Image src={field.imageUrl} alt={field.name} fill className="rounded-md object-cover" />
+                                            <Image src={form.watch(`colors.${index}.imageUrl`)!} alt={field.name} fill className="rounded-md object-cover" />
                                             <Button type="button" variant="secondary" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full z-10" onClick={() => triggerColorImageUpload(index)}>
                                                 <Upload className="h-3 w-3" />
                                             </Button>
@@ -690,3 +690,5 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
+
+    
