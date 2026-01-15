@@ -1,11 +1,25 @@
 
 'use client';
 
+import { useMemo } from 'react';
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import type { Scooter } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+
+const customOrder = [
+  'DARUMA',
+  'GOGO S',
+  'FUSHIKAS1',
+  'GOGOLOKS',
+  'KS450 S',
+  'Star',
+  'S2',
+  'XMAN II',
+  'K1',
+  'B133',
+];
 
 
 export default function EScootersPage() {
@@ -26,6 +40,28 @@ export default function EScootersPage() {
     error,
   } = useCollection<Scooter>(productsQuery);
 
+  const sortedScooters = useMemo(() => {
+    if (!allScooters) return [];
+    return [...allScooters].sort((a, b) => {
+        const nameA = a.name.trim();
+        const nameB = b.name.trim();
+
+        const indexA = customOrder.indexOf(nameA);
+        const indexB = customOrder.indexOf(nameB);
+
+        if (indexA !== -1 && indexB !== -1) {
+            return indexA - indexB;
+        }
+        if (indexA !== -1) {
+            return -1;
+        }
+        if (indexB !== -1) {
+            return 1;
+        }
+        return nameA.localeCompare(nameB);
+    });
+  }, [allScooters]);
+
   const renderProductGrid = () => {
     if (isLoading) {
       return (
@@ -44,13 +80,13 @@ export default function EScootersPage() {
        return <p className="text-red-500 text-center col-span-full">Lỗi khi tải sản phẩm.</p>;
     }
     
-    if (!allScooters || allScooters.length === 0) {
+    if (!sortedScooters || sortedScooters.length === 0) {
         return <p className="text-muted-foreground text-center col-span-full">Chưa có sản phẩm nào.</p>;
     }
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-            {allScooters.map((scooter) => (
+            {sortedScooters.map((scooter) => (
                 <ScooterProductCard key={scooter.id} scooter={scooter} />
             ))}
         </div>
