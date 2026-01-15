@@ -29,12 +29,12 @@ const FeatureItem = ({
     return (
         <div className="flex flex-col items-center gap-3">
         {feature.imageUrl && (
-            <div className="relative w-full aspect-square max-w-[200px] rounded-lg overflow-hidden shadow-md">
+            <div className="relative w-full aspect-square max-w-[200px] overflow-hidden">
                 <Image
                     src={feature.imageUrl}
                     alt={feature.title || 'Feature image'}
                     fill
-                    className="object-cover"
+                    className="object-cover rounded-lg"
                     data-ai-hint="scooter part"
                 />
             </div>
@@ -69,7 +69,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
     <section className="py-20 bg-gray-50 dark:bg-black">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-          <div className="space-y-10 flex flex-col items-center sm:items-start">
+          <div className="space-y-10 flex flex-col items-center sm:items-start lg:items-center">
             {leftFeatures.map((feature, index) => (
               <FeatureItem key={index} feature={feature} />
             ))}
@@ -86,7 +86,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
             )}
           </div>
           
-          <div className="space-y-10 flex flex-col items-center sm:items-end">
+          <div className="space-y-10 flex flex-col items-center sm:items-end lg:items-center">
              {rightFeatures.map((feature, index) => (
               <FeatureItem key={index} feature={feature} />
             ))}
@@ -344,7 +344,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
             className="text-center"
           >
               <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
-              <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] leading-none -mt-8">
+              <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] leading-none">
                 {name}
               </h1>
           </motion.div>
