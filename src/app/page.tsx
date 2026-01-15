@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
@@ -19,6 +20,7 @@ import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { AccessorySection } from '@/components/vehicles/AccessorySection';
+import { LeadGenPopup } from '@/components/promotional/LeadGenPopup';
 
 
 const heroSlides = [
@@ -109,6 +111,7 @@ export default function Home() {
 
   return (
     <div className="flex flex-col bg-background">
+      <LeadGenPopup />
       {/* Hero Section */}
       <section className="relative h-[calc(100vh-80px)] w-full">
         <Carousel

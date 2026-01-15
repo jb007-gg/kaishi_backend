@@ -8,7 +8,6 @@ import { FirebaseClientProvider } from '@/firebase';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { LeadGenPopup } from '@/components/promotional/LeadGenPopup';
 import { ChatbotWidget } from '@/components/layout/ChatbotWidget';
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import dynamic from 'next/dynamic';
@@ -86,7 +85,6 @@ export default function RootLayout({
               <main className="flex-1">{children}</main>
               <NewsletterSignup />
               <Footer />
-              <LeadGenPopup />
               <ChatbotWidget />
             </>
           )}
