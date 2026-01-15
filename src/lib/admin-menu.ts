@@ -21,11 +21,6 @@ export type MenuItem = {
 
 export const MENU_ITEMS: MenuItem[] = [
   {
-    label: 'Thống kê',
-    icon: LayoutDashboard,
-    path: '/admin/dashboard',
-  },
-  {
     label: 'Bán hàng',
     icon: ShoppingCart,
     path: '/admin/orders',
