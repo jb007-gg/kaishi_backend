@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -112,6 +111,40 @@ const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
   );
 };
 
+const ProductGallerySection = ({ images }: { images?: string[] }) => {
+  if (!images || images.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="py-20 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="mb-10 text-center">
+          <h2 className="text-xl font-bold uppercase text-foreground inline-block relative">
+            HÌNH ẢNH CHI TIẾT
+            <div className="mt-2 w-1/2 h-1 bg-primary mx-auto"></div>
+          </h2>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {images.map((image, index) => (
+            <div key={index} className="w-full">
+                <div className="bg-white p-4 rounded-lg shadow-md aspect-video">
+                    <Image
+                        src={image}
+                        alt={`Gallery image ${index + 1}`}
+                        width={800}
+                        height={450}
+                        className="object-contain w-full h-full"
+                    />
+                </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
   const allSpecs = useMemo(() => {
       if (!specs) return [];
@@ -213,11 +246,23 @@ const ProductCertificatesSection = ({ images }: { images?: string[] }) => {
 function DetailPageLoading() {
     return (
         <div className="bg-gray-50 dark:bg-black">
+            <div className="bg-gray-50 dark:bg-black py-4">
+                <div className="container mx-auto px-4">
+                    <motion.div
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.8 }}
+                        className="text-center"
+                    >
+                        <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
+                        <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] leading-none">
+                            <Skeleton className="h-[150px] w-3/5 mx-auto" />
+                        </h1>
+                    </motion.div>
+                </div>
+            </div>
             <div className="container mx-auto px-4 py-16 relative">
                  <div className="relative flex flex-col items-center justify-center">
-                    <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none mt-12">
-                       <Skeleton className="h-[80px] w-4/5" />
-                    </div>
                      <div className="relative z-10 grid grid-cols-12 items-center w-full mt-10">
                         <div className="col-span-12 md:col-span-2 text-left space-y-8">
                            <Skeleton className="h-16 w-32" />
@@ -303,8 +348,10 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
 
   const selectedImage = useMemo(() => {
-    if (!selectedColor) return null;
-    return selectedColor.imageUrl;
+    if (selectedColor?.imageUrl) {
+        return selectedColor.imageUrl;
+    }
+    return null;
   }, [selectedColor]);
 
   const handleColorSelect = (color: ScooterColor) => {
@@ -393,7 +440,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
                                 className="object-contain"
                             />
                         ) : (
-                            <div className="w-full h-full flex items-center justify-center rounded-lg">
+                            <div className="w-full h-full flex items-center justify-center rounded-lg bg-muted/50">
                                 <p className="text-muted-foreground italic">Chọn một màu để xem ảnh</p>
                             </div>
                         )}
@@ -422,6 +469,8 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
       </div>
         
         <ProductFeaturesSection scooter={scooter} />
+
+        <ProductGallerySection images={scooter.galleryImages} />
 
         <ProductSpecsSection specs={scooter.detailedSpecs} />
         
