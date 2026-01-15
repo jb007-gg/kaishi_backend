@@ -27,25 +27,27 @@ const FeatureItem = ({
   feature?: ProductFeature;
   align?: 'left' | 'right';
 }) => {
-    if (!feature || !feature.imageUrl) return null;
+    if (!feature || (!feature.imageUrl && !feature.title && !feature.description)) return null;
     
     return (
         <div
         className={cn(
             "flex flex-col gap-3",
-            align === 'right' ? 'items-end' : 'items-start'
+            align === 'right' ? 'items-end text-right' : 'items-start text-left'
         )}
         >
-        <div className="relative w-full aspect-[4/3] max-w-[200px] rounded-lg overflow-hidden shadow-md">
-            <Image
-                src={feature.imageUrl}
-                alt={feature.title || 'Feature image'}
-                fill
-                className="object-cover"
-                data-ai-hint="scooter part"
-            />
-        </div>
-        <div className={cn("mt-1", align === 'right' ? 'text-right' : 'text-left')}>
+        {feature.imageUrl && (
+            <div className="relative w-full aspect-[4/3] max-w-[200px] rounded-lg overflow-hidden shadow-md">
+                <Image
+                    src={feature.imageUrl}
+                    alt={feature.title || 'Feature image'}
+                    fill
+                    className="object-cover"
+                    data-ai-hint="scooter part"
+                />
+            </div>
+        )}
+        <div className="mt-1">
             {feature.title && <h3 className="font-bold text-sm uppercase">{feature.title}</h3>}
             {feature.description && <p className="text-xs text-muted-foreground mt-1">{feature.description}</p>}
         </div>
@@ -54,7 +56,9 @@ const FeatureItem = ({
 };
 
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
-  if (!scooter.productFeatures || scooter.productFeatures.length < 4 || scooter.productFeatures.every(f => !f.imageUrl)) {
+  const hasFeatures = scooter.productFeatures && scooter.productFeatures.length > 0 && scooter.productFeatures.some(f => f.imageUrl || f.title || f.description);
+
+  if (!hasFeatures) {
     return (
         <section className="py-20 bg-gray-50 dark:bg-black">
              <div className="container mx-auto px-4 text-center">
@@ -283,10 +287,11 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
   );
   
   const { data: scooterData, isLoading } = useCollection<Scooter>(productQuery);
-  const scooter = scooterData?.[0];
 
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
+  const scooter = scooterData?.[0];
 
   useEffect(() => {
     if (scooter) {
@@ -312,11 +317,12 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
     }
   };
 
-  if (isLoading) {
+  // Handle loading and not found states
+  if (isLoading || scooterData === null) {
       return <DetailPageLoading />;
   }
 
-  if (!isLoading && !scooter) {
+  if (!scooter) {
     return notFound();
   }
 
