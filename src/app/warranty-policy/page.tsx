@@ -20,16 +20,24 @@ const PolicySection = ({
   title: string;
   children: React.ReactNode;
 }) => (
-  <div className="flex items-start gap-4">
-    <div className="mt-1">
+  <div className="p-6 md:p-8 bg-background rounded-lg shadow-md">
+    <h2 className="text-xl font-bold flex items-center gap-3 mb-6 border-b pb-4">
       <Icon className="h-6 w-6 text-primary" />
-    </div>
-    <div>
-      <h3 className="font-semibold text-lg">{title}</h3>
-      <div className="text-muted-foreground mt-2">{children}</div>
-    </div>
+      {title}
+    </h2>
+    <div className="pt-4 text-base">{children}</div>
   </div>
 );
+
+const NoteItem = ({ number, children }: { number: number, children: React.ReactNode }) => (
+    <div className="bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800/30 rounded-lg p-4 flex items-start gap-4">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold">
+            {number}
+        </div>
+        <p className="text-sm text-green-800 dark:text-green-200 mt-1">{children}</p>
+    </div>
+);
+
 
 const warrantyItems = [
     { stt: 1, category: "KHUNG XE", duration: "36 tháng", details: "Các lỗi hở, đứt mối hàn tại vị trí chịu lực quan trọng trên khung xe được thay mới trong 12 tháng từ ngày mua xe. Lỗi do sử dụng, bảo quản không được bảo hành." },
@@ -57,60 +65,56 @@ export default function WarrantyPolicyPage() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto space-y-12">
-            <div className="p-6 bg-background rounded-lg shadow-md">
-                <h2 className="text-xl font-bold flex items-center gap-3 mb-6 border-b pb-4">
-                    <ShieldCheck className="h-6 w-6 text-primary" />
-                    I. CHÍNH SÁCH BẢO HÀNH
-                </h2>
-                <div className="pt-4 text-base">
-                    <Table>
-                        <TableHeader>
-                            <TableRow>
-                                <TableHead className="w-[50px]">STT</TableHead>
-                                <TableHead>HẠNG MỤC</TableHead>
-                                <TableHead className="w-[150px]">THỜI GIAN</TableHead>
-                                <TableHead>CHI TIẾT</TableHead>
+        <div className="max-w-5xl mx-auto space-y-12">
+            <PolicySection icon={ShieldCheck} title="I. CHÍNH SÁCH BẢO HÀNH">
+                <Table>
+                    <TableHeader>
+                        <TableRow>
+                            <TableHead className="w-[50px]">STT</TableHead>
+                            <TableHead>HẠNG MỤC</TableHead>
+                            <TableHead className="w-[150px]">THỜI GIAN</TableHead>
+                            <TableHead>CHI TIẾT</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {warrantyItems.map(item => (
+                            <TableRow key={item.stt}>
+                                <TableCell>{item.stt}</TableCell>
+                                <TableCell className="font-medium">{item.category}</TableCell>
+                                <TableCell>{item.duration}</TableCell>
+                                <TableCell className="text-xs">{item.details}</TableCell>
                             </TableRow>
-                        </TableHeader>
-                        <TableBody>
-                            {warrantyItems.map(item => (
-                                <TableRow key={item.stt}>
-                                    <TableCell>{item.stt}</TableCell>
-                                    <TableCell className="font-medium">{item.category}</TableCell>
-                                    <TableCell>{item.duration}</TableCell>
-                                    <TableCell className="text-xs">{item.details}</TableCell>
-                                </TableRow>
-                            ))}
-                        </TableBody>
-                    </Table>
-                     <p className="text-xs text-muted-foreground mt-4 italic">
-                        “Lỗi kỹ thuật”: là các lỗi xảy ra do chất lượng gia công, lắp ráp hay chất lượng các linh kiện cấu thành.
-                    </p>
-                </div>
-            </div>
+                        ))}
+                    </TableBody>
+                </Table>
+                 <p className="text-xs text-muted-foreground mt-4 italic">
+                    “Lỗi kỹ thuật”: là các lỗi xảy ra do chất lượng gia công, lắp ráp hay chất lượng các linh kiện cấu thành.
+                </p>
+            </PolicySection>
 
-            <div className="p-6 bg-background rounded-lg shadow-md">
-                <h2 className="text-xl font-bold flex items-center gap-3 mb-6 border-b pb-4">
-                    <FileText className="h-6 w-6 text-primary" />
-                    II. Những điều cần lưu ý
-                </h2>
-                 <div className="space-y-4 pt-4 text-base">
-                    <ul className="list-disc list-inside space-y-3 text-muted-foreground">
-                        <li>Đọc kỹ hướng dẫn sử dụng và tuân thủ quy định về việc sửa chữa, bảo dưỡng, bảo hành, đồng thời bảo quản và lưu giữ sổ bảo hành trong suốt thời gian xe còn bảo hành.</li>
-                        <li>Trường hợp bị mất hoặc hư hỏng Sổ Bảo Hành, cần liên hệ với đại lý bán xe KAISHI để được hướng dẫn và xem xét cấp lại.</li>
-                        <li>Khách hàng kiểm tra cả hình thức bên ngoài, cũng như sự hoạt động bình thường của các bộ phận, linh kiện phụ tùng trên xe ngay tại cửa hàng hoặc khi nhận xe , theo danh mục kiểm tra trên Sổ Bảo Hành.</li>
-                        <li>Khách hàng có quyền yêu cầu nhân viên bán hàng hướng dẫn cụ thể cách sử dụng, bảo dưỡng, bảo quản đúng cách và phù hợp, cũng như yêu cầu cung cấp Sổ Bảo Hành và Hướng Dẫn Sử Dụng sản phẩm đạt chuẩn trước khi nhận và vận hành xe.</li>
-                        <li>Để giúp KAISHI VIỆT NHẬT đảm bảo các quyền lợi về Bảo dưỡng - Bảo hành cho chiếc xe của quý khách, nếu không nhận được thông báo có nội dung trên, quý khách hàng vui lòng liên hệ với Đại lý bán xe, yêu cầu Đại lý làm ngay các thủ tục đăng ký bảo hành cho xe của mình.</li>
-                    </ul>
+            <PolicySection icon={FileText} title="II. Những Điều Cần Lưu Ý">
+                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
+                    <NoteItem number={1}>
+                        Đọc kỹ hướng dẫn sử dụng và tuân thủ quy định về việc sửa chữa, bảo dưỡng, bảo hành, đồng thời bảo quản và lưu giữ sổ bảo hành trong suốt thời gian xe còn bảo hành.
+                    </NoteItem>
+                    <NoteItem number={2}>
+                        Trường hợp bị mất hoặc hư hỏng Sổ Bảo Hành, cần liên hệ với đại lý bán xe KAISHI để được hướng dẫn và xem xét cấp lại.
+                    </NoteItem>
+                    <NoteItem number={3}>
+                        Khách hàng kiểm tra cả hình thức bên ngoài, cũng như sự hoạt động bình thường của các bộ phận, linh kiện phụ tùng trên xe ngay tại cửa hàng hoặc khi nhận xe , theo danh mục kiểm tra trên Sổ Bảo Hành.
+                    </NoteItem>
+                     <NoteItem number={4}>
+                        Khách hàng có quyền yêu cầu nhân viên bán hàng hướng dẫn cụ thể cách sử dụng, bảo dưỡng, bảo quản đúng cách và phù hợp, cũng như yêu cầu cung cấp Sổ Bảo Hành và Hướng Dẫn Sử Dụng sản phẩm đạt chuẩn trước khi nhận và vận hành xe.
+                    </NoteItem>
+                     <div className="md:col-span-2">
+                        <NoteItem number={5}>
+                            Để giúp KAISHI VIỆT NHẬT đảm bảo các quyền lợi về Bảo dưỡng - Bảo hành cho chiếc xe của quý khách, nếu không nhận được thông báo có nội dung trên, quý khách hàng vui lòng liên hệ với Đại lý bán xe, yêu cầu Đại lý làm ngay các thủ tục đăng ký bảo hành cho xe của mình.
+                        </NoteItem>
+                    </div>
                 </div>
-            </div>
+            </PolicySection>
 
-            <div className="p-6 bg-background rounded-lg shadow-md">
-                <h2 className="text-xl font-bold flex items-center gap-3 mb-6 border-b pb-4">
-                    <XCircle className="h-6 w-6 text-destructive" />
-                    III. Các trường hợp không được bảo hành
-                </h2>
+            <PolicySection icon={XCircle} title="III. Các trường hợp không được bảo hành">
                 <div className="space-y-8 pt-4 text-base">
                     <div>
                         <h3 className="font-semibold mb-2">Miễn trừ trách nhiệm chung:</h3>
@@ -148,7 +152,7 @@ export default function WarrantyPolicyPage() {
                         </div>
                     </div>
                 </div>
-            </div>
+            </PolicySection>
         </div>
 
         <div className="mt-12 text-center text-sm text-muted-foreground">
