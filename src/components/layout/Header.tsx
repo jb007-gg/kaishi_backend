@@ -30,7 +30,7 @@ const navLinks = [
   { href: '/e-scooters', label: 'Xe máy điện' },
   { href: '/accessories', label: 'Phụ kiện' },
   {
-    label: 'Dịch Vụ Bảo Hành & Hướng Dẫn Sử Dụng',
+    label: 'Dịch Vụ',
     children: [
       {
         href: '/warranty-policy',
@@ -124,15 +124,20 @@ export function Header() {
                   <NavigationMenuItem key={link.label}>
                     <NavigationMenuTrigger>{link.label}</NavigationMenuTrigger>
                     <NavigationMenuContent>
-                      <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                       <ul className="grid w-[250px] p-2">
                         {link.children.map((component) => (
-                          <ListItem
-                            key={component.title}
-                            title={component.title}
-                            href={component.href}
-                          >
-                            {component.description}
-                          </ListItem>
+                           <li key={component.title}>
+                            <NavigationMenuLink asChild>
+                              <Link
+                                href={component.href}
+                                className={cn(
+                                  'block select-none rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground'
+                                )}
+                              >
+                                <div className="text-sm font-medium">{component.title}</div>
+                              </Link>
+                            </NavigationMenuLink>
+                          </li>
                         ))}
                       </ul>
                     </NavigationMenuContent>
