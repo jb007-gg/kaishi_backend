@@ -41,17 +41,18 @@ const FeatureItem = ({
                     src={feature.imageUrl}
                     alt={feature.title || 'Feature image'}
                     fill
-                    className="object-contain p-2 bg-white"
+                    className="object-contain"
                     data-ai-hint="scooter part"
                 />
             </div>
         )}
-        <div className="mt-1">
-            {feature.title && <h3 className="font-semibold text-sm text-center w-full">{feature.title}</h3>}
+        <div className="mt-1 w-full max-w-[200px]">
+            {feature.title && <h3 className="font-semibold text-sm">{feature.title}</h3>}
         </div>
         </div>
     );
 };
+
 
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
   const hasFeatures = scooter.productFeatures && scooter.productFeatures.length > 0 && scooter.productFeatures.some(f => f.imageUrl || f.title);
@@ -340,7 +341,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   return (
     <div className="bg-gray-50 dark:bg-black">
-      <div className="bg-gray-50 dark:bg-black py-4">
+        <div className="bg-gray-50 dark:bg-black py-4">
         <div className="container mx-auto px-4">
            <motion.div
             initial={{ opacity: 0, y: -20 }}
