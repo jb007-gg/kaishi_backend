@@ -206,12 +206,11 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const uploadFile = (
     file: File,
     path: string,
-    onProgress: (id: string, progress: number) => void
-  ): Promise<{ url: string; fileId: string }> => {
+    onProgress: (progress: number) => void
+  ): Promise<string> => {
     return new Promise((resolve, reject) => {
       const { storage } = initializeFirebase();
-      const fileId = `${uuidv4()}-${file.name}`;
-      const fullPath = `${path}/${fileId}`;
+      const fullPath = `${path}/${uuidv4()}-${file.name}`;
       const fileRef = storageRef(storage, fullPath);
       const uploadTask = uploadBytesResumable(fileRef, file);
   
@@ -219,20 +218,20 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         'state_changed',
         (snapshot) => {
           const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-          onProgress(fileId, progress);
+          onProgress(progress);
         },
         (error) => {
           console.error('Upload failed:', error);
-          onProgress(fileId, -1); // Indicate error
+          onProgress(-1); // Indicate error
           reject(error);
         },
         async () => {
           try {
             const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-            resolve({ url: downloadURL, fileId });
+            resolve(downloadURL);
           } catch (error) {
             console.error('Failed to get download URL:', error);
-            onProgress(fileId, -1); // Indicate error
+            onProgress(-1); // Indicate error
             reject(error);
           }
         }
@@ -255,24 +254,24 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       return;
     }
   
-    let fileId: string | null = null;
+    const fileId = `${uuidv4()}-${file.name}`;
   
-    const onProgress = (id: string, progress: number) => {
-      fileId = id;
-      if (progress < 0) { // Error case
+    const onProgress = (progress: number) => {
+        setUploadProgress((prev) => ({ ...prev, [fileId]: progress }));
+    };
+  
+    const cleanup = () => {
         setUploadProgress((prev) => {
-          const newProgress = { ...prev };
-          delete newProgress[id];
-          return newProgress;
+            const newProgress = { ...prev };
+            delete newProgress[fileId];
+            return newProgress;
         });
-      } else {
-        setUploadProgress((prev) => ({ ...prev, [id]: progress }));
-      }
     };
   
     try {
-      const result = await uploadFile(file, `${path}/${slug}`, onProgress);
-      onSuccess(result.url);
+      onProgress(0); // Start progress
+      const url = await uploadFile(file, `${path}/${slug}`, (progress) => onProgress(progress));
+      onSuccess(url);
       toast({
         title: 'Thành công',
         description: 'Ảnh đã được tải lên.',
@@ -284,14 +283,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         description: 'Không thể tải ảnh lên.',
       });
     } finally {
-      // Cleanup progress bar after success or failure
-      if (fileId) {
-        setUploadProgress((prev) => {
-          const newProgress = { ...prev };
-          delete newProgress[fileId!];
-          return newProgress;
-        });
-      }
+      cleanup();
     }
   };
 
@@ -626,9 +618,12 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 {Object.keys(uploadProgress).length > 0 && (
                     <Card>
                         <CardHeader><CardTitle>Đang tải lên...</CardTitle></CardHeader>
-                        <CardContent className="space-y-2">
+                        <CardContent className="space-y-4">
                             {Object.entries(uploadProgress).map(([id, progress]) => (
-                                <Progress key={id} value={progress} className="w-full" />
+                               <div key={id} className="space-y-1">
+                                    <p className="text-sm text-muted-foreground truncate w-full max-w-xs">{id.substring(id.indexOf('-') + 1)}</p>
+                                    <Progress value={progress} className="w-full" />
+                               </div>
                             ))}
                         </CardContent>
                     </Card>
@@ -700,3 +695,4 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
+
