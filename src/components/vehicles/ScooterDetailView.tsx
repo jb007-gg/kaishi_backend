@@ -1,11 +1,8 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
 import type { Scooter, DetailedSpecs, ScooterColor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -15,6 +12,7 @@ import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ShieldCheck, Droplets, Gem, Settings2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { scooters } from '@/lib/data';
 
 
 const FeatureItem = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string }) => (
@@ -222,28 +220,39 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
 
 
 export function ScooterDetailView({ productId }: { productId: string }) {
-  const firestore = useFirestore();
+  const [scooter, setScooter] = useState<Scooter | null>(null);
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
   const [currentImage, setCurrentImage] = useState<string | null>(null);
-
-  const productRef = useMemoFirebase(
-    () => (firestore && productId ? doc(firestore, 'products', productId) : null),
-    [firestore, productId]
-  );
-  
-  const { data: scooter, isLoading, error } = useDoc<Scooter>(productRef);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (scooter) {
-      const initialColor = scooter.colors?.[0];
+    setIsLoading(true);
+    const foundScooter = scooters.find(s => s.slug === productId);
+
+    if (foundScooter) {
+      setScooter(foundScooter);
+      const initialColor = foundScooter.colors?.[0];
       if (initialColor) {
         setSelectedColor(initialColor);
-        setCurrentImage(initialColor.imageUrl ?? scooter.coverImage ?? null);
-      } else if (scooter.coverImage) {
-        setCurrentImage(scooter.coverImage);
+        setCurrentImage(initialColor.imageUrl ?? foundScooter.coverImage ?? null);
+      } else if (foundScooter.coverImage) {
+        setCurrentImage(foundScooter.coverImage);
       }
+    } else {
+      setScooter(null);
     }
-  }, [scooter]);
+    
+    // Simulate loading delay
+    const timer = setTimeout(() => {
+        setIsLoading(false);
+        if (!foundScooter) {
+            notFound();
+        }
+    }, 200);
+
+    return () => clearTimeout(timer);
+  }, [productId]);
+
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
@@ -254,14 +263,9 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     return <DetailPageLoading />;
   }
 
-  if (error) {
-    console.error("Firestore error:", error);
-    return <div className="text-center py-20 bg-background">Đã có lỗi xảy ra khi tải dữ liệu sản phẩm.</div>
-  }
-
-  // After loading, if there's no data and no error, then the document doesn't exist.
   if (!scooter) {
-    notFound();
+    // This will be caught by the notFound() in useEffect, but as a fallback
+    return notFound();
   }
 
   const { name, highlights, colors } = scooter;
@@ -368,7 +372,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
 
         {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
         
-        <ConsultationForm />
+        <ConsultationForm scooters={[scooter]} />
 
         <div className="bg-white dark:bg-black">
             <BestSellerSection />
