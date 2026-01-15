@@ -9,6 +9,60 @@ export interface Accessory {
 
 export const ALL_ACCESSORIES: Accessory[] = [
     {
+        id: 'denhauxem',
+        name: 'Đèn hậu xe X-Men',
+        imageUrl: '/images/pk/denhauxem.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'denhauxes2',
+        name: 'Đèn hậu xe S2',
+        imageUrl: '/images/pk/denhauxes2.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'denhauxevespadentron',
+        name: 'Đèn hậu Vespa đèn tròn',
+        imageUrl: '/images/pk/denhauxevespadentron.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'denhauxevespadenvuong',
+        name: 'Đèn hậu Vespa đèn vuông',
+        imageUrl: '/images/pk/denhauxevespadenvuong.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'denhauxexmanii',
+        name: 'Đèn hậu xe X-Men II',
+        imageUrl: '/images/pk/denhauxexmanii.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'denphaxes2',
+        name: 'Đèn pha xe S2',
+        imageUrl: '/images/pk/denphaxes2.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'denphaxevespa',
+        name: 'Đèn pha xe Vespa',
+        imageUrl: '/images/pk/denphaxevespa.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'denphaxexmanii',
+        name: 'Đèn pha xe X-Men II',
+        imageUrl: '/images/pk/denphaxexmanii.webp',
+        category: 'Đèn'
+    },
+    {
+        id: 'densoibienxes2',
+        name: 'Đèn soi biển xe S2',
+        imageUrl: '/images/pk/densoibienxes2.webp',
+        category: 'Đèn'
+    },
+    {
         id: 'bonhuadauxes2',
         name: 'Bộ nhựa đầu xe S2',
         imageUrl: '/images/pk/bonhuadauxes2.webp',
@@ -67,60 +121,6 @@ export const ALL_ACCESSORIES: Accessory[] = [
         name: 'Bộ ốp nhựa xe X-Men',
         imageUrl: '/images/pk/copxemopbinhxemmatnatruocxemchanbuntruocxem.webp',
         category: 'Dàn áo'
-    },
-    {
-        id: 'denhauxem',
-        name: 'Đèn hậu xe X-Men',
-        imageUrl: '/images/pk/denhauxem.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'denhauxes2',
-        name: 'Đèn hậu xe S2',
-        imageUrl: '/images/pk/denhauxes2.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'denhauxevespadentron',
-        name: 'Đèn hậu Vespa đèn tròn',
-        imageUrl: '/images/pk/denhauxevespadentron.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'denhauxevespadenvuong',
-        name: 'Đèn hậu Vespa đèn vuông',
-        imageUrl: '/images/pk/denhauxevespadenvuong.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'denhauxexmanii',
-        name: 'Đèn hậu xe X-Men II',
-        imageUrl: '/images/pk/denhauxexmanii.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'denphaxes2',
-        name: 'Đèn pha xe S2',
-        imageUrl: '/images/pk/denphaxes2.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'denphaxevespa',
-        name: 'Đèn pha xe Vespa',
-        imageUrl: '/images/pk/denphaxevespa.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'denphaxexmanii',
-        name: 'Đèn pha xe X-Men II',
-        imageUrl: '/images/pk/denphaxexmanii.webp',
-        category: 'Đèn'
-    },
-    {
-        id: 'densoibienxes2',
-        name: 'Đèn soi biển xe S2',
-        imageUrl: '/images/pk/densoibienxes2.webp',
-        category: 'Đèn'
     },
     {
         id: 'donghoxes2',
