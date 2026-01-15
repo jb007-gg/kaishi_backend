@@ -228,7 +228,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         },
         (error) => {
           console.error('Upload failed:', error);
-          onProgress(-1); // Indicate error
           reject(error);
         },
         async () => {
@@ -237,7 +236,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
             resolve(downloadURL);
           } catch (error) {
             console.error('Failed to get download URL:', error);
-            onProgress(-1); // Indicate error
             reject(error);
           }
         }
@@ -261,14 +259,19 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     }
   
     const fileId = `${uuidv4()}-${file.name}`;
-  
-    const onProgress = (progress: number) => {
-        setUploadProgress((prev) => ({ ...prev, [fileId]: progress }));
-    };
+    const cleanup = () => {
+        setUploadProgress((prev) => {
+            const newProgress = { ...prev };
+            delete newProgress[fileId];
+            return newProgress;
+        });
+    }
   
     try {
-      onProgress(0); // Start progress
-      const url = await uploadFile(file, `${path}/${slug}`, (progress) => onProgress(progress));
+      setUploadProgress((prev) => ({ ...prev, [fileId]: 0 }));
+      const url = await uploadFile(file, `${path}/${slug}`, (progress) => {
+          setUploadProgress((prev) => ({ ...prev, [fileId]: progress }));
+      });
       onSuccess(url);
       toast({
         title: 'Thành công',
@@ -281,12 +284,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         description: 'Không thể tải ảnh lên.',
       });
     } finally {
-      // Cleanup progress bar
-      setUploadProgress((prev) => {
-          const newProgress = { ...prev };
-          delete newProgress[fileId];
-          return newProgress;
-      });
+      cleanup();
     }
   };
 
@@ -580,7 +578,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {galleryFields.map((field, index) => (
                                 <div key={field.id} className="relative aspect-square">
-                                    <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    {field.value && <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
                                     <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
                                         <X className="h-4 w-4" />
                                     </Button>
@@ -601,7 +599,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {certificateFields.map((field, index) => (
                                 <div key={field.id} className="relative aspect-square">
-                                    <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    {field.value && <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />}
                                     <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
                                         <X className="h-4 w-4" />
                                     </Button>
@@ -691,3 +689,5 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
+
+    
