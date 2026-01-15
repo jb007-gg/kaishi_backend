@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -304,8 +305,9 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
 
   const selectedImage = useMemo(() => {
-    return selectedColor?.imageUrl || scooter?.coverImage || null;
-  }, [selectedColor, scooter]);
+    if (!selectedColor) return null;
+    return selectedColor.imageUrl;
+  }, [selectedColor]);
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
