@@ -67,7 +67,7 @@ const ProductFeaturesSection = () => {
     return (
         <section className="py-20 bg-gray-50 dark:bg-black">
             <div className="container mx-auto px-4">
-                <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-center">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                     {/* Left Features */}
                     <div className="space-y-8 flex flex-col items-center lg:items-end">
                         {leftFeatures.map(feature => (
@@ -78,17 +78,6 @@ const ProductFeaturesSection = () => {
                                 <p className="text-sm font-semibold">{feature.title}</p>
                             </div>
                         ))}
-                    </div>
-
-                    {/* Center Image */}
-                    <div className="lg:col-span-2 text-center order-first lg:order-none">
-                         <div className="flex justify-center items-center mb-4">
-                            <Image src="/logo-icon.png" alt="Kaishi Logo" width={40} height={40} />
-                            <span className="ml-2 text-2xl font-bold tracking-widest">KAISHI</span>
-                         </div>
-                         <p className="text-sm text-muted-foreground mb-2">Kaishi - Đi là thích</p>
-                         <h2 className="text-7xl font-bold text-yellow-400 mb-6">{mainImage.title}</h2>
-                         <Image src={mainImage.src} alt={mainImage.alt} width={600} height={600} className="mx-auto object-contain" />
                     </div>
                     
                     {/* Right Features */}
