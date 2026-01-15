@@ -293,6 +293,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   useEffect(() => {
     if (scooter) {
+      // Set initial color and image only once when scooter data is loaded
       if (!selectedColor) {
         const initialColor = scooter.colors?.[0];
         if (initialColor) {
@@ -308,13 +309,8 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
-    if(color.imageUrl) {
-        setSelectedImage(color.imageUrl);
-    } else if (scooter?.coverImage) {
-        setSelectedImage(scooter.coverImage);
-    } else {
-        setSelectedImage(null);
-    }
+    // Use the color's specific image if available, otherwise fall back to the main cover image.
+    setSelectedImage(color.imageUrl || scooter?.coverImage || null);
   };
 
   if (isLoading || scooterData === null) {
