@@ -2,10 +2,10 @@
 import type { Scooter, DetailedSpecs } from './types';
 
 const zgooSpecs: DetailedSpecs = {
-  weight: '75',
+  weight: '75kg',
   dimensions: '1720 x 700 x 1050',
-  wheelbase: '1250',
-  tires: '10 x 3.0',
+  wheelbase: '1250mm',
+  tires: 'Lốp không săm 10x3.0',
   motor: 'Inhub',
   brakes: 'Phanh Cơ / Cơ',
   display: 'LCD',
@@ -16,15 +16,13 @@ const zgooSpecs: DetailedSpecs = {
 
 const gogoSSpecs: DetailedSpecs = {
   ...zgooSpecs,
-  weight: '90',
-  rangePerCharge: 'Khoảng 80 km',
+  weight: '90kg',
   maxSpeed: '45 km/h',
 };
 
 const fushikaS1Specs: DetailedSpecs = {
   ...zgooSpecs,
-  weight: '85',
-  rangePerCharge: 'Khoảng 75 km',
+  weight: '85kg',
   maxSpeed: '42 km/h',
 };
 
@@ -37,6 +35,11 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Urban', 'Commuter'],
     coverImage: '/images/products/daruma.png',
     galleryImages: ['/images/products/daruma.png', '/images/products/daruma-white.png'],
+    certificateImages: [
+      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.appspot.com/o/certificates%2Fchung-nhan-1.jpg?alt=media',
+      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.appspot.com/o/certificates%2Fchung-nhan-2.jpg?alt=media',
+      'https://firebasestorage.googleapis.com/v0/b/studio-6966167154-6fbaa.appspot.com/o/certificates%2Fchung-nhan-3.jpg?alt=media',
+    ],
     highlights: {
       maxSpeed: '39 km/h',
       range: '70 km',
@@ -56,6 +59,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Style', 'Premium'],
     coverImage: '/images/products/gogo-s.png',
     galleryImages: ['/images/products/gogo-s.png'],
+    certificateImages: [],
     highlights: {
       maxSpeed: '45 km/h',
       range: '80 km',
@@ -74,6 +78,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Performance', 'Sport'],
     coverImage: '/images/products/fushika-s1.png',
     galleryImages: ['/images/products/fushika-s1.png'],
+    certificateImages: [],
     highlights: {
       maxSpeed: '42 km/h',
       range: '75 km',
@@ -92,6 +97,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Sporty', 'Powerful'],
     coverImage: '/images/products/xman-ii.png',
     galleryImages: ['/images/products/xman-ii.png'],
+    certificateImages: [],
     highlights: {
       maxSpeed: '50 km/h',
       range: '80 km',
@@ -110,6 +116,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Compact', 'Efficient'],
     coverImage: '/images/products/k-one-x.png',
     galleryImages: ['/images/products/k-one-x.png'],
+    certificateImages: [],
     highlights: { maxSpeed: '40 km/h', range: '60 km', trunkCapacity: '12 lít' },
     colors: [{ name: 'Bạc', hex: '#C0C0C0', imageUrl: '/images/products/k-one-x.png' }],
     detailedSpecs: { ...zgooSpecs },
@@ -122,6 +129,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Sporty', 'Agile'],
     coverImage: '/images/products/tennis.png',
     galleryImages: ['/images/products/tennis.png'],
+    certificateImages: [],
     highlights: { maxSpeed: '45 km/h', range: '70 km', trunkCapacity: '16 lít' },
     colors: [{ name: 'Vàng', hex: '#FFD700', imageUrl: '/images/products/tennis.png' }],
     detailedSpecs: { ...gogoSSpecs },
@@ -134,6 +142,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Classic', 'Stylish'],
     coverImage: '/images/products/fushima.png',
     galleryImages: ['/images/products/fushima.png'],
+    certificateImages: [],
     highlights: { maxSpeed: '45 km/h', range: '75 km', trunkCapacity: '18 lít' },
     colors: [{ name: 'Xanh Đậm', hex: '#00008B', imageUrl: '/images/products/fushima.png' }],
     detailedSpecs: { ...fushikaS1Specs },
@@ -146,6 +155,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Reliable', 'Practical'],
     coverImage: '/images/products/k-one.png',
     galleryImages: ['/images/products/k-one.png'],
+    certificateImages: [],
     highlights: { maxSpeed: '40 km/h', range: '65 km', trunkCapacity: '15 lít' },
     colors: [{ name: 'Xám', hex: '#808080', imageUrl: '/images/products/k-one.png' }],
     detailedSpecs: { ...zgooSpecs },
@@ -158,6 +168,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Futuristic', 'Smart'],
     coverImage: '/images/products/s-one.png',
     galleryImages: ['/images/products/s-one.png'],
+    certificateImages: [],
     highlights: { maxSpeed: '48 km/h', range: '75 km', trunkCapacity: '18 lít' },
     colors: [{ name: 'Xanh Cyan', hex: '#00FFFF', imageUrl: '/images/products/s-one.png' }],
     detailedSpecs: { ...gogoSSpecs, maxSpeed: '48 km/h' },
@@ -170,6 +181,7 @@ export const scooters: Scooter[] = [
     tags: ['E-Scooter', 'Luxury', 'Performance'],
     coverImage: '/images/products/s-five.png',
     galleryImages: ['/images/products/s-five.png'],
+    certificateImages: [],
     highlights: { maxSpeed: '55 km/h', range: '90 km', trunkCapacity: '22 lít' },
     colors: [{ name: 'Đen Mờ', hex: '#2C2C2C', imageUrl: '/images/products/s-five.png' }],
     detailedSpecs: { ...gogoSSpecs, maxSpeed: '55 km/h', battery: 'Lithium-ion' },
