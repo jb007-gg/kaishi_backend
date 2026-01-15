@@ -80,7 +80,7 @@ const formSchema = z.object({
   category: z.string().default('scooter'),
   coverImage: z.string().optional(),
   galleryImages: z.array(z.string()).default([]),
-  certificateImages: z.array(z.string()).default([]),
+  certificateImages: z.array(z.string()).max(2, "Bạn chỉ có thể tải lên tối đa 2 ảnh chứng chỉ.").default([]),
   colors: z.array(colorSchema).default([]),
   productFeatures: z.array(featureSchema).default(Array(4).fill({ title: '', description: '', imageUrl: '' })),
   description: z.string().optional(),
@@ -232,7 +232,12 @@ const uploadFile = (file: File, path: string): Promise<string> => {
       async () => {
         try {
           const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-          cleanup();
+          // Only cleanup on success or final failure to ensure progress is visible
+          setUploadProgress(prev => {
+            const newProgress = { ...prev };
+            delete newProgress[fileId];
+            return newProgress;
+          });
           resolve(downloadURL);
         } catch (error) {
           console.error("Failed to get download URL:", error);
@@ -263,8 +268,8 @@ const uploadFile = (file: File, path: string): Promise<string> => {
   };
   
   const handleGalleryImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || []);
-    if (files.length === 0) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
 
     const slug = productId || form.getValues('slug');
     if (!slug) {
@@ -273,26 +278,28 @@ const uploadFile = (file: File, path: string): Promise<string> => {
     }
 
     try {
-        const urls = await Promise.all(
-            files.map(file => uploadFile(file, `products/${slug}/gallery`))
-        );
-        urls.forEach(url => appendGallery(url));
+        const url = await uploadFile(file, `products/${slug}/gallery`);
+        appendGallery(url);
     } catch (error) {
-        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Một hoặc nhiều ảnh đã không tải lên được.' });
+        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải ảnh lên.' });
     }
   };
   
   const handleCertificateImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = Array.from(e.target.files || []);
-    if (files.length === 0) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const currentImages = form.getValues('certificateImages');
+    if (currentImages.length >= 2) {
+      toast({ variant: 'destructive', title: 'Đã đạt giới hạn', description: 'Bạn chỉ có thể tải lên tối đa 2 ảnh chứng chỉ.' });
+      return;
+    }
     
     try {
-        const urls = await Promise.all(
-            files.map(file => uploadFile(file, 'certificates'))
-        );
-        urls.forEach(url => appendCertificate(url));
+        const url = await uploadFile(file, 'certificates');
+        appendCertificate(url);
     } catch (error) {
-        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Một hoặc nhiều ảnh chứng chỉ đã không tải lên được.' });
+        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải ảnh chứng chỉ lên.' });
     }
   };
 
@@ -530,7 +537,7 @@ const uploadFile = (file: File, path: string): Promise<string> => {
                     </CardContent>
                 </Card>
                  <Card>
-                    <CardHeader><CardTitle>Mô tả chi tiết</CardTitle></CardHeader>
+                    <CardHeader><CardTitle>Mô tả chi tiết</CardHeader></CardHeader>
                     <CardContent>
                         <FormField control={form.control} name="description" render={({ field }) => (
                             <FormItem><FormLabel>Nội dung mô tả</FormLabel><FormControl><Textarea {...field} rows={10} placeholder="Viết mô tả sản phẩm ở đây..." value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
@@ -568,10 +575,10 @@ const uploadFile = (file: File, path: string): Promise<string> => {
                         <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
                             <div className="space-y-1 text-center">
                                 <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
+                                <p className="text-sm text-muted-foreground">Bấm để tải lên ảnh</p>
                             </div>
                         </label>
-                        <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
+                        <Input id="gallery-images-upload" type="file" accept="image/*" className="hidden" onChange={handleGalleryImagesUpload} />
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {galleryFields.map((field, index) => (
                                 field.value && (
@@ -587,15 +594,18 @@ const uploadFile = (file: File, path: string): Promise<string> => {
                     </CardContent>
                 </Card>
                  <Card>
-                    <CardHeader><CardTitle>Ảnh Chứng Chỉ</CardTitle><CardDescription>Tải lên các ảnh chứng nhận, kiểm định chất lượng cho sản phẩm.</CardDescription></CardHeader>
+                    <CardHeader>
+                        <CardTitle>Ảnh Chứng Chỉ</CardTitle>
+                        <CardDescription>Tải lên các ảnh chứng nhận, kiểm định chất lượng cho sản phẩm. (Tối đa 2 ảnh)</CardDescription>
+                    </CardHeader>
                     <CardContent>
                         <label htmlFor="certificate-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
                             <div className="space-y-1 text-center">
                                 <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
+                                <p className="text-sm text-muted-foreground">Bấm để tải lên ảnh</p>
                             </div>
                         </label>
-                        <Input id="certificate-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleCertificateImagesUpload} />
+                        <Input id="certificate-images-upload" type="file" accept="image/*" className="hidden" onChange={handleCertificateImagesUpload} />
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {certificateFields.map((field, index) => (
                                 field.value && (
@@ -608,6 +618,7 @@ const uploadFile = (file: File, path: string): Promise<string> => {
                                 )
                             ))}
                         </div>
+                        <FormMessage>{form.formState.errors.certificateImages?.message}</FormMessage>
                     </CardContent>
                 </Card>
                 {Object.keys(uploadProgress).length > 0 && (
@@ -687,7 +698,5 @@ const uploadFile = (file: File, path: string): Promise<string> => {
     </Form>
   );
 }
-
-    
 
     
