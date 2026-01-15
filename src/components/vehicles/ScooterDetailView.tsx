@@ -23,13 +23,11 @@ const ConsultationForm = dynamic(
 const FeatureItem = ({
   imageSrc,
   title,
-  description,
   className,
   align = 'left',
 }: {
   imageSrc: string;
   title: string;
-  description: string;
   className?: string;
   align?: 'left' | 'right';
 }) => (
@@ -50,7 +48,6 @@ const FeatureItem = ({
     </div>
     <div className={cn("mt-1", align === 'right' ? 'text-right' : 'text-left')}>
       <h3 className="font-bold text-sm uppercase">{title}</h3>
-      <p className="text-xs text-muted-foreground mt-1 max-w-[200px]">{description}</p>
     </div>
   </div>
 );
@@ -58,24 +55,24 @@ const FeatureItem = ({
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
     const features = [
         {
-            imageSrc: "https://picsum.photos/seed/shock-absorber/400/400",
-            title: "Giảm xóc lò xo",
-            description: "Hệ thống giảm xóc êm ái, an toàn trên mọi địa hình."
+            imageSrc: "https://picsum.photos/seed/scooter-trunk/400/400",
+            title: "Cốp siêu rộng",
+            align: 'right'
         },
         {
-            imageSrc: "https://picsum.photos/seed/e-meter/400/400",
-            title: "Đồng hồ điện tử",
-            description: "Hiển thị đầy đủ thông số, giao diện hiện đại."
-        },
-        {
-            imageSrc: "https://picsum.photos/seed/e-motor/400/400",
+            imageSrc: "https://picsum.photos/seed/scooter-motor/400/400",
             title: "Động cơ mạnh mẽ",
-            description: "Động cơ thế hệ mới, vận hành bền bỉ, chống nước tuyệt đối."
+            align: 'right'
         },
         {
-            imageSrc: "https://picsum.photos/seed/e-brake/400/400",
-            title: "Phanh cơ chống trượt",
-            description: "Hệ thống phanh an toàn, xử lý tình huống bất ngờ hiệu quả."
+            imageSrc: "https://picsum.photos/seed/disc-brake/400/400",
+            title: "Phanh đĩa chống trượt",
+            align: 'left'
+        },
+        {
+            imageSrc: "https://picsum.photos/seed/led-display/400/400",
+            title: "Đồng hồ LED",
+            align: 'left'
         },
     ];
 
@@ -84,8 +81,8 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
                     <div className="space-y-10 flex flex-col items-center sm:items-start">
-                        <FeatureItem {...features[0]} align="right"/>
-                        <FeatureItem {...features[1]} align="right"/>
+                        <FeatureItem {...features[0]} />
+                        <FeatureItem {...features[1]} />
                     </div>
                     
                     <div className="relative aspect-square max-w-md mx-auto lg:max-w-none order-first lg:order-none">
@@ -100,8 +97,8 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
                     </div>
                     
                     <div className="space-y-10 flex flex-col items-center sm:items-end">
-                        <FeatureItem {...features[2]} align="left" />
-                        <FeatureItem {...features[3]} align="left" />
+                        <FeatureItem {...features[2]} />
+                        <FeatureItem {...features[3]} />
                     </div>
                 </div>
             </div>
@@ -238,7 +235,7 @@ interface ColorSelectorProps {
 
 const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, onColorSelect }) => {
   return (
-    <div className="flex flex-col items-center lg:items-start gap-3">
+    <div className="flex flex-col items-center lg:items-end gap-3">
       <h3 className="text-sm font-semibold text-muted-foreground">Chọn màu:</h3>
       <div className="flex justify-center lg:justify-start items-center gap-2">
         {colors.map((color) => (
