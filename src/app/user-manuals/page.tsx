@@ -1,7 +1,7 @@
 
 'use client';
 
-import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike } from 'lucide-react';
+import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike, PauseCircle } from 'lucide-react';
 import Image from 'next/image';
 
 const Section = ({ title, icon: Icon, children }: { title: string, icon: React.ElementType, children: React.ReactNode }) => (
@@ -21,6 +21,13 @@ const SubSection = ({ title, children }: { title: string, children: React.ReactN
         <h3 className="text-xl font-semibold mb-4">{title}</h3>
         {children}
     </div>
+);
+
+const OperationGuideItem = ({ icon: Icon, colorClass, text }: { icon: React.ElementType, colorClass: string, text: string }) => (
+    <li className="flex items-start gap-3">
+        <Icon className={`h-5 w-5 mt-1 flex-shrink-0 ${colorClass}`} />
+        <p className="text-muted-foreground">{text}</p>
+    </li>
 );
 
 export default function UserManualsPage() {
@@ -68,22 +75,33 @@ export default function UserManualsPage() {
                     <li>Chân trái chạm đất, chân phải để lên bàn đạp, tay phải đồng thời điều chỉnh vặn tay ga từ từ vào trong (ngược kim đồng hồ).</li>
                 </ul>
             </Section>
-
-            <Section title="CHẠY XE" icon={Car}>
-                <ol className="list-decimal pl-6 space-y-3">
-                    <li>Khi xe vừa khởi động bạn nên tăng tốc của xe chầm chậm, không nên tức thời vặn hết ga để tránh làm hư hỏng nguyên kiện điện và lãng phí điện cũng như đảm bảo sự an toàn.</li>
-                    <li>Trong quá trình sử dụng xe nên cố gắng ít thắng(phanh) xe và ít khởi động xe để tiết kiệm điện.</li>
-                    <li>Không nên chạy xe quá tải trọng cho phép của nhà sản xuất.</li>
-                    <li>Sử dụng đèn, còi báo hiệu để đảm bảo an toàn khi tham gia giao thông.</li>
-                </ol>
-            </Section>
-
-            <Section title="DỪNG XE" icon={ParkingSquare}>
-                 <ol className="list-decimal pl-6 space-y-3">
-                    <li>Khi dừng xe hoặc khi xuống xe để dắt xe thì bạn nên tắt công tắc điện để tránh vô ý vặn tay ga khiến xe đột nhiên khởi động gây nguy hiểm.</li>
-                    <li>Nên khóa cổ xe để đảm bảo an toàn cho xe của bạn.</li>
-                </ol>
-            </Section>
+            
+            <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-8 my-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 className="flex items-center gap-3 text-xl font-bold mb-4">
+                            <PlayCircle className="h-6 w-6 text-green-500" />
+                            Vận Hành Xe
+                        </h3>
+                        <ul className="space-y-4">
+                           <OperationGuideItem icon={CheckSquare} colorClass="text-green-500" text="Khi mới khởi động, hãy tăng tốc từ từ, không vặn hết ga ngay để bảo vệ linh kiện và tiết kiệm điện." />
+                           <OperationGuideItem icon={CheckSquare} colorClass="text-green-500" text="Hạn chế phanh gấp và tăng tốc đột ngột trong quá trình di chuyển để tối ưu hóa lượng điện tiêu thụ." />
+                           <OperationGuideItem icon={CheckSquare} colorClass="text-green-500" text="Không chở quá tải trọng cho phép của nhà sản xuất để đảm bảo an toàn và độ bền cho xe." />
+                           <OperationGuideItem icon={CheckSquare} colorClass="text-green-500" text="Sử dụng đèn, còi báo hiệu đầy đủ khi tham gia giao thông để đảm bảo an toàn cho bản thân và người khác." />
+                        </ul>
+                    </div>
+                     <div>
+                        <h3 className="flex items-center gap-3 text-xl font-bold mb-4">
+                            <PauseCircle className="h-6 w-6 text-red-500" />
+                            Dừng Xe An Toàn
+                        </h3>
+                        <ul className="space-y-4">
+                           <OperationGuideItem icon={CheckSquare} colorClass="text-red-500" text="Khi dừng xe hoặc xuống dắt bộ, hãy tắt công tắc nguồn để tránh vô ý vặn tay ga gây nguy hiểm." />
+                           <OperationGuideItem icon={CheckSquare} colorClass="text-red-500" text="Luôn khóa cổ xe khi đỗ để đảm bảo an toàn, phòng chống mất cắp." />
+                        </ul>
+                    </div>
+                </div>
+            </div>
 
              <Section title="GIỮ GÌN XE HÀNG NGÀY" icon={CheckSquare}>
                 <ol className="list-decimal pl-6 space-y-3">
