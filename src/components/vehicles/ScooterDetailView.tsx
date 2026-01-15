@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -291,8 +292,6 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   useEffect(() => {
     if (scooter && scooter.colors && scooter.colors.length > 0) {
-      // If a color is already selected, try to find it in the new scooter's color list
-      // Otherwise, default to the first color
       const currentSelectedColorExists = selectedColor && scooter.colors.some(c => c.name === selectedColor.name);
       if (!currentSelectedColorExists) {
         setSelectedColor(scooter.colors[0]);
@@ -304,9 +303,9 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
 
   const selectedImage = useMemo(() => {
-    if (!selectedColor) return null;
-    return selectedColor.imageUrl;
-  }, [selectedColor]);
+    if (!selectedColor) return scooter?.coverImage;
+    return selectedColor.imageUrl || scooter?.coverImage;
+  }, [selectedColor, scooter?.coverImage]);
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
@@ -326,7 +325,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   return (
     <div className="bg-gray-50 dark:bg-black">
-      <div className="bg-white dark:bg-gray-950/50 py-4">
+      <div className="bg-gray-50 dark:bg-black py-4">
         <div className="container mx-auto px-4">
            <motion.div
             initial={{ opacity: 0, y: -20 }}
@@ -342,7 +341,6 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
       
       <div className="container mx-auto px-4 pt-8 pb-16 relative">
           <div className="relative z-10 grid grid-cols-12 items-center w-full">
-            {/* LEFT SPECS */}
             <motion.div 
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
@@ -369,7 +367,6 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
                 )}
             </motion.div>
 
-            {/* CENTER IMAGE */}
             <motion.div
                 initial={{ opacity: 0, scale: 0.8 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -402,7 +399,6 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
                 </AnimatePresence>
             </motion.div>
 
-            {/* RIGHT CONTROLS */}
             <motion.div 
                 initial={{ opacity: 0, x: 50 }}
                 animate={{ opacity: 1, x: 0 }}
