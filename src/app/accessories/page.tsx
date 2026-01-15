@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -26,20 +27,25 @@ export default function AccessoriesPage() {
       acc.name.toLowerCase().includes(searchTerm.toLowerCase())
     );
 
-    switch (sortOrder) {
-      case 'name-asc':
-        accessories.sort((a, b) => a.name.localeCompare(b.name));
-        break;
-      case 'name-desc':
-        accessories.sort((a, b) => b.name.localeCompare(a.name));
-        break;
-      case 'price-asc':
-        accessories.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
-        break;
-      case 'price-desc':
-        accessories.sort((a, b) => (b.price || 0) - (a.price || 0));
-        break;
-    }
+    accessories.sort((a, b) => {
+      // Prioritize 'Đèn' category
+      if (a.category === 'Đèn' && b.category !== 'Đèn') return -1;
+      if (a.category !== 'Đèn' && b.category === 'Đèn') return 1;
+
+      // Then apply the selected sort order
+      switch (sortOrder) {
+        case 'name-asc':
+          return a.name.localeCompare(b.name);
+        case 'name-desc':
+          return b.name.localeCompare(a.name);
+        case 'price-asc':
+          return (a.price || Infinity) - (b.price || Infinity);
+        case 'price-desc':
+          return (b.price || 0) - (a.price || 0);
+        default:
+          return 0;
+      }
+    });
 
     return accessories;
   }, [searchTerm, sortOrder]);
