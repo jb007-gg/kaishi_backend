@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -6,14 +7,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Badge } from '@/components/ui/badge';
 import {
-  ShieldCheck,
-  Wrench,
-  XCircle,
-  FileText,
-  Clock,
-} from 'lucide-react';
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { FileText, XCircle, AlertTriangle } from 'lucide-react';
 
 const PolicySection = ({
   icon: Icon,
@@ -35,78 +37,82 @@ const PolicySection = ({
   </div>
 );
 
+const warrantyItems = [
+    { stt: 1, category: "KHUNG XE", duration: "36 tháng", details: "Các lỗi hở, đứt mối hàn tại vị trí chịu lực quan trọng trên khung xe được thay mới trong 12 tháng từ ngày mua xe. Lỗi do sử dụng, bảo quản không được bảo hành." },
+    { stt: 2, category: "ĐỘNG CƠ ĐIỆN", duration: "12 tháng", details: "Hư hỏng do tự ý tháo lắp, bị va đập, nứt vỡ, trờn ren, gỉ sét không thuộc phạm vi bảo hành, trừ những lỗi được KAISHI đánh giá là lỗi kĩ thuật sản xuất, lắp ráp." },
+    { stt: 3, category: "BỘ ĐIỀU KHIỂN. BỘ NẠP PIN ACQUY. BỘ ĐỔI NGUỒN.", duration: "12 tháng", details: "Hư hỏng do tự ý tháo dỡ, bị nước vào, va đập, bảo quản, đấu nối sai, sai điện áp, đứt dây, sử dụng cho loại xe khác, không thuộc phạm vi sửa chữa bảo hành." },
+    { stt: 4, category: "ĐÈN PHA + ĐỒNG HỒ", duration: "6 tháng", details: "Gây vỡ, vỏ ngoài không hoàn chỉnh. Lỗi tự ý tháo lắp, bị ẩm mốc, biến dạng không thuộc phạm vi bảo hành." },
+    { stt: 5, category: "PIN/ AC QUY", duration: "12 tháng", details: "Sử dụng loại nạp khác. Sai điện áp. Acquy phồng không thuộc phạm vi bảo hành. Dùng bộ nạp điện cho pin dẫn tới phồng, hỏng không được bảo hành." },
+    { stt: 6, category: "VÀNH NHÔM", duration: "12 tháng", details: "Các khiếm khuyết khi gia công có thể gây ảnh hưởng vận hành xe gây mất an toàn thuộc phạm vi bảo hành. Đâm đổ va quệt trong quá trình sử dụng, bảo quản không đúng cách không thuộc phạm vi bảo hành." },
+    { stt: 8, category: "TAY GA. CỤM CÔNG TẮC. LINH KIỆN KHÁC.", duration: "6 tháng", details: "Trường hợp bong gỉ, bong lớp mạ do hóa chất, va quệt, bảo quản không đúng, không thuộc phạm vi bảo hành." },
+    { stt: 9, category: "CỤM PHANH DẦU", duration: "6 tháng", details: "Bị đứt gãy dây dẫn dầu, gỉ sét các piyon do rây hóa chất hay tác động môi trường nơi sinh sống, không thuộc phạm vi bảo hành." },
+    { stt: 10, category: "GIẢM SÓC TRƯỚC + SAU", duration: "12 tháng", details: "Không bảo hành lỗi do va quệt, đâm đổ, quá tải quy định, dây hóa chất, gỉ sét so chăm sóc bảo quản." },
+    { stt: 11, category: "BỘ KHÓA", duration: "6 tháng", details: "Tất cả các bộ khóa phải đầy đủ, đồng bộ, không bị vam khóa, hay tự ý sửa chữa. Nếu không sẽ không được bảo hành." },
+];
+
 export default function WarrantyPolicyPage() {
   return (
     <div className="bg-gray-50 dark:bg-gray-950">
       <div className="container mx-auto px-4 py-16">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold">
-            Chính sách Bảo hành & Bảo dưỡng
+            Chính sách Bảo hành
           </h1>
           <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
-            Cam kết chất lượng và sự an tâm cho mọi hành trình của bạn cùng
-            Kaishi Việt Nhật.
+            Cảm ơn quý khách hàng đã đặt niềm tin và lựa chọn sản phẩm xe điện của KAISHI VIỆT NHẬT. Để an toàn trong quá trình sử dụng, và đảm bảo các quyền lợi được chăm sóc bảo hành xe, giúp chiếc xe của Quý khách luôn vận hành ổn định, lâu bền nhất, Quý khách vui lòng đọc kỹ nội dung Sổ Bảo Hành & Hướng Dẫn Sử Dụng trước khi vận hành.
           </p>
         </div>
 
         <div className="max-w-4xl mx-auto">
-          <Accordion type="single" collapsible defaultValue="item-1">
+          <Accordion type="single" collapsible defaultValue="item-1" className="w-full">
             <AccordionItem value="item-1">
               <AccordionTrigger className="text-xl font-bold">
-                I. Thời hạn bảo hành
+                I. CHÍNH SÁCH BẢO HÀNH
               </AccordionTrigger>
               <AccordionContent>
-                <div className="space-y-4 pt-4 text-base">
-                  <PolicySection icon={Clock} title="Thời gian áp dụng">
-                    <p>
-                      Tất cả các sản phẩm xe máy điện Kaishi được bảo hành trong
-                      thời gian <strong>24 tháng</strong> kể từ ngày mua hàng.
-                      Riêng bộ phận Ắc quy/Pin Lithium được bảo hành theo chính
-                      sách riêng.
+                <div className="pt-4 text-base">
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead className="w-[50px]">STT</TableHead>
+                                <TableHead>HẠNG MỤC</TableHead>
+                                <TableHead className="w-[150px]">THỜI GIAN</TableHead>
+                                <TableHead>CHI TIẾT</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {warrantyItems.map(item => (
+                                <TableRow key={item.stt}>
+                                    <TableCell>{item.stt}</TableCell>
+                                    <TableCell className="font-medium">{item.category}</TableCell>
+                                    <TableCell>{item.duration}</TableCell>
+                                    <TableCell className="text-xs">{item.details}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                     <p className="text-xs text-muted-foreground mt-4 italic">
+                        “Lỗi kỹ thuật”: là các lỗi xảy ra do chất lượng gia công, lắp ráp hay chất lượng các linh kiện cấu thành.
                     </p>
-                  </PolicySection>
-                  <PolicySection icon={Wrench} title="Bảo dưỡng định kỳ">
-                    <p>
-                      Để đảm bảo xe vận hành tốt nhất, Quý khách vui lòng mang
-                      xe đến đại lý ủy quyền để kiểm tra và bảo dưỡng định kỳ
-                      theo lịch trong sổ bảo hành.
-                    </p>
-                  </PolicySection>
                 </div>
               </AccordionContent>
             </AccordionItem>
 
             <AccordionItem value="item-2">
               <AccordionTrigger className="text-xl font-bold">
-                II. Điều kiện bảo hành
+                II. Những điều cần lưu ý
               </AccordionTrigger>
               <AccordionContent>
-                <div className="space-y-4 pt-4 text-base">
-                  <PolicySection
-                    icon={ShieldCheck}
-                    title="Sản phẩm hợp lệ"
-                  >
-                    <ul className="list-disc list-inside space-y-2">
-                      <li>
-                        Sản phẩm được phân phối chính thức bởi Kaishi Việt Nhật
-                        hoặc các đại lý ủy quyền.
-                      </li>
-                      <li>
-                        Còn trong thời hạn bảo hành được ghi trên sổ bảo hành
-                        hoặc hóa đơn mua hàng.
-                      </li>
-                      <li>
-                        Sản phẩm bị lỗi kỹ thuật do nhà sản xuất trong điều kiện
-                        sử dụng bình thường.
-                      </li>
-                    </ul>
-                  </PolicySection>
-                  <PolicySection icon={FileText} title="Thủ tục yêu cầu">
-                    <p>
-                      Khi có yêu cầu bảo hành, Quý khách vui lòng xuất trình sổ
-                      bảo hành và hóa đơn mua hàng gốc tại đại lý gần nhất.
-                    </p>
-                  </PolicySection>
+                 <div className="space-y-4 pt-4 text-base">
+                    <PolicySection icon={FileText} title="Trách nhiệm của khách hàng">
+                       <ul className="list-disc list-inside space-y-2">
+                            <li>Đọc kỹ hướng dẫn sử dụng và tuân thủ quy định về việc sửa chữa, bảo dưỡng, bảo hành, đồng thời bảo quản và lưu giữ sổ bảo hành trong suốt thời gian xe còn bảo hành.</li>
+                            <li>Trường hợp bị mất hoặc hư hỏng Sổ Bảo Hành, cần liên hệ với đại lý bán xe KAISHI để được hướng dẫn và xem xét cấp lại.</li>
+                            <li>Khách hàng kiểm tra cả hình thức bên ngoài, cũng như sự hoạt động bình thường của các bộ phận, linh kiện phụ tùng trên xe ngay tại cửa hàng hoặc khi nhận xe , theo danh mục kiểm tra trên Sổ Bảo Hành.</li>
+                            <li>Khách hàng có quyền yêu cầu nhân viên bán hàng hướng dẫn cụ thể cách sử dụng, bảo dưỡng, bảo quản đúng cách và phù hợp, cũng như yêu cầu cung cấp Sổ Bảo Hành và Hướng Dẫn Sử Dụng sản phẩm đạt chuẩn trước khi nhận và vận hành xe.</li>
+                            <li>Để giúp KAISHI VIỆT NHẬT đảm bảo các quyền lợi về Bảo dưỡng - Bảo hành cho chiếc xe của quý khách, nếu không nhận được thông báo có nội dung trên, quý khách hàng vui lòng liên hệ với Đại lý bán xe, yêu cầu Đại lý làm ngay các thủ tục đăng ký bảo hành cho xe của mình.</li>
+                       </ul>
+                    </PolicySection>
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -116,30 +122,38 @@ export default function WarrantyPolicyPage() {
                 III. Các trường hợp không được bảo hành
               </AccordionTrigger>
               <AccordionContent>
-                <div className="space-y-4 pt-4 text-base">
-                  <PolicySection icon={XCircle} title="Miễn trừ trách nhiệm">
-                    <ul className="list-disc list-inside space-y-2">
-                      <li>
-                        Hư hỏng do sử dụng sai mục đích, không tuân theo hướng
-                        dẫn sử dụng.
-                      </li>
-                      <li>
-                        Hao mòn tự nhiên các bộ phận như má phanh, lốp xe, bóng
-                        đèn...
-                      </li>
-                      <li>
-                        Tự ý sửa chữa, thay thế phụ tùng không chính hãng tại các
-                        cơ sở không được Kaishi ủy quyền.
-                      </li>
-                      <li>
-                        Hư hỏng do tai nạn, va đập, thiên tai, hỏa hoạn, hoặc các
-                        nguyên nhân khách quan khác.
-                      </li>
-                      <li>
-                        Sản phẩm đã hết thời hạn bảo hành.
-                      </li>
-                    </ul>
-                  </PolicySection>
+                <div className="space-y-6 pt-4 text-base">
+                    <PolicySection icon={XCircle} title="Miễn trừ trách nhiệm chung">
+                        <ul className="list-disc list-inside space-y-2">
+                            <li>Không có Sổ Bảo Hành đúng quy định, số khung, số động cơ, mã số linh kiện không hợp lệ (tem, Sổ Bảo Hành bị tẩy xóa, linh kiện có dấu hiệu bị tháo dỡ, sửa chữa không do thợ kỹ thuật của KAISHI VIỆT NHẬT thực hiện).</li>
+                            <li>Hư hỏng do tự tháo lắp, thay đổi thiết kế kỹ thuật xe không thông qua tư vấn của thợ kỹ thuật KAISHI VIỆT NHẬT. Sử dụng những linh kiện không đạt tiêu chuẩn kỹ thuật của KAISHI VIỆT NHẬT.</li>
+                            <li>Hư hỏng do tai nạn, vận hành trong điều kiện thời tiết khắc nghiệt đặc biệt bởi ngập úng, mưa bão, thủy triều nhưng không kịp thời mang xe đi sửa chữa, bảo dưỡng dẫn đên những hư hỏng nghiêm trọng hơn.</li>
+                            <li>Các phụ tùng, linh kiện hao mòn tự nhiên: Cầu chì, hộp cầu chì, bóng đèn, má phanh, dây phanh, bàn đạp, lốp, đai ốc, còi và công tắc còi, dây điện, phích cắm, sơn mạ và vỏ nhựa.</li>
+                        </ul>
+                    </PolicySection>
+
+                     <PolicySection icon={AlertTriangle} title="Các trường hợp cụ thể">
+                        <ol className="list-decimal list-inside space-y-3">
+                            <li><strong>Động Cơ:</strong>
+                                <ul className="list-disc list-inside pl-4 mt-1 text-sm">
+                                    <li>Nước vào Động cơ do sử dụng, bảo quản trong các điều kiện không bình thường (vận hành xe trong tình trạng ngập úng, rửa xe không đúng cách) mà không mang xe đi kiểm tra, bảo dưỡng kịp thời.</li>
+                                    <li>Không kiểm tra, thay thế phớt động cơ xe định kỳ hàng năm.</li>
+                                    <li>Có các dấu hiệu bị va đập, tự ý can thiệp không do thợ kỹ thuật của KAISHI VIỆT NHẬT thực hiện.</li>
+                                    <li>Cháy dây, om dây động cơ do hư hỏng cảm biến bởi lọt nước, hơi ẩm lâu ngày (đã có dấu hiện gỉ sét).</li>
+                                </ul>
+                            </li>
+                            <li><strong>Bộ IC – ECU:</strong> Bị ngập nước, tự ý tháo dỡ, sửa chữa, cắt nối dây, không còn thời gian bảo hành, không có tem bảo hành, sử dụng sai nguồn điện, không có mã linh kiện theo quy định.</li>
+                            <li><strong>Bộ nạp điện - sạc:</strong> Bị va đập, nước vào, móp méo, sai điện áp, sử dụng không đúng mục đích, chập cháy do nguồn điện, không còn đủ các điều kiện bảo hành khác.</li>
+                        </ol>
+                    </PolicySection>
+                    
+                    <div className="bg-blue-100 dark:bg-blue-900/30 border-l-4 border-blue-500 p-4 rounded-r-lg">
+                        <h4 className="font-bold text-blue-800 dark:text-blue-300">Lưu ý quan trọng</h4>
+                        <p className="text-sm mt-2 text-blue-700 dark:text-blue-200">
+                            Khi sử dụng xe trong điều kiện mưa ẩm nhiều ngày, hay đi qua khu vực úng ngập, nước thủy triều… Khách hàng cần đưa ngay xe Đại Lý của KAISHI VIỆT NHẬT để kiểm tra, bảo dưỡng lại toàn bộ xe, tránh để lâu dẫn tới những hỏng hóc nặng hơn và xe có thể bị từ chối bảo hành.
+                        </p>
+                    </div>
+
                 </div>
               </AccordionContent>
             </AccordionItem>
@@ -147,6 +161,7 @@ export default function WarrantyPolicyPage() {
         </div>
         <div className="mt-12 text-center text-sm text-muted-foreground">
             <p>Để biết thêm chi tiết, vui lòng liên hệ đại lý Kaishi gần nhất hoặc gọi hotline <a href="tel:0964994991" className="text-primary font-semibold">0964.994.991</a>.</p>
+             <p className="mt-2">Thời gian bảo hành tính từ ngày khách hàng mua xe và được đăng ký bảo hành thành công trong hệ thống quản lý bảo hành của Công Ty KAISHI VIỆT NHẬT.</p>
         </div>
       </div>
     </div>
