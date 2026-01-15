@@ -115,26 +115,6 @@ export default function AboutPage() {
         </div>
       </motion.section>
 
-      {/* Intro Video Section */}
-      <section className="py-16 md:py-20 bg-gray-50 dark:bg-gray-900/50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="aspect-video relative rounded-lg shadow-2xl overflow-hidden">
-                <iframe 
-                    width="100%" 
-                    height="100%" 
-                    src="https://www.youtube.com/embed/logYLcsfWs0" 
-                    title="YouTube video player" 
-                    frameBorder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    allowFullScreen
-                    className="absolute top-0 left-0 w-full h-full"
-                ></iframe>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* 2. Introduction */}
       <section className="py-20">
         <div className="container mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
@@ -178,6 +158,26 @@ export default function AboutPage() {
               data-ai-hint="team meeting"
             />
           </motion.div>
+        </div>
+      </section>
+
+      {/* Intro Video Section */}
+      <section className="py-16 md:py-20 bg-gray-50 dark:bg-gray-900/50">
+        <div className="container mx-auto px-4">
+          <div className="max-w-4xl mx-auto">
+            <div className="aspect-video relative rounded-lg shadow-2xl overflow-hidden">
+                <iframe 
+                    width="100%" 
+                    height="100%" 
+                    src="https://www.youtube.com/embed/logYLcsfWs0" 
+                    title="YouTube video player" 
+                    frameBorder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    allowFullScreen
+                    className="absolute top-0 left-0 w-full h-full"
+                ></iframe>
+            </div>
+          </div>
         </div>
       </section>
 
