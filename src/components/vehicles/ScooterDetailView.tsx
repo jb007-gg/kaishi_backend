@@ -50,7 +50,9 @@ const FeatureItem = ({
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
   const hasFeatures = scooter.productFeatures && scooter.productFeatures.length > 0 && scooter.productFeatures.some(f => f.imageUrl || f.title);
 
-  if (!hasFeatures) {
+  const centralImage = scooter.galleryImages?.[0] || scooter.coverImage;
+
+  if (!hasFeatures && !centralImage) {
     return (
         <section className="py-20 bg-gray-50 dark:bg-black">
              <div className="container mx-auto px-4 text-center">
@@ -60,9 +62,8 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
     );
   }
   
-  const leftFeatures = scooter.productFeatures.slice(0, 2);
-  const rightFeatures = scooter.productFeatures.slice(2, 4);
-  const centralImage = scooter.galleryImages?.[0] || scooter.coverImage;
+  const leftFeatures = scooter.productFeatures?.slice(0, 2) || [];
+  const rightFeatures = scooter.productFeatures?.slice(2, 4) || [];
 
   return (
     <section className="py-20 bg-gray-50 dark:bg-black">
@@ -163,37 +164,6 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
     </section>
   );
 }
-
-const ProductGallerySection = ({ images }: { images?: string[] }) => {
-  if (!images || images.length === 0) {
-    return null;
-  }
-
-  return (
-    <section className="py-20 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="mb-10 text-center">
-          <h2 className="text-xl font-bold uppercase text-foreground inline-block relative">
-            HÌNH ẢNH CHI TIẾT
-            <div className="mt-2 w-1/2 h-1 bg-primary mx-auto"></div>
-          </h2>
-        </div>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-          {images.map((image, index) => (
-            <div key={index} className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-md">
-              <Image
-                src={image}
-                alt={`Gallery image ${index + 1}`}
-                fill
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
 
 const ProductCertificatesSection = ({ images }: { images?: string[] }) => {
   if (!images || images.length === 0) {
@@ -462,8 +432,6 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
       </div>
         
         <ProductFeaturesSection scooter={scooter} />
-
-        <ProductGallerySection images={scooter.galleryImages} />
         
         <ProductSpecsSection specs={scooter.detailedSpecs} />
         
@@ -474,3 +442,5 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
     </div>
   );
 }
+
+    
