@@ -44,7 +44,7 @@ const navLinks = [
       },
     ],
   },
-  { href: '#', label: 'Đại lý' },
+  { href: '/stores', label: 'Đại lý' },
   { href: '/news', label: 'Tin tức' },
 ];
 

@@ -34,7 +34,7 @@ export function Footer() {
               <li><Link href="/about" className="hover:text-primary transition-colors">Giới thiệu</Link></li>
               <li><Link href="/e-scooters" className="hover:text-primary transition-colors">Xe máy điện</Link></li>
               <li><Link href="/news" className="hover:text-primary transition-colors">Tin tức</Link></li>
-              <li><Link href="#" className="hover:text-primary transition-colors">Showroom & Đại lý</Link></li>
+              <li><Link href="/stores" className="hover:text-primary transition-colors">Showroom & Đại lý</Link></li>
               <li><Link href="#" className="hover:text-primary transition-colors">Điều khoản chính sách</Link></li>
             </ul>
           </div>
