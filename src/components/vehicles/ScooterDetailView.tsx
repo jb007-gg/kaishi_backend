@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -332,7 +331,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-12"
+            className="text-center"
           >
               <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
               <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] mt-2">{name}</h1>
