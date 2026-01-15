@@ -128,6 +128,10 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
   const colorImageInputRef = useRef<HTMLInputElement>(null);
   const featureImageInputRef = useRef<HTMLInputElement>(null);
+  const galleryImageInputRef = useRef<HTMLInputElement>(null);
+  const certificateImageInputRef = useRef<HTMLInputElement>(null);
+  const coverImageInputRef = useRef<HTMLInputElement>(null);
+
   const [selectedColorIndex, setSelectedColorIndex] = useState<number | null>(null);
   const [selectedFeatureIndex, setSelectedFeatureIndex] = useState<number | null>(null);
   
@@ -141,6 +145,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         highlights: initialData.highlights ?? {},
         detailedSpecs: initialData.detailedSpecs ?? {},
         colors: initialData.colors ?? [],
+        galleryImages: initialData.galleryImages ?? [],
+        certificateImages: initialData.certificateImages ?? [],
         productFeatures: initialData.productFeatures && initialData.productFeatures.length === 4 
             ? initialData.productFeatures 
             : defaultFeatures,
@@ -179,12 +185,12 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     name: "colors"
   });
   
-  const { fields: galleryFields, append: appendGallery, remove: removeGallery } = useFieldArray({
+  const { fields: galleryFields, remove: removeGallery } = useFieldArray({
     control: form.control,
     name: "galleryImages"
   });
   
-  const { fields: certificateFields, append: appendCertificate, remove: removeCertificate } = useFieldArray({
+  const { fields: certificateFields, remove: removeCertificate } = useFieldArray({
     control: form.control,
     name: "certificateImages"
   });
@@ -260,14 +266,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         setUploadProgress((prev) => ({ ...prev, [fileId]: progress }));
     };
   
-    const cleanup = () => {
-        setUploadProgress((prev) => {
-            const newProgress = { ...prev };
-            delete newProgress[fileId];
-            return newProgress;
-        });
-    };
-  
     try {
       onProgress(0); // Start progress
       const url = await uploadFile(file, `${path}/${slug}`, (progress) => onProgress(progress));
@@ -283,7 +281,12 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         description: 'Không thể tải ảnh lên.',
       });
     } finally {
-      cleanup();
+      // Cleanup progress bar
+      setUploadProgress((prev) => {
+          const newProgress = { ...prev };
+          delete newProgress[fileId];
+          return newProgress;
+      });
     }
   };
 
@@ -293,14 +296,17 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     await handleFileUpload(file, 'products', (url) => {
         form.setValue('coverImage', url, { shouldDirty: true });
     });
+    if (coverImageInputRef.current) coverImageInputRef.current.value = '';
   };
   
   const handleGalleryImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     await handleFileUpload(file, 'products', (url) => {
-        appendGallery(url);
+        const currentImages = form.getValues('galleryImages') || [];
+        form.setValue('galleryImages', [...currentImages, url], { shouldDirty: true });
     });
+    if (galleryImageInputRef.current) galleryImageInputRef.current.value = '';
   };
   
   const handleCertificateImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -311,8 +317,10 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       return;
     }
     await handleFileUpload(file, 'certificates', (url) => {
-        appendCertificate(url);
+        const currentImages = form.getValues('certificateImages') || [];
+        form.setValue('certificateImages', [...currentImages, url], { shouldDirty: true });
     });
+    if (certificateImageInputRef.current) certificateImageInputRef.current.value = '';
   };
 
   const handleColorImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -396,6 +404,10 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <input type="file" ref={colorImageInputRef} onChange={handleColorImageUpload} className="hidden" accept="image/*" />
         <input type="file" ref={featureImageInputRef} onChange={handleFeatureImageUpload} className="hidden" accept="image/*" />
+        <input type="file" ref={galleryImageInputRef} onChange={handleGalleryImagesUpload} className="hidden" accept="image/*" />
+        <input type="file" ref={certificateImageInputRef} onChange={handleCertificateImagesUpload} className="hidden" accept="image/*" />
+        <input type="file" ref={coverImageInputRef} onChange={handleCoverImageUpload} className="hidden" accept="image/*" />
+
         <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold">
                 {initialData ? 'Chỉnh sửa Sản phẩm' : 'Tạo Sản phẩm mới'}
@@ -546,13 +558,9 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 <Card>
                     <CardHeader><CardTitle>Ảnh bìa</CardTitle><CardDescription>Dành cho hình ảnh đại diện, hiển thị ở các trang danh sách.</CardDescription></CardHeader>
                     <CardContent>
-                        <label htmlFor="cover-image-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
-                            <div className="space-y-1 text-center">
-                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-muted-foreground">Bấm để tải lên</p>
-                            </div>
-                        </label>
-                        <Input id="cover-image-upload" type="file" accept="image/*" className="hidden" onChange={handleCoverImageUpload} />
+                        <Button type="button" variant="outline" className="w-full" onClick={() => coverImageInputRef.current?.click()}>
+                           <Upload className="mr-2 h-4 w-4" /> Tải ảnh lên
+                        </Button>
                         {form.watch('coverImage') && (
                              <div className="mt-4 relative w-48 h-48">
                                 <Image src={form.watch('coverImage')!} alt="Cover preview" fill className="rounded-md object-cover" />
@@ -566,23 +574,17 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 <Card>
                     <CardHeader><CardTitle>Ảnh trang chi tiết</CardTitle><CardDescription>Dành cho các hình ảnh sẽ được hiển thị trên trang chi tiết sản phẩm.</CardDescription></CardHeader>
                     <CardContent>
-                        <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
-                            <div className="space-y-1 text-center">
-                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-muted-foreground">Bấm để tải lên ảnh</p>
-                            </div>
-                        </label>
-                        <Input id="gallery-images-upload" type="file" accept="image/*" className="hidden" onChange={handleGalleryImagesUpload} />
+                        <Button type="button" variant="outline" className="w-full" onClick={() => galleryImageInputRef.current?.click()}>
+                            <Upload className="mr-2 h-4 w-4" /> Tải ảnh
+                        </Button>
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {galleryFields.map((field, index) => (
-                                field.value && (
-                                    <div key={field.id} className="relative aspect-square">
-                                        <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
-                                        <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
-                                            <X className="h-4 w-4" />
-                                        </Button>
-                                    </div>
-                                )
+                                <div key={field.id} className="relative aspect-square">
+                                    <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                </div>
                             ))}
                         </div>
                     </CardContent>
@@ -593,23 +595,17 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <CardDescription>Tải lên các ảnh chứng nhận, kiểm định chất lượng cho sản phẩm. (Tối đa 2 ảnh)</CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <label htmlFor="certificate-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
-                            <div className="space-y-1 text-center">
-                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-muted-foreground">Bấm để tải lên ảnh</p>
-                            </div>
-                        </label>
-                        <Input id="certificate-images-upload" type="file" accept="image/*" className="hidden" onChange={handleCertificateImagesUpload} />
+                        <Button type="button" variant="outline" className="w-full" onClick={() => certificateImageInputRef.current?.click()} disabled={certificateFields.length >= 2}>
+                            <Upload className="mr-2 h-4 w-4" /> Tải ảnh
+                        </Button>
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {certificateFields.map((field, index) => (
-                                field.value && (
-                                    <div key={field.id} className="relative aspect-square">
-                                        <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
-                                        <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
-                                            <X className="h-4 w-4" />
-                                        </Button>
-                                    </div>
-                                )
+                                <div key={field.id} className="relative aspect-square">
+                                    <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                </div>
                             ))}
                         </div>
                         <FormMessage>{form.formState.errors.certificateImages?.message}</FormMessage>
@@ -695,4 +691,3 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
-
