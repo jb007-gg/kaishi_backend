@@ -303,9 +303,9 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
 
   const selectedImage = useMemo(() => {
-    if (!selectedColor) return scooter?.coverImage;
-    return selectedColor.imageUrl || scooter?.coverImage;
-  }, [selectedColor, scooter?.coverImage]);
+    if (!selectedColor || !selectedColor.imageUrl) return null;
+    return selectedColor.imageUrl;
+  }, [selectedColor]);
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
@@ -334,7 +334,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
             className="text-center"
           >
               <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
-              <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] mt-2">{name}</h1>
+              <h1 className="font-headline text-[190px] font-bold text-[#7A99AC]">{name}</h1>
           </motion.div>
         </div>
       </div>
