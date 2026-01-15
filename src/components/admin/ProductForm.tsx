@@ -53,11 +53,19 @@ import { Progress } from '@/components/ui/progress';
 import {
   ArrowLeft,
   Loader2,
+  Plus,
   Upload,
   X,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import type { Scooter } from '@/lib/types';
+import type { Scooter, ScooterColor } from '@/lib/types';
+
+
+const colorSchema = z.object({
+  name: z.string().min(1, 'Tên màu là bắt buộc'),
+  hex: z.string().regex(/^#[0-9A-F]{6}$/i, 'Mã hex không hợp lệ'),
+  imageUrl: z.string().optional(),
+});
 
 
 const formSchema = z.object({
@@ -67,6 +75,7 @@ const formSchema = z.object({
   coverImage: z.string().optional(),
   galleryImages: z.array(z.string()).default([]),
   certificateImages: z.array(z.string()).default([]),
+  colors: z.array(colorSchema).default([]),
   description: z.string().optional(),
   highlights: z.object({
     maxSpeed: z.string().optional(),
@@ -110,6 +119,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const { toast } = useToast();
   const [isSaving, setIsSaving] = useState(false);
   const [uploadProgress, setUploadProgress] = useState<Record<string, number>>({});
+  const colorImageInputRef = useRef<HTMLInputElement>(null);
+  const [selectedColorIndex, setSelectedColorIndex] = useState<number | null>(null);
   
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(formSchema),
@@ -117,7 +128,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         ...initialData,
         slug: initialData.slug ?? '',
         highlights: initialData.highlights ?? {},
-        detailedSpecs: initialData.detailedSpecs ?? {}
+        detailedSpecs: initialData.detailedSpecs ?? {},
+        colors: initialData.colors ?? [],
     } : {
       name: '',
       slug: '',
@@ -125,6 +137,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       coverImage: '',
       galleryImages: [],
       certificateImages: [],
+      colors: [],
       description: '',
       highlights: {
         maxSpeed: '',
@@ -146,7 +159,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     },
   });
   
-  const { fields: colorFields, append: appendColor, remove: removeColor } = useFieldArray({
+  const { fields: colorFields, append: appendColor, remove: removeColor, update: updateColor } = useFieldArray({
     control: form.control,
     name: "colors"
   });
@@ -242,6 +255,12 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const handleCertificateImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
+    
+    const slug = productId || slugify(form.getValues('name'));
+    if (!slug && !productId) {
+        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
+        return;
+    }
 
     try {
         const urls = await Promise.all(
@@ -251,6 +270,35 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     } catch (error) {
         toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Một hoặc nhiều ảnh chứng chỉ đã không tải lên được.' });
     }
+  };
+
+  const handleColorImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || selectedColorIndex === null) return;
+    
+    const slug = productId || slugify(form.getValues('name'));
+    if (!slug && !productId) {
+      toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
+      return;
+    }
+
+    try {
+      const url = await uploadFile(file, `products/${slug}/colors`);
+      const current_color = colorFields[selectedColorIndex];
+      updateColor(selectedColorIndex, { ...current_color, imageUrl: url });
+    } catch (error) {
+      toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải lên ảnh màu.' });
+    } finally {
+      setSelectedColorIndex(null);
+      if (colorImageInputRef.current) {
+        colorImageInputRef.current.value = '';
+      }
+    }
+  };
+
+  const triggerColorImageUpload = (index: number) => {
+    setSelectedColorIndex(index);
+    colorImageInputRef.current?.click();
   };
 
   async function onSubmit(data: ProductFormValues) {
@@ -272,8 +320,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         }, { merge: true });
 
         toast({
-            title: 'Success!',
-            description: `Product "${data.name}" has been ${productId ? 'updated' : 'created'}.`,
+            title: 'Thành công!',
+            description: `Sản phẩm "${data.name}" đã được ${productId ? 'cập nhật' : 'tạo'}.`,
         });
         router.push('/admin/products');
         router.refresh(); // Force fresh data on the list page
@@ -281,8 +329,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         console.error("Error saving product:", error);
         toast({
             variant: "destructive",
-            title: "An error occurred",
-            description: "Could not save the product. Please try again.",
+            title: "Có lỗi xảy ra",
+            description: "Không thể lưu sản phẩm. Vui lòng thử lại.",
         });
     } finally {
         setIsSaving(false);
@@ -292,6 +340,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <input type="file" ref={colorImageInputRef} onChange={handleColorImageUpload} className="hidden" accept="image/*" />
         <div className="flex items-center justify-between">
             <h1 className="text-2xl font-bold">
                 {initialData ? 'Chỉnh sửa Sản phẩm' : 'Tạo Sản phẩm mới'}
@@ -336,6 +385,66 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         </div>
                     </CardContent>
                 </Card>
+
+                 <Card>
+                    <CardHeader>
+                        <CardTitle>Quản lý màu sắc</CardTitle>
+                        <CardDescription>Thêm các màu sắc cho sản phẩm và tải lên ảnh tương ứng.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                        <div className="space-y-4">
+                        {colorFields.map((field, index) => (
+                            <div key={field.id} className="flex items-center gap-4 p-3 border rounded-lg">
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 flex-grow">
+                                    <FormField
+                                        control={form.control}
+                                        name={`colors.${index}.name`}
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Tên màu</FormLabel>
+                                                <FormControl><Input placeholder="VD: Xanh ngọc" {...field} /></FormControl>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                    <FormField
+                                        control={form.control}
+                                        name={`colors.${index}.hex`}
+                                        render={({ field }) => (
+                                            <FormItem>
+                                                <FormLabel>Mã Hex</FormLabel>
+                                                <div className="flex items-center gap-2">
+                                                    <FormControl><Input placeholder="#FFFFFF" {...field} /></FormControl>
+                                                    <div className="w-8 h-8 rounded-md border" style={{ backgroundColor: field.value }}></div>
+                                                </div>
+                                                <FormMessage />
+                                            </FormItem>
+                                        )}
+                                    />
+                                </div>
+                                <div className="flex items-center gap-2 flex-shrink-0">
+                                   {field.imageUrl ? (
+                                        <div className="relative w-16 h-16">
+                                            <Image src={field.imageUrl} alt={field.name} fill className="rounded-md object-cover" />
+                                        </div>
+                                   ) : (
+                                    <Button type="button" variant="outline" size="sm" onClick={() => triggerColorImageUpload(index)}>
+                                        <Upload className="mr-2 h-4 w-4" /> Tải ảnh
+                                    </Button>
+                                   )}
+                                    <Button type="button" variant="destructive" size="icon" onClick={() => removeColor(index)}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                            </div>
+                        ))}
+                        </div>
+                        <Button type="button" variant="outline" size="sm" className="mt-4" onClick={() => appendColor({ name: '', hex: '#000000', imageUrl: '' })}>
+                            <Plus className="mr-2 h-4 w-4" /> Thêm màu
+                        </Button>
+                    </CardContent>
+                </Card>
+
                 <Card>
                     <CardHeader><CardTitle>Thông số nổi bật</CardTitle></CardHeader>
                     <CardContent className="space-y-6">
@@ -463,3 +572,5 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
+
+    
