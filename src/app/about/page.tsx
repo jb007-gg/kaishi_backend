@@ -83,13 +83,13 @@ export default function AboutPage() {
        <section className="bg-black">
         <div className="container mx-auto px-0 md:px-4">
           <div className="aspect-video relative w-full">
-              <iframe 
-                  width="100%" 
-                  height="100%" 
-                  src="https://www.youtube.com/embed/logYLcsfWs0?autoplay=1&mute=1&controls=0&title=0&rel=0" 
-                  title="YouTube video player" 
-                  frameBorder="0" 
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+              <iframe
+                  width="100%"
+                  height="100%"
+                  src="https://www.youtube.com/embed/logYLcsfWs0?autoplay=1&mute=1&controls=0&title=0&rel=0&cc_load_policy=3"
+                  title="YouTube video player"
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowFullScreen
                   className="absolute top-0 left-0 w-full h-full"
               ></iframe>
