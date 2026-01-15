@@ -187,33 +187,6 @@ export const ALL_ACCESSORIES: Accessory[] = [
         name: 'Nhựa ốp 2 bên để chân Gogo KS1',
         imageUrl: '/images/pk/nhuaop2bendechantraiphaixegogoks1.webp',
         category: 'Dàn áo'
-    },
-     {
-        id: 'dieu-toc-ic',
-        name: 'Điều tốc (IC)',
-        imageUrl: '/images/accessories/dieu-toc-ic.webp',
-        price: 950000,
-        category: 'Phụ tùng'
-    },
-    {
-        id: 'tay-ga',
-        name: 'Tay ga',
-        imageUrl: '/images/accessories/tay-ga.webp',
-        price: 150000,
-        category: 'Phụ tùng'
-    },
-    {
-        id: 'giuong-gap',
-        name: 'Gương gập',
-        imageUrl: '/images/accessories/guong-gap.webp',
-        price: 120000,
-        category: 'Khác'
-    },
-    {
-        id: 'sac-60v-20ah',
-        name: 'Sạc 60V-20Ah',
-        imageUrl: '/images/accessories/sac-60v-20ah.webp',
-        price: 550000,
-        category: 'Sạc & Pin'
     }
+
 ];
