@@ -21,32 +21,25 @@ const ConsultationForm = dynamic(
 
 const FeatureItem = ({
   feature,
-  align = 'left',
 }: {
   feature?: ProductFeature;
-  align?: 'left' | 'right';
 }) => {
     if (!feature || (!feature.imageUrl && !feature.title)) return null;
     
     return (
-        <div
-        className={cn(
-            "flex flex-col gap-3",
-            align === 'right' ? 'items-end text-right' : 'items-start text-left'
-        )}
-        >
+        <div className="flex flex-col items-center gap-3">
         {feature.imageUrl && (
             <div className="relative w-full aspect-square max-w-[200px] rounded-lg overflow-hidden shadow-md">
                 <Image
                     src={feature.imageUrl}
                     alt={feature.title || 'Feature image'}
                     fill
-                    className="object-contain"
+                    className="object-cover"
                     data-ai-hint="scooter part"
                 />
             </div>
         )}
-        <div className="mt-1 w-full max-w-[200px]">
+        <div className="mt-1 w-full max-w-[200px] text-center">
             {feature.title && <h3 className="font-semibold text-sm">{feature.title}</h3>}
         </div>
         </div>
@@ -77,7 +70,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           <div className="space-y-10 flex flex-col items-center sm:items-start">
             {leftFeatures.map((feature, index) => (
-              <FeatureItem key={index} feature={feature} align="left" />
+              <FeatureItem key={index} feature={feature} />
             ))}
           </div>
           
@@ -94,7 +87,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
           
           <div className="space-y-10 flex flex-col items-center sm:items-end">
              {rightFeatures.map((feature, index) => (
-              <FeatureItem key={index} feature={feature} align="right" />
+              <FeatureItem key={index} feature={feature} />
             ))}
           </div>
         </div>
@@ -170,6 +163,37 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
     </section>
   );
 }
+
+const ProductGallerySection = ({ images }: { images?: string[] }) => {
+  if (!images || images.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="py-20 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="mb-10 text-center">
+          <h2 className="text-xl font-bold uppercase text-foreground inline-block relative">
+            HÌNH ẢNH CHI TIẾT
+            <div className="mt-2 w-1/2 h-1 bg-primary mx-auto"></div>
+          </h2>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {images.map((image, index) => (
+            <div key={index} className="relative aspect-[4/3] rounded-lg overflow-hidden shadow-md">
+              <Image
+                src={image}
+                alt={`Gallery image ${index + 1}`}
+                fill
+                className="object-cover"
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
 
 const ProductCertificatesSection = ({ images }: { images?: string[] }) => {
   if (!images || images.length === 0) {
@@ -350,7 +374,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
             className="text-center"
           >
               <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
-              <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] leading-none">
+              <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] leading-none -mt-8">
                 {name}
               </h1>
           </motion.div>
@@ -439,6 +463,8 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
         
         <ProductFeaturesSection scooter={scooter} />
 
+        <ProductGallerySection images={scooter.galleryImages} />
+        
         <ProductSpecsSection specs={scooter.detailedSpecs} />
         
         <ProductCertificatesSection images={scooter.certificateImages} />
