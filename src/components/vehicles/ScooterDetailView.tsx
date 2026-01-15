@@ -326,8 +326,9 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   return (
     <div className="bg-gray-50 dark:bg-black">
-      <div className="container mx-auto px-4 py-16 relative">
-          <motion.div
+      <div className="bg-white dark:bg-gray-950/50 py-4">
+        <div className="container mx-auto px-4">
+           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -336,7 +337,10 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
               <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
               <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] mt-2">{name}</h1>
           </motion.div>
-            
+        </div>
+      </div>
+      
+      <div className="container mx-auto px-4 pt-8 pb-16 relative">
           <div className="relative z-10 grid grid-cols-12 items-center w-full">
             {/* LEFT SPECS */}
             <motion.div 
