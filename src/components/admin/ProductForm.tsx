@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
@@ -395,6 +396,8 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     }
   }
 
+  const watchedGalleryImages = form.watch('galleryImages');
+
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
@@ -577,14 +580,17 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                             <Upload className="mr-2 h-4 w-4" /> Tải ảnh
                         </Button>
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
-                            {galleryFields.map((field, index) => (
-                                <div key={field.id} className="relative aspect-square">
-                                    {field.value && <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
-                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
-                                        <X className="h-4 w-4" />
-                                    </Button>
-                                </div>
-                            ))}
+                            {galleryFields.map((field, index) => {
+                                const imageUrl = watchedGalleryImages?.[index];
+                                return (
+                                    <div key={field.id} className="relative aspect-square">
+                                        {imageUrl && <Image src={imageUrl} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
+                                        <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
+                                            <X className="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </CardContent>
                 </Card>
@@ -690,5 +696,3 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
-
-    
