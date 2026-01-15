@@ -232,17 +232,12 @@ const uploadFile = (file: File, path: string): Promise<string> => {
       async () => {
         try {
           const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-          // Only cleanup on success or final failure to ensure progress is visible
-          setUploadProgress(prev => {
-            const newProgress = { ...prev };
-            delete newProgress[fileId];
-            return newProgress;
-          });
           resolve(downloadURL);
         } catch (error) {
           console.error("Failed to get download URL:", error);
-          cleanup();
           reject(error);
+        } finally {
+          cleanup();
         }
       }
     );
@@ -537,7 +532,7 @@ const uploadFile = (file: File, path: string): Promise<string> => {
                     </CardContent>
                 </Card>
                  <Card>
-                    <CardHeader><CardTitle>Mô tả chi tiết</CardHeader></CardHeader>
+                    <CardHeader><CardTitle>Mô tả chi tiết</CardTitle></CardHeader>
                     <CardContent>
                         <FormField control={form.control} name="description" render={({ field }) => (
                             <FormItem><FormLabel>Nội dung mô tả</FormLabel><FormControl><Textarea {...field} rows={10} placeholder="Viết mô tả sản phẩm ở đây..." value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
@@ -699,4 +694,3 @@ const uploadFile = (file: File, path: string): Promise<string> => {
   );
 }
 
-    
