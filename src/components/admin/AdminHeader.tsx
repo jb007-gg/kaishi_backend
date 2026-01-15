@@ -1,8 +1,9 @@
 
 'use client';
 
-import { Bell, Menu } from 'lucide-react';
+import { Bell, Menu, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -17,17 +18,6 @@ import { useAuth } from '@/firebase/provider';
 import { signOut } from 'firebase/auth';
 import { useRouter } from 'next/navigation';
 
-// Placeholder for breadcrumbs
-const Breadcrumbs = () => (
-  <div className="hidden md:flex items-center text-sm text-gray-500">
-    <Link href="/admin/dashboard" className="hover:text-gray-700">
-      Admin
-    </Link>
-    <span className="mx-2">/</span>
-    <span className="font-medium text-gray-800">Dashboard</span>
-  </div>
-);
-
 export function AdminHeader({ onMenuClick }: { onMenuClick: () => void }) {
   const auth = useAuth();
   const router = useRouter();
@@ -35,14 +25,14 @@ export function AdminHeader({ onMenuClick }: { onMenuClick: () => void }) {
   const handleLogout = async () => {
     try {
       await signOut(auth);
-      router.push('/admin/login');
+      router.push('/login');
     } catch (error) {
       console.error('Error signing out:', error);
     }
   };
 
   return (
-    <header className="flex h-20 items-center justify-between px-4 sm:px-6 lg:px-8 bg-white border-b border-gray-200">
+    <header className="flex h-20 items-center justify-between px-6 bg-white border-b sticky top-0 z-20">
       <div className="flex items-center gap-4">
         <Button
           variant="ghost"
@@ -53,10 +43,13 @@ export function AdminHeader({ onMenuClick }: { onMenuClick: () => void }) {
           <Menu className="h-6 w-6" />
           <span className="sr-only">Toggle Menu</span>
         </Button>
-        <Breadcrumbs />
       </div>
-      <div className="flex items-center gap-4">
-        <Button variant="ghost" size="icon" className="relative">
+      <div className="flex flex-1 items-center gap-4 justify-end">
+        <div className="relative w-full max-w-sm hidden md:block">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+          <Input placeholder="Tìm kiếm..." className="pl-10" />
+        </div>
+        <Button variant="ghost" size="icon" className="relative rounded-full">
           <Bell className="h-5 w-5" />
           <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-red-500" />
           <span className="sr-only">Notifications</span>
@@ -81,7 +74,6 @@ export function AdminHeader({ onMenuClick }: { onMenuClick: () => void }) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuItem>Profile</DropdownMenuItem>
-            <DropdownMenuItem>Billing</DropdownMenuItem>
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout} className="cursor-pointer">

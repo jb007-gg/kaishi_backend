@@ -67,7 +67,6 @@ const formSchema = z.object({
   coverImage: z.string().optional(),
   galleryImages: z.array(z.string()).default([]),
   certificateImages: z.array(z.string()).default([]),
-  colors: z.array(z.object({ name: z.string(), hex: z.string(), imageUrl: z.string().optional() })).default([]),
   description: z.string().optional(),
   highlights: z.object({
     maxSpeed: z.string().optional(),
@@ -126,7 +125,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       coverImage: '',
       galleryImages: [],
       certificateImages: [],
-      colors: [],
       description: '',
       highlights: {
         maxSpeed: '',
@@ -206,11 +204,18 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
   const handleCoverImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
+
+    const slug = productId || slugify(form.getValues('name'));
+    if (!slug) {
+        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
+        return;
+    }
+
     try {
-      const url = await uploadFile(file, `products/${productId || slugify(form.getValues('name'))}`);
+      const url = await uploadFile(file, `products/${slug}`);
       form.setValue('coverImage', url, { shouldDirty: true });
     } catch (error) {
-      toast({ variant: 'destructive', title: 'Upload Failed', description: 'Could not upload cover image.' });
+      toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Không thể tải lên ảnh bìa.' });
     }
   };
   
@@ -218,19 +223,19 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    const id = productId || slugify(form.getValues('name'));
-    if (!id) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Please set a product name before uploading gallery images.' });
+    const slug = productId || slugify(form.getValues('name'));
+    if (!slug) {
+        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
         return;
     }
 
     try {
         const urls = await Promise.all(
-            files.map(file => uploadFile(file, `products/${id}/gallery`))
+            files.map(file => uploadFile(file, `products/${slug}/gallery`))
         );
         urls.forEach(url => appendGallery(url));
     } catch (error) {
-        toast({ variant: 'destructive', title: 'Upload Failed', description: 'One or more gallery images failed to upload.' });
+        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Một hoặc nhiều ảnh đã không tải lên được.' });
     }
   };
   
@@ -238,19 +243,19 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    const id = productId || slugify(form.getValues('name'));
-     if (!id) {
-        toast({ variant: 'destructive', title: 'Error', description: 'Please set a product name before uploading certificate images.' });
+    const slug = productId || slugify(form.getValues('name'));
+     if (!slug) {
+        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
         return;
     }
 
     try {
         const urls = await Promise.all(
-            files.map(file => uploadFile(file, `products/${id}/certificates`))
+            files.map(file => uploadFile(file, `products/${slug}/certificates`))
         );
         urls.forEach(url => appendCertificate(url));
     } catch (error) {
-        toast({ variant: 'destructive', title: 'Upload Failed', description: 'One or more certificate images failed to upload.' });
+        toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Một hoặc nhiều ảnh chứng chỉ đã không tải lên được.' });
     }
   };
 
@@ -309,24 +314,24 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         </div>
 
         <Tabs defaultValue="info" className="w-full">
-          <TabsList>
+          <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="info">Thông tin Sản phẩm</TabsTrigger>
             <TabsTrigger value="media">Quản lý Ảnh</TabsTrigger>
           </TabsList>
           
-          <TabsContent value="info">
+          <TabsContent value="info" className="mt-6">
              <div className="space-y-6">
                 <Card>
                     <CardHeader><CardTitle>Thông tin chung</CardTitle></CardHeader>
                     <CardContent className="space-y-6">
-                        <FormField name="name" render={({ field }) => (
+                        <FormField control={form.control} name="name" render={({ field }) => (
                             <FormItem><FormLabel>Tên sản phẩm</FormLabel><FormControl><Input {...field} onChange={handleTitleChange} /></FormControl><FormMessage /></FormItem>
                         )} />
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            <FormField name="slug" render={({ field }) => (
+                            <FormField control={form.control} name="slug" render={({ field }) => (
                                 <FormItem><FormLabel>Slug (URL)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
                             )} />
-                            <FormField name="category" render={({ field }) => (
+                            <FormField control={form.control} name="category" render={({ field }) => (
                                 <FormItem><FormLabel>Phân loại</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl><SelectTrigger><SelectValue placeholder="Chọn phân loại" /></SelectTrigger></FormControl>
@@ -340,13 +345,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                 <Card>
                     <CardHeader><CardTitle>Thông số nổi bật</CardTitle></CardHeader>
                     <CardContent className="space-y-6">
-                        <FormField name="highlights.maxSpeed" render={({ field }) => (
+                        <FormField control={form.control} name="highlights.maxSpeed" render={({ field }) => (
                             <FormItem><FormLabel>Tốc độ tối đa</FormLabel><FormControl><Input placeholder="VD: 39 km/h" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
-                        <FormField name="highlights.range" render={({ field }) => (
+                        <FormField control={form.control} name="highlights.range" render={({ field }) => (
                             <FormItem><FormLabel>Quãng đường</FormLabel><FormControl><Input placeholder="VD: 70 km" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
-                        <FormField name="highlights.trunkCapacity" render={({ field }) => (
+                        <FormField control={form.control} name="highlights.trunkCapacity" render={({ field }) => (
                             <FormItem><FormLabel>Độ rộng cốp</FormLabel><FormControl><Input placeholder="VD: 14 lít" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
                     </CardContent>
@@ -354,22 +359,22 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                  <Card>
                     <CardHeader><CardTitle>Thông số kỹ thuật chi tiết</CardTitle></CardHeader>
                     <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                        <FormField name="detailedSpecs.weight" render={({ field }) => (<FormItem><FormLabel>Khối lượng (kg)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.dimensions" render={({ field }) => (<FormItem><FormLabel>Kích thước tổng thể (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.wheelbase" render={({ field }) => (<FormItem><FormLabel>Chiều dài cơ sở (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.tires" render={({ field }) => (<FormItem><FormLabel>Lốp</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.motor" render={({ field }) => (<FormItem><FormLabel>Động cơ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.brakes" render={({ field }) => (<FormItem><FormLabel>Hệ thống phanh</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.display" render={({ field }) => (<FormItem><FormLabel>Đồng hồ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.maxSpeed" render={({ field }) => (<FormItem><FormLabel>Tốc độ tối đa (km/h)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.charger" render={({ field }) => (<FormItem><FormLabel>Sạc</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.battery" render={({ field }) => (<FormItem><FormLabel>Ắc qui</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.weight" render={({ field }) => (<FormItem><FormLabel>Khối lượng (kg)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.dimensions" render={({ field }) => (<FormItem><FormLabel>Kích thước tổng thể (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.wheelbase" render={({ field }) => (<FormItem><FormLabel>Chiều dài cơ sở (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.tires" render={({ field }) => (<FormItem><FormLabel>Lốp</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.motor" render={({ field }) => (<FormItem><FormLabel>Động cơ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.brakes" render={({ field }) => (<FormItem><FormLabel>Hệ thống phanh</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.display" render={({ field }) => (<FormItem><FormLabel>Đồng hồ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.maxSpeed" render={({ field }) => (<FormItem><FormLabel>Tốc độ tối đa (km/h)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.charger" render={({ field }) => (<FormItem><FormLabel>Sạc</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField control={form.control} name="detailedSpecs.battery" render={({ field }) => (<FormItem><FormLabel>Ắc qui</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
                     </CardContent>
                 </Card>
                  <Card>
                     <CardHeader><CardTitle>Mô tả chi tiết</CardTitle></CardHeader>
                     <CardContent>
-                        <FormField name="description" render={({ field }) => (
+                        <FormField control={form.control} name="description" render={({ field }) => (
                             <FormItem><FormLabel>Nội dung mô tả</FormLabel><FormControl><Textarea {...field} rows={10} placeholder="Viết mô tả sản phẩm ở đây..." value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
                         )} />
                     </CardContent>
@@ -377,7 +382,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
             </div>
           </TabsContent>
           
-          <TabsContent value="media">
+          <TabsContent value="media" className="mt-6">
              <div className="space-y-6">
                 <Card>
                     <CardHeader><CardTitle>Ảnh bìa</CardTitle><CardDescription>Dành cho hình ảnh đại diện, hiển thị ở các trang danh sách.</CardDescription></CardHeader>
