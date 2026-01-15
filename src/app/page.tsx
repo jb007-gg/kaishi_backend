@@ -1,3 +1,4 @@
+
 'use client';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
@@ -164,9 +165,9 @@ export default function Home() {
       {/* Best Seller Section */}
       <BestSellerSection />
 
-      <WhyChooseUsSection />
-
       <AccessorySection />
+
+      <WhyChooseUsSection />
 
       <NewsSection />
 
