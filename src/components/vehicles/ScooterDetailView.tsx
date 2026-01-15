@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -289,24 +288,23 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
   const scooter = scooterData?.[0];
 
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
   useEffect(() => {
-    if (scooter && !selectedColor) {
-      const initialColor = scooter.colors?.[0];
-      if (initialColor) {
-        setSelectedColor(initialColor);
-        setSelectedImage(initialColor.imageUrl || scooter.coverImage || null);
-      } else {
-        setSelectedImage(scooter.coverImage || null);
-      }
+    if (scooter && scooter.colors && scooter.colors.length > 0 && !selectedColor) {
+      setSelectedColor(scooter.colors[0]);
     }
   }, [scooter, selectedColor]);
 
+  const selectedImage = useMemo(() => {
+    if (!scooter) return null;
+    if (selectedColor && selectedColor.imageUrl) {
+      return selectedColor.imageUrl;
+    }
+    return scooter.coverImage || null;
+  }, [selectedColor, scooter]);
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
-    setSelectedImage(color.imageUrl || scooter?.coverImage || null);
   };
 
   if (isLoading || !scooterData) {
