@@ -12,10 +12,14 @@ import {
 import { Search } from 'lucide-react';
 import { ALL_ACCESSORIES, type Accessory } from '@/lib/data/accessories';
 import { AccessoryCard } from '@/components/vehicles/AccessoryCard';
+import { Button } from '@/components/ui/button';
+
+const ITEMS_PER_PAGE = 12;
 
 export default function AccessoriesPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [sortOrder, setSortOrder] = useState('name-asc');
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
 
   const filteredAndSortedAccessories = useMemo(() => {
     let accessories = ALL_ACCESSORIES.filter((acc) =>
@@ -30,7 +34,7 @@ export default function AccessoriesPage() {
         accessories.sort((a, b) => b.name.localeCompare(a.name));
         break;
       case 'price-asc':
-        accessories.sort((a, b) => (a.price || 0) - (b.price || 0));
+        accessories.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
         break;
       case 'price-desc':
         accessories.sort((a, b) => (b.price || 0) - (a.price || 0));
@@ -39,6 +43,14 @@ export default function AccessoriesPage() {
 
     return accessories;
   }, [searchTerm, sortOrder]);
+
+  const visibleAccessories = useMemo(() => {
+    return filteredAndSortedAccessories.slice(0, visibleCount);
+  }, [filteredAndSortedAccessories, visibleCount]);
+
+  const handleLoadMore = () => {
+    setVisibleCount(prevCount => prevCount + ITEMS_PER_PAGE);
+  };
 
   return (
     <div className="bg-gray-50 dark:bg-gray-950">
@@ -78,12 +90,21 @@ export default function AccessoriesPage() {
           </div>
         </div>
 
-        {filteredAndSortedAccessories.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
-            {filteredAndSortedAccessories.map((accessory) => (
-              <AccessoryCard key={accessory.id} accessory={accessory} />
-            ))}
-          </div>
+        {visibleAccessories.length > 0 ? (
+          <>
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
+              {visibleAccessories.map((accessory) => (
+                <AccessoryCard key={accessory.id} accessory={accessory} />
+              ))}
+            </div>
+            {visibleCount < filteredAndSortedAccessories.length && (
+              <div className="mt-12 text-center">
+                <Button onClick={handleLoadMore} variant="outline">
+                  Xem thêm {Math.min(ITEMS_PER_PAGE, filteredAndSortedAccessories.length - visibleCount)} sản phẩm
+                </Button>
+              </div>
+            )}
+          </>
         ) : (
           <div className="text-center py-16">
             <p className="text-muted-foreground">Không tìm thấy phụ kiện nào phù hợp.</p>
