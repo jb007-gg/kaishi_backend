@@ -69,6 +69,13 @@ export type Scooter = {
   detailedSpecs?: DetailedSpecs;
 };
 
-    
-
-    
+export interface NewsArticle {
+  id: string;
+  title: string;
+  slug: string;
+  content: string;
+  thumbnailUrl: string;
+  authorName: string;
+  createdAt: { seconds: number; nanoseconds: number };
+  category?: string;
+}
