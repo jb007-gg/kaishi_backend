@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { scooters } from '@/lib/data';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, where, limit } from 'firebase/firestore';
 import dynamic from 'next/dynamic';
@@ -247,9 +246,9 @@ interface ColorSelectorProps {
 
 const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, onColorSelect }) => {
   return (
-    <div className="flex flex-col items-center lg:items-end gap-3">
+    <div className="flex flex-col items-center md:items-end gap-3">
       <h3 className="text-sm font-semibold text-muted-foreground">Chọn màu:</h3>
-      <div className="flex justify-center lg:justify-start items-center gap-2">
+      <div className="flex justify-center md:justify-end items-center gap-2">
         {colors.map((color) => (
           <div key={color.name} className="relative p-0.5">
              {selectedColor.name === color.name && (
@@ -263,8 +262,7 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
                 title={color.name}
                 onClick={() => onColorSelect(color)}
                 className={cn(
-                    'relative h-8 w-8 rounded-full transition-all duration-200 focus:outline-none',
-                    'shadow-[inset_0_2px_4px_rgba(0,0,0,0.25),_0_2px_4px_rgba(0,0,0,0.2)]',
+                    'relative h-8 w-8 rounded-full transition-all duration-200 focus:outline-none border border-gray-300 dark:border-gray-600',
                 )}
                 style={{ backgroundColor: color.hex }}
                 aria-label={`Select ${color.name} color`}
@@ -272,7 +270,7 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
           </div>
         ))}
       </div>
-      <p className="text-sm font-medium mt-2">{selectedColor.name}</p>
+      <p className="text-sm font-medium mt-1">{selectedColor.name}</p>
     </div>
   );
 };
@@ -317,7 +315,6 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
     }
   };
 
-  // Handle loading and not found states
   if (isLoading || scooterData === null) {
       return <DetailPageLoading />;
   }
@@ -327,6 +324,8 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
   }
 
   const { name, highlights, colors } = scooter;
+  
+  const allProducts = scooterData ?? [];
 
   return (
     <div className="bg-gray-50 dark:bg-black">
@@ -429,7 +428,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
         
         <ProductCertificatesSection images={scooter.certificateImages} />
         
-        <ConsultationForm scooters={scooters} />
+        <ConsultationForm scooters={allProducts} />
 
     </div>
   );
