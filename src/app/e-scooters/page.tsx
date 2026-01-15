@@ -1,13 +1,14 @@
 
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState, useEffect } from 'react';
 import { ScooterProductCard } from '@/components/vehicles/ScooterProductCard';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import type { Scooter } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
+import { PromotionalPopup } from '@/components/promotional/PromotionalPopup';
 
 const customOrder = [
   'DARUMA',
@@ -25,6 +26,7 @@ const customOrder = [
 
 export default function EScootersPage() {
   const firestore = useFirestore();
+  const [isPopupOpen, setIsPopupOpen] = useState(false);
   
   const productsCollectionRef = useMemoFirebase(
     () => collection(firestore, 'products'),
@@ -40,6 +42,14 @@ export default function EScootersPage() {
     isLoading,
     error,
   } = useCollection<Scooter>(productsQuery);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsPopupOpen(true);
+    }, 5000); // 5-second delay
+
+    return () => clearTimeout(timer); // Cleanup timer on unmount
+  }, []);
 
   const sortedScooters = useMemo(() => {
     if (!allScooters) return [];
@@ -109,6 +119,7 @@ export default function EScootersPage() {
             {renderProductGrid()}
         </div>
         </div>
+        {sortedScooters.length > 0 && <PromotionalPopup isOpen={isPopupOpen} onOpenChange={setIsPopupOpen} scooters={sortedScooters} />}
         <ConsultationForm scooters={sortedScooters} />
     </>
   );
