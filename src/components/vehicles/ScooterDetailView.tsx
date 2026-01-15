@@ -255,9 +255,11 @@ export function ScooterDetailView({ productId }: { productId: string }) {
   }
 
   if (error) {
-    return <div className="text-center py-20 bg-background">Error: {error.message}</div>
+    console.error("Firestore error:", error);
+    return <div className="text-center py-20 bg-background">Đã có lỗi xảy ra khi tải dữ liệu sản phẩm.</div>
   }
 
+  // After loading, if there's no data and no error, then the document doesn't exist.
   if (!scooter) {
     notFound();
   }
