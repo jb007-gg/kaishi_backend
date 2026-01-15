@@ -27,11 +27,6 @@ export const MENU_ITEMS: MenuItem[] = [
     path: '/admin/dashboard',
   },
   {
-    label: 'Đơn hàng',
-    icon: ShoppingCart,
-    path: '/admin/orders',
-  },
-  {
     label: 'Sản phẩm',
     icon: Package,
     path: '/admin/products',
