@@ -99,8 +99,8 @@ export default function AccessoriesPage() {
             </div>
             {visibleCount < filteredAndSortedAccessories.length && (
               <div className="mt-12 text-center">
-                <Button onClick={handleLoadMore} variant="outline">
-                  Xem thêm {Math.min(ITEMS_PER_PAGE, filteredAndSortedAccessories.length - visibleCount)} sản phẩm
+                <Button onClick={handleLoadMore} className="rounded-full px-8">
+                  Xem thêm
                 </Button>
               </div>
             )}
