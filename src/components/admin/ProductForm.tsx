@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
@@ -180,7 +179,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     },
   });
   
-  const { fields: colorFields, append: appendColor, remove: removeColor, update: updateColor } = useFieldArray({
+  const { fields: colorFields, append: appendColor, remove: removeColor } = useFieldArray({
     control: form.control,
     name: "colors"
   });
@@ -326,8 +325,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     if (!file || selectedColorIndex === null) return;
     
     await handleFileUpload(file, 'products', (url) => {
-        const current_color = colorFields[selectedColorIndex];
-        updateColor(selectedColorIndex, { ...current_color, imageUrl: url });
+      form.setValue(`colors.${selectedColorIndex}.imageUrl`, url, { shouldDirty: true });
     });
 
     setSelectedColorIndex(null);
@@ -492,6 +490,9 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                                    {field.imageUrl ? (
                                         <div className="relative w-16 h-16">
                                             <Image src={field.imageUrl} alt={field.name} fill className="rounded-md object-cover" />
+                                            <Button type="button" variant="secondary" size="icon" className="absolute -top-2 -right-2 h-6 w-6 rounded-full z-10" onClick={() => triggerColorImageUpload(index)}>
+                                                <Upload className="h-3 w-3" />
+                                            </Button>
                                         </div>
                                    ) : (
                                     <Button type="button" variant="outline" size="sm" onClick={() => triggerColorImageUpload(index)}>
@@ -689,5 +690,3 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
-
-    

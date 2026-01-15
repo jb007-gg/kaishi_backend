@@ -290,14 +290,21 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
 
   useEffect(() => {
-    if (scooter && scooter.colors && scooter.colors.length > 0 && !selectedColor) {
-      setSelectedColor(scooter.colors[0]);
+    if (scooter && scooter.colors && scooter.colors.length > 0) {
+      // If a color is already selected, try to find it in the new scooter's color list
+      // Otherwise, default to the first color
+      const currentSelectedColorExists = selectedColor && scooter.colors.some(c => c.name === selectedColor.name);
+      if (!currentSelectedColorExists) {
+        setSelectedColor(scooter.colors[0]);
+      }
+    } else {
+      setSelectedColor(null);
     }
   }, [scooter, selectedColor]);
 
+
   const selectedImage = useMemo(() => {
-    if (!scooter) return null;
-    return selectedColor?.imageUrl || null;
+    return selectedColor?.imageUrl || scooter?.coverImage || null;
   }, [selectedColor, scooter]);
 
   const handleColorSelect = (color: ScooterColor) => {
