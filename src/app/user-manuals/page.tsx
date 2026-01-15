@@ -1,11 +1,11 @@
 
 'use client';
 
-import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike, PauseCircle, Bolt } from 'lucide-react';
+import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike, PauseCircle, Bolt, Users, Expand } from 'lucide-react';
 import Image from 'next/image';
 
-const Section = ({ title, icon: Icon, children }: { title: string, icon: React.ElementType, children: React.ReactNode }) => (
-    <div className="mb-12">
+const Section = ({ title, icon: Icon, children, id }: { title: string, icon: React.ElementType, children: React.ReactNode, id: string }) => (
+    <div id={id} className="mb-12">
         <h2 className="flex items-center gap-3 text-2xl font-bold mb-6 border-b pb-3">
             <Icon className="h-7 w-7 text-primary" />
             {title}
@@ -22,6 +22,27 @@ const SubSection = ({ title, children }: { title: string, children: React.ReactN
         {children}
     </div>
 );
+
+const StartupStepCard = ({ icon: Icon, title, imageUrl, children }: { icon: React.ElementType, title: string, imageUrl: string, children: React.ReactNode }) => (
+    <div className="bg-white dark:bg-gray-800/50 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700/50 h-full">
+        <h3 className="flex items-center gap-2 font-bold text-base mb-4 text-primary">
+            <Icon className="h-5 w-5" />
+            {title}
+        </h3>
+        <div className="relative aspect-video w-full rounded-md overflow-hidden mb-4 bg-muted">
+             <Image 
+                src={imageUrl}
+                alt={title}
+                fill
+                className="object-contain"
+            />
+        </div>
+        <div className="text-sm prose prose-sm dark:prose-invert max-w-none">
+            {children}
+        </div>
+    </div>
+);
+
 
 const OperationGuideItem = ({ icon: Icon, colorClass, text }: { icon: React.ElementType, colorClass: string, text: string }) => (
     <li className="flex items-start gap-3">
@@ -89,37 +110,49 @@ export default function UserManualsPage() {
           </p>
         </div>
 
-        <div className="max-w-4xl mx-auto">
-            <Section title="KHỞI ĐỘNG XE" icon={PlayCircle}>
-                <SubSection title="1. Trên xe trang bị 4 ổ khoá:">
-                    <ul>
-                        <li>
-                            <strong>Khóa nguồn:</strong> có 2 chức năng bao gồm:
-                            <ul className="list-disc pl-6">
-                                <li>Tắt/mở nguồn điện: xoay chìa khóa sang bên phải để bật nguồn. Xoay chìa khóa ngược lại để tắt.</li>
-                                <li>Khóa điện mở cốp: Xoay sang trái để mở cốp.</li>
-                            </ul>
-                        </li>
-                        <li><strong>Khóa cổ:</strong> ấn và xoay ngược chiều kim đồng hồ.</li>
-                        <li><strong>Khóa yên:</strong> Có chức năng đóng mở yên xe.</li>
-                    </ul>
-                </SubSection>
-
-                <SubSection title="2. Bộ khóa điều khiển điện tử.">
-                    <div className="relative w-full max-w-sm h-64 mx-auto my-4 bg-muted rounded-lg flex items-center justify-center">
-                       <Image src="/images/hdsd/Picture3.jpg" layout="fill" objectFit="contain" alt="Remote control" className="p-4" data-ai-hint="scooter remote" />
+        <div className="max-w-6xl mx-auto">
+            <div id="startup" className="mb-20">
+                <div className="text-center mb-12">
+                    <div className="inline-block p-4 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-4">
+                        <Power className="h-8 w-8 text-primary" />
                     </div>
-                </SubSection>
-                
-                <SubSection title="3. Sử dụng thẻ từ NFC để khởi động xe.">
-                    <p>Mở khóa 1 chạm. Lật lại thẻ từ NFC để tắt.</p>
-                </SubSection>
-
-                <ul className="mt-6 space-y-2">
-                    <li>Điều chỉnh tư thế ngồi thoải mái nhất, 2 chân chạm đất. Tay trái nắm lấy tay lái bên trái. Tay phải cắm chìa khóa vào ổ công tắc nguồn điện, xoay sang phải theo chiều kim đồng hồ để mở nguồn. Khi đồng hồ điện tử sáng đèn, nghĩa là nguồn đã thông.</li>
-                    <li>Chân trái chạm đất, chân phải để lên bàn đạp, tay phải đồng thời điều chỉnh vặn tay ga từ từ vào trong (ngược kim đồng hồ).</li>
-                </ul>
-            </Section>
+                    <h2 className="text-3xl font-bold">Khởi Động Xe</h2>
+                    <p className="mt-2 text-muted-foreground">Các bước để khởi động xe an toàn và đúng cách.</p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <StartupStepCard icon={KeyRound} title="Khoá nguồn" imageUrl="/images/hdsd/khoa-nguon.jpg">
+                        <ul>
+                            <li><strong>Khóa nguồn:</strong> Tắt/mở nguồn điện, xoay sang phải để bật, ngược lại để tắt.</li>
+                        </ul>
+                    </StartupStepCard>
+                    <StartupStepCard icon={KeyRound} title="Khoá cốp và Khoá cổ" imageUrl="/images/hdsd/khoa-co.jpg">
+                         <ul>
+                            <li><strong>Khóa điện mở cốp:</strong> Xoay sang trái để mở cốp.</li>
+                            <li><strong>Khóa cổ:</strong> Ấn và xoay ngược chiều kim đồng hồ.</li>
+                        </ul>
+                    </StartupStepCard>
+                    <StartupStepCard icon={KeyRound} title="Khóa yên" imageUrl="/images/hdsd/khoa-yen.jpg">
+                        <ul>
+                            <li>Có chức năng đóng/mở yên xe.</li>
+                        </ul>
+                    </StartupStepCard>
+                    <StartupStepCard icon={Expand} title="Bộ khóa điều khiển điện tử" imageUrl="/images/hdsd/khoa-dien-tu.jpg">
+                        <ul>
+                            <li>Sử dụng để điều khiển xe từ xa.</li>
+                        </ul>
+                    </StartupStepCard>
+                    <StartupStepCard icon={Nfc} title="Khởi động bằng thẻ từ NFC" imageUrl="/images/hdsd/the-tu-nfc.jpg">
+                        <ul>
+                            <li>Chạm thẻ từ vào điểm nhận tín hiệu để bật/tắt nguồn xe. Lật lại thẻ để tắt.</li>
+                        </ul>
+                    </StartupStepCard>
+                    <StartupStepCard icon={Users} title="Tư thế & Thao tác" imageUrl="/images/hdsd/tu-the.jpg">
+                        <ul>
+                            <li>Ngồi thoải mái, 2 chân chạm đất. Mở nguồn điện, khi đồng hồ sáng, từ từ vặn tay ga để di chuyển.</li>
+                        </ul>
+                    </StartupStepCard>
+                </div>
+            </div>
             
             <div className="bg-gray-50 dark:bg-gray-900/50 rounded-lg p-8 my-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -148,7 +181,7 @@ export default function UserManualsPage() {
                 </div>
             </div>
 
-             <Section title="GIỮ GÌN XE HÀNG NGÀY" icon={CheckSquare}>
+             <Section title="GIỮ GÌN XE HÀNG NGÀY" icon={CheckSquare} id="daily-care">
                 <ol className="list-decimal pl-6 space-y-3">
                     <li>Kiểm tra các bộ phận chuyển động của xe có bị kẹt không.</li>
                     <li>Trong quá trình sử dụng xe nên cố gắng ít thắng (phanh) xe và ít khởi động xe để tiết kiệm điện.</li>
@@ -190,7 +223,7 @@ export default function UserManualsPage() {
                 </div>
             </div>
 
-            <Section title="LƯU Ý KHI NẠP ĐIỆN" icon={BatteryCharging}>
+            <Section title="LƯU Ý KHI NẠP ĐIỆN" icon={BatteryCharging} id="charging-notes">
                 <div className="p-6 bg-gray-50 dark:bg-gray-900/50 rounded-lg">
                     <h3 className="flex items-center gap-3 text-xl font-bold mb-6">
                         <Bolt className="h-6 w-6 text-yellow-500" />
@@ -215,7 +248,7 @@ export default function UserManualsPage() {
                 </SubSection>
             </Section>
 
-            <Section title="CÁCH ĐIỀU KHIỂN XE ĐẠP ĐIỆN" icon={Bike}>
+            <Section title="CÁCH ĐIỀU KHIỂN XE ĐẠP ĐIỆN" icon={Bike} id="e-bike-control">
                  <ul className="list-disc pl-6 space-y-2">
                     <li><strong>Bánh xe:</strong> Đã được bơm hơi đủ chưa?</li>
                     <li><strong>Ốc vít:</strong> Đã được siết chặt chưa, có an toàn trên quãng đường bạn di chuyển không?</li>
@@ -226,7 +259,7 @@ export default function UserManualsPage() {
                 </ul>
             </Section>
 
-             <Section title="KIỂM TRA VÀ BẢO TRÌ XE" icon={CheckSquare}>
+             <Section title="KIỂM TRA VÀ BẢO TRÌ XE" icon={CheckSquare} id="maintenance">
                  <ul className="list-disc pl-6 space-y-2">
                     <li>Lau chùi và bảo trì xe thường xuyên.</li>
                     <li><strong>Dây thắng, phanh xe:</strong> Mỗi tháng tra dầu 1 lần.</li>
@@ -235,7 +268,7 @@ export default function UserManualsPage() {
                 </ul>
             </Section>
 
-             <Section title="CHÚ Ý AN TOÀN KHI SỬ DỤNG XE ĐẠP ĐIỆN" icon={AlertTriangle}>
+             <Section title="CHÚ Ý AN TOÀN KHI SỬ DỤNG XE ĐẠP ĐIỆN" icon={AlertTriangle} id="safety-notes">
                  <ol className="list-decimal pl-6 space-y-3">
                     <li>Không tự ý tháo động cơ xe.</li>
                     <li>Không ngâm các linh kiện gắn với động cơ và ắc quy vào nước.</li>
@@ -254,3 +287,5 @@ export default function UserManualsPage() {
     </div>
   );
 }
+
+    
