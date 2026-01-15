@@ -7,14 +7,19 @@ import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import type { Scooter } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 import { PromotionalPopup } from '@/components/promotional/PromotionalPopup';
+import dynamic from 'next/dynamic';
+
+const ConsultationForm = dynamic(
+  () => import('@/components/vehicles/ConsultationForm').then(mod => mod.ConsultationForm),
+  { ssr: false }
+);
 
 const customOrder = [
   'DARUMA',
   'GOGO S',
   'FUSHIKAS1',
-  'GOGOLOKS  1',
+  'GOGOLOKS',
   'KS450 S',
   'Star',
   'S2',
