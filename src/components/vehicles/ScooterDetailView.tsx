@@ -86,9 +86,9 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
 const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
   if (!value) return null;
   return (
-    <div className="flex justify-between items-start py-3 border-b border-gray-100 dark:border-gray-800">
-      <p className="text-sm text-gray-500 dark:text-gray-400 font-medium">{label}</p>
-      <p className="text-sm text-gray-900 dark:text-gray-100 font-bold text-right">{value}</p>
+    <div className="flex justify-between items-center p-3 border-b border-gray-200 dark:border-gray-800">
+      <p className="text-sm text-muted-foreground">{label}</p>
+      <p className="text-sm font-semibold text-foreground text-right">{value}</p>
     </div>
   );
 };
@@ -121,16 +121,28 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
     <section className="py-20 bg-gray-50 dark:bg-black">
       <div className="container mx-auto px-4">
         <div className="mb-8">
-          <h2 className="text-xl font-bold uppercase text-gray-900 dark:text-white">
+          <h2 className="text-xl font-bold uppercase text-foreground">
             Thông số sản phẩm
           </h2>
-          <div className="mt-2 w-24 h-1 bg-blue-600 rounded"></div>
+          <div className="mt-2 w-16 h-1 bg-primary"></div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-16">
-            <div>{column1.map(spec => <SpecRow key={spec.label} {...spec} />)}</div>
-            <div>{column2.map(spec => <SpecRow key={spec.label} {...spec} />)}</div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
+            <div className="border border-gray-200 dark:border-gray-800 rounded-md">
+                {column1.map((spec, index) => (
+                    <div key={spec.label} className={cn(index === column1.length - 1 && "border-b-0")}>
+                        <SpecRow {...spec} />
+                    </div>
+                ))}
+            </div>
+             <div className="border border-gray-200 dark:border-gray-800 rounded-md mt-8 md:mt-0">
+                {column2.map((spec, index) => (
+                     <div key={spec.label} className={cn(index === column2.length - 1 && "border-b-0")}>
+                        <SpecRow {...spec} />
+                    </div>
+                ))}
+            </div>
         </div>
-        <div className="mt-8 text-xs text-gray-500 dark:text-gray-400 italic space-y-2">
+        <div className="mt-8 text-xs text-muted-foreground italic space-y-1">
             <p>(*) Lưu ý: Hình ảnh xe mang tính minh họa. Phiên bản thực tế có thể có một số điểm khác biệt.</p>
             <p>Quãng đường đi chuyển có thể thay đổi tùy thuộc vào tốc độ, tải trọng và điều kiện đường xá.</p>
         </div>
@@ -221,7 +233,6 @@ export function ScooterDetailView({ productId }: { productId: string }) {
       if (initialColor) {
         setSelectedColor(initialColor);
       }
-      // Use the first gallery image as the initial selected image
       setSelectedImage(foundScooter.galleryImages?.[0] ?? foundScooter.coverImage ?? null);
     } else {
       setScooter(null);
@@ -233,7 +244,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         if (!foundScooter) {
             notFound();
         }
-    }, 200); // Reduced delay
+    }, 200);
 
     return () => clearTimeout(timer);
   }, [productId]);
@@ -241,8 +252,12 @@ export function ScooterDetailView({ productId }: { productId: string }) {
 
   const gallery = useMemo(() => {
     if (!scooter) return [];
-    // Start with gallery images, then add color-specific images
-    const imageSet = new Set(scooter.galleryImages || []);
+    // Start with cover image, then gallery images, then color-specific images
+    const imageSet = new Set<string>();
+    if (scooter.coverImage) {
+        imageSet.add(scooter.coverImage);
+    }
+    (scooter.galleryImages || []).forEach(img => imageSet.add(img));
     scooter.colors?.forEach(color => {
       if (color.imageUrl) {
         imageSet.add(color.imageUrl);
@@ -254,9 +269,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
-    // If the color has a specific image, switch to it.
-    // Otherwise, keep the currently selected gallery image.
-    if(color.imageUrl) {
+    if(color.imageUrl && gallery.includes(color.imageUrl)) {
         setSelectedImage(color.imageUrl);
     }
   };
@@ -266,7 +279,6 @@ export function ScooterDetailView({ productId }: { productId: string }) {
   }
 
   if (!scooter) {
-    // This will be caught by the useEffect logic, but as a fallback
     return notFound();
   }
 
@@ -281,7 +293,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
             transition={{ duration: 0.8 }}
             className="relative flex flex-col items-center justify-center"
         >
-            <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-800 dark:text-gray-200 uppercase leading-none select-none tracking-wider z-0">
+            <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-800/5 dark:text-gray-200/5 uppercase leading-none select-none tracking-wider z-0">
                 {name}
             </h1>
             
@@ -392,3 +404,4 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     </div>
   );
 }
+
