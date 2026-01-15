@@ -2,7 +2,7 @@
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
-import { useForm, useFieldArray } from 'react-hook-form';
+import { useForm, useFieldArray, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { v4 as uuidv4 } from 'uuid';
@@ -190,7 +190,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     name: "galleryImages"
   });
   
-  const { fields: certificateFields, remove: removeCertificate } = useFieldArray({
+  const { fields: certificateFields, append: appendCertificate, remove: removeCertificate } = useFieldArray({
     control: form.control,
     name: "certificateImages"
   });
@@ -314,8 +314,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       return;
     }
     await handleFileUpload(file, 'certificates', (url) => {
-        const currentImages = form.getValues('certificateImages') || [];
-        form.setValue('certificateImages', [...currentImages, url], { shouldDirty: true });
+        appendCertificate(url);
     });
     if (certificateImageInputRef.current) certificateImageInputRef.current.value = '';
   };
@@ -478,8 +477,16 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                                             <FormItem>
                                                 <FormLabel>Mã Hex</FormLabel>
                                                 <div className="flex items-center gap-2">
-                                                    <FormControl><Input placeholder="#FFFFFF" {...field} /></FormControl>
-                                                    <div className="w-8 h-8 rounded-md border" style={{ backgroundColor: field.value }}></div>
+                                                    <Controller
+                                                        name={`colors.${index}.hex`}
+                                                        control={form.control}
+                                                        render={({ field: controllerField }) => (
+                                                            <>
+                                                                <Input placeholder="#FFFFFF" {...controllerField} />
+                                                                <div className="w-8 h-8 rounded-md border" style={{ backgroundColor: controllerField.value }}></div>
+                                                            </>
+                                                        )}
+                                                    />
                                                 </div>
                                                 <FormMessage />
                                             </FormItem>
@@ -578,13 +585,13 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         </Button>
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {galleryFields.map((field, index) => (
-                                    <div key={field.id} className="relative aspect-square">
-                                        {field.value && <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
-                                        <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
-                                            <X className="h-4 w-4" />
-                                        </Button>
-                                    </div>
-                                ))}
+                                <div key={field.id} className="relative aspect-square">
+                                    {field.value && <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                            ))}
                         </div>
                     </CardContent>
                 </Card>
@@ -600,7 +607,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {certificateFields.map((field, index) => (
                                 <div key={field.id} className="relative aspect-square">
-                                    {field.value && <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />}
+                                    <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
                                     <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
                                         <X className="h-4 w-4" />
                                     </Button>
