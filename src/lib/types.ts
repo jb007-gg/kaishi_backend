@@ -46,6 +46,7 @@ export type Scooter = {
   tags?: string[];
   coverImage?: string;
   galleryImages?: string[];
+  certificateImages?: string[];
   highlights?: {
     maxSpeed?: string;
     range?: string;

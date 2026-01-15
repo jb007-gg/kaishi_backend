@@ -14,6 +14,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ShieldCheck, Droplets, Gem, Settings2 } from 'lucide-react';
 import { scooters } from '@/lib/data';
+import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
+import { doc } from 'firebase/firestore';
+
 
 const FeatureItem = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string }) => (
   <div className={cn("flex items-start gap-4", className)}>
@@ -86,7 +89,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
 const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
   if (!value) return null;
   return (
-    <div className="flex justify-between items-center p-3 border-b border-gray-200 dark:border-gray-800">
+    <div className="flex justify-between items-center py-4 px-5 border-b border-gray-200 dark:border-gray-800 last:border-b-0">
       <p className="text-sm text-muted-foreground">{label}</p>
       <p className="text-sm font-semibold text-foreground text-right">{value}</p>
     </div>
@@ -120,29 +123,21 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
   return (
     <section className="py-20 bg-gray-50 dark:bg-black">
       <div className="container mx-auto px-4">
-        <div className="mb-8">
-          <h2 className="text-xl font-bold uppercase text-foreground">
-            Thông số sản phẩm
+        <div className="mb-10 text-center">
+          <h2 className="text-xl font-bold uppercase text-foreground inline-block relative">
+            THÔNG SỐ SẢN PHẨM
+             <div className="mt-2 w-1/2 h-1 bg-primary mx-auto"></div>
           </h2>
-          <div className="mt-2 w-16 h-1 bg-primary"></div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8">
-            <div className="border border-gray-200 dark:border-gray-800 rounded-md">
-                {column1.map((spec, index) => (
-                    <div key={spec.label} className={cn(index === column1.length - 1 && "border-b-0")}>
-                        <SpecRow {...spec} />
-                    </div>
-                ))}
+            <div className="border border-gray-200 dark:border-gray-800 rounded-md bg-background">
+                {column1.map((spec) => <SpecRow key={spec.label} {...spec} />)}
             </div>
-             <div className="border border-gray-200 dark:border-gray-800 rounded-md mt-8 md:mt-0">
-                {column2.map((spec, index) => (
-                     <div key={spec.label} className={cn(index === column2.length - 1 && "border-b-0")}>
-                        <SpecRow {...spec} />
-                    </div>
-                ))}
+             <div className="border border-gray-200 dark:border-gray-800 rounded-md mt-8 md:mt-0 bg-background">
+                {column2.map((spec) => <SpecRow key={spec.label} {...spec} />)}
             </div>
         </div>
-        <div className="mt-8 text-xs text-muted-foreground italic space-y-1">
+        <div className="mt-8 text-xs text-muted-foreground italic space-y-1 text-center">
             <p>(*) Lưu ý: Hình ảnh xe mang tính minh họa. Phiên bản thực tế có thể có một số điểm khác biệt.</p>
             <p>Quãng đường đi chuyển có thể thay đổi tùy thuộc vào tốc độ, tải trọng và điều kiện đường xá.</p>
         </div>
@@ -150,6 +145,39 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
     </section>
   );
 }
+
+const ProductCertificatesSection = ({ images }: { images?: string[] }) => {
+  if (!images || images.length === 0) return null;
+
+  return (
+    <section className="py-20 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="mb-10 text-center">
+          <h2 className="text-xl font-bold uppercase text-foreground inline-block relative">
+            CHỨNG CHỈ SẢN PHẨM
+            <div className="mt-2 w-1/2 h-1 bg-primary mx-auto"></div>
+          </h2>
+        </div>
+        <div className="flex justify-center flex-wrap gap-8">
+          {images.map((image, index) => (
+            <div key={index} className="w-full sm:w-1/2 md:w-1/3 lg:w-1/4">
+                <div className="bg-white p-4 rounded-lg shadow-md aspect-w-3 aspect-h-4">
+                    <Image
+                        src={image}
+                        alt={`Certificate ${index + 1}`}
+                        width={400}
+                        height={550}
+                        className="object-contain w-full h-full"
+                    />
+                </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
 
 function DetailPageLoading() {
     return (
@@ -218,54 +246,37 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
 
 
 export function ScooterDetailView({ productId }: { productId: string }) {
-  const [scooter, setScooter] = useState<Scooter | null>(null);
+  const firestore = useFirestore();
+  const productRef = useMemoFirebase(
+    () => (firestore && productId ? doc(firestore, 'products', productId) : null),
+    [firestore, productId]
+  );
+  
+  const { data: scooter, isLoading, error } = useDoc<Scooter>(productRef);
+
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    setIsLoading(true);
-    const foundScooter = scooters.find(s => s.slug === productId);
-
-    if (foundScooter) {
-      setScooter(foundScooter);
-      const initialColor = foundScooter.colors?.[0];
-      if (initialColor) {
+    if (scooter) {
+      const initialColor = scooter.colors?.[0];
+      if (initialColor && !selectedColor) {
         setSelectedColor(initialColor);
       }
-      setSelectedImage(foundScooter.galleryImages?.[0] ?? foundScooter.coverImage ?? null);
-    } else {
-      setScooter(null);
+      
+      if (!selectedImage) {
+        const firstGalleryImage = scooter.galleryImages?.[0] ?? scooter.coverImage;
+        setSelectedImage(firstGalleryImage ?? null);
+      }
     }
-    
-    // Simulate loading time
-    const timer = setTimeout(() => {
-        setIsLoading(false);
-        if (!foundScooter) {
-            notFound();
-        }
-    }, 200);
-
-    return () => clearTimeout(timer);
-  }, [productId]);
-  
+  }, [scooter, selectedColor, selectedImage]);
 
   const gallery = useMemo(() => {
     if (!scooter) return [];
-    // Start with cover image, then gallery images, then color-specific images
     const imageSet = new Set<string>();
-    if (scooter.coverImage) {
-        imageSet.add(scooter.coverImage);
-    }
     (scooter.galleryImages || []).forEach(img => imageSet.add(img));
-    scooter.colors?.forEach(color => {
-      if (color.imageUrl) {
-        imageSet.add(color.imageUrl);
-      }
-    });
     return Array.from(imageSet);
   }, [scooter]);
-
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
@@ -276,6 +287,10 @@ export function ScooterDetailView({ productId }: { productId: string }) {
 
   if (isLoading) {
     return <DetailPageLoading />;
+  }
+  
+  if (error) {
+      return <div className="text-center py-20">Lỗi khi tải dữ liệu sản phẩm. Vui lòng thử lại.</div>;
   }
 
   if (!scooter) {
@@ -396,6 +411,8 @@ export function ScooterDetailView({ productId }: { productId: string }) {
 
         {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
         
+        <ProductCertificatesSection images={scooter.certificateImages} />
+        
         <ConsultationForm scooters={scooters} />
 
         <div className="bg-white dark:bg-black">
@@ -404,4 +421,3 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     </div>
   );
 }
-

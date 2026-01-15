@@ -66,6 +66,7 @@ const formSchema = z.object({
   category: z.string().default('scooter'),
   coverImage: z.string().optional(),
   galleryImages: z.array(z.string()).default([]),
+  certificateImages: z.array(z.string()).default([]),
   colors: z.array(z.object({ name: z.string(), hex: z.string(), imageUrl: z.string().optional() })).default([]),
   description: z.string().optional(),
   highlights: z.object({
@@ -124,6 +125,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       category: 'scooter',
       coverImage: '',
       galleryImages: [],
+      certificateImages: [],
       colors: [],
       description: '',
       highlights: {
@@ -155,6 +157,12 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     control: form.control,
     name: "galleryImages"
   });
+  
+  const { fields: certificateFields, append: appendCertificate, remove: removeCertificate } = useFieldArray({
+    control: form.control,
+    name: "certificateImages"
+  });
+
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const title = e.target.value;
@@ -225,6 +233,26 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         toast({ variant: 'destructive', title: 'Upload Failed', description: 'One or more gallery images failed to upload.' });
     }
   };
+  
+  const handleCertificateImagesUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
+
+    const id = productId || slugify(form.getValues('name'));
+     if (!id) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Please set a product name before uploading certificate images.' });
+        return;
+    }
+
+    try {
+        const urls = await Promise.all(
+            files.map(file => uploadFile(file, `products/${id}/certificates`))
+        );
+        urls.forEach(url => appendCertificate(url));
+    } catch (error) {
+        toast({ variant: 'destructive', title: 'Upload Failed', description: 'One or more certificate images failed to upload.' });
+    }
+  };
 
   async function onSubmit(data: ProductFormValues) {
     setIsSaving(true);
@@ -260,47 +288,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     } finally {
         setIsSaving(false);
     }
-  }
-
-  const CoverImagePreview = () => {
-    const coverImage = form.watch('coverImage');
-    if (!coverImage) return null;
-    return (
-        <div className="mt-4 relative w-48 h-48">
-            <Image src={coverImage} alt="Cover preview" fill className="rounded-md object-cover" />
-             <Button
-                type="button"
-                variant="destructive"
-                size="icon"
-                className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10"
-                onClick={() => form.setValue('coverImage', '')}
-             >
-                <X className="h-4 w-4" />
-             </Button>
-        </div>
-    );
-  }
-  
-  const GalleryImagePreviews = () => {
-    const galleryImages = form.watch('galleryImages');
-    return (
-        <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
-            {galleryImages.map((imageUrl, index) => (
-                 <div key={index} className="relative aspect-square">
-                    <Image src={imageUrl} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
-                    <Button
-                        type="button"
-                        variant="destructive"
-                        size="icon"
-                        className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10"
-                        onClick={() => removeGallery(index)}
-                    >
-                        <X className="h-4 w-4" />
-                    </Button>
-                </div>
-            ))}
-        </div>
-    );
   }
 
   return (
@@ -391,42 +378,82 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
           </TabsContent>
           
           <TabsContent value="media">
-             <Card>
-                <CardHeader><CardTitle>Ảnh bìa</CardTitle><CardDescription>Dành cho hình ảnh đại diện, hiển thị ở các trang danh sách.</CardDescription></CardHeader>
-                <CardContent>
-                     <label htmlFor="cover-image-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
-                        <div className="space-y-1 text-center">
-                            <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                            <p className="text-sm text-muted-foreground">Bấm để tải lên</p>
-                        </div>
-                     </label>
-                     <Input id="cover-image-upload" type="file" accept="image/*" className="hidden" onChange={handleCoverImageUpload} />
-                     <CoverImagePreview />
-                </CardContent>
-             </Card>
-             <Card className="mt-6">
-                <CardHeader><CardTitle>Ảnh trang chi tiết</CardTitle><CardDescription>Dành cho các hình ảnh sẽ được hiển thị trên trang chi tiết sản phẩm.</CardDescription></CardHeader>
-                <CardContent>
-                     <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
-                         <div className="space-y-1 text-center">
-                            <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                            <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
-                        </div>
-                     </label>
-                     <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
-                     <GalleryImagePreviews />
-                </CardContent>
-             </Card>
-             {Object.keys(uploadProgress).length > 0 && (
-                <Card className="mt-6">
-                    <CardHeader><CardTitle>Đang tải lên...</CardTitle></CardHeader>
-                    <CardContent className="space-y-2">
-                         {Object.entries(uploadProgress).map(([id, progress]) => (
-                            <Progress key={id} value={progress} className="w-full" />
-                         ))}
+             <div className="space-y-6">
+                <Card>
+                    <CardHeader><CardTitle>Ảnh bìa</CardTitle><CardDescription>Dành cho hình ảnh đại diện, hiển thị ở các trang danh sách.</CardDescription></CardHeader>
+                    <CardContent>
+                        <label htmlFor="cover-image-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
+                            <div className="space-y-1 text-center">
+                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                                <p className="text-sm text-muted-foreground">Bấm để tải lên</p>
+                            </div>
+                        </label>
+                        <Input id="cover-image-upload" type="file" accept="image/*" className="hidden" onChange={handleCoverImageUpload} />
+                        {form.watch('coverImage') && (
+                             <div className="mt-4 relative w-48 h-48">
+                                <Image src={form.watch('coverImage')!} alt="Cover preview" fill className="rounded-md object-cover" />
+                                <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => form.setValue('coverImage', '')}>
+                                    <X className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        )}
                     </CardContent>
                 </Card>
-             )}
+                <Card>
+                    <CardHeader><CardTitle>Ảnh trang chi tiết</CardTitle><CardDescription>Dành cho các hình ảnh sẽ được hiển thị trên trang chi tiết sản phẩm.</CardDescription></CardHeader>
+                    <CardContent>
+                        <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
+                            <div className="space-y-1 text-center">
+                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                                <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
+                            </div>
+                        </label>
+                        <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
+                        <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
+                            {galleryFields.map((field, index) => (
+                                <div key={field.id} className="relative aspect-square">
+                                    <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+                 <Card>
+                    <CardHeader><CardTitle>Ảnh Chứng Chỉ</CardTitle><CardDescription>Tải lên các ảnh chứng nhận, kiểm định chất lượng cho sản phẩm.</CardDescription></CardHeader>
+                    <CardContent>
+                        <label htmlFor="certificate-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
+                            <div className="space-y-1 text-center">
+                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                                <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
+                            </div>
+                        </label>
+                        <Input id="certificate-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleCertificateImagesUpload} />
+                        <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
+                            {certificateFields.map((field, index) => (
+                                <div key={field.id} className="relative aspect-square">
+                                    <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
+                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
+                                        <X className="h-4 w-4" />
+                                    </Button>
+                                </div>
+                            ))}
+                        </div>
+                    </CardContent>
+                </Card>
+                {Object.keys(uploadProgress).length > 0 && (
+                    <Card>
+                        <CardHeader><CardTitle>Đang tải lên...</CardTitle></CardHeader>
+                        <CardContent className="space-y-2">
+                            {Object.entries(uploadProgress).map(([id, progress]) => (
+                                <Progress key={id} value={progress} className="w-full" />
+                            ))}
+                        </CardContent>
+                    </Card>
+                )}
+            </div>
           </TabsContent>
         </Tabs>
       </form>
