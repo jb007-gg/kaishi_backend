@@ -297,10 +297,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   const selectedImage = useMemo(() => {
     if (!scooter) return null;
-    if (selectedColor && selectedColor.imageUrl) {
-      return selectedColor.imageUrl;
-    }
-    return scooter.coverImage || null;
+    return selectedColor?.imageUrl || null;
   }, [selectedColor, scooter]);
 
   const handleColorSelect = (color: ScooterColor) => {
@@ -385,8 +382,8 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
                                 className="object-contain"
                             />
                         ) : (
-                            <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg">
-                                <p className="text-muted-foreground">No image</p>
+                            <div className="w-full h-full bg-gray-200/50 dark:bg-gray-800/50 flex items-center justify-center rounded-lg">
+                                <p className="text-muted-foreground italic">Ảnh cho màu này đang được cập nhật</p>
                             </div>
                         )}
                     </motion.div>
