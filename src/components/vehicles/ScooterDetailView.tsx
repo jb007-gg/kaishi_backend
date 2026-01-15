@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -60,7 +61,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
     return (
         <section className="py-20 bg-gray-50 dark:bg-black">
              <div className="container mx-auto px-4 text-center">
-                <p className="text-muted-foreground italic">Thông tin đang được cập nhật...</p>
+                <p className="text-muted-foreground italic">ảnh trang chi tiết hiển thị ở đây</p>
              </div>
         </section>
     );
