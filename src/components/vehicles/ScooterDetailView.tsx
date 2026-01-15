@@ -10,7 +10,6 @@ import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ShieldCheck, Droplets, Gem, Settings2 } from 'lucide-react';
 import { scooters } from '@/lib/data';
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
@@ -21,16 +20,37 @@ const ConsultationForm = dynamic(
   { ssr: false }
 );
 
-const FeatureItem = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string }) => (
-  <div className={cn("flex items-start gap-4", className)}>
-    <div className="flex-shrink-0">
-      <div className="w-12 h-12 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
-        <Icon className="w-6 h-6 text-primary" />
-      </div>
+const FeatureItem = ({
+  imageSrc,
+  title,
+  description,
+  className,
+  align = 'left',
+}: {
+  imageSrc: string;
+  title: string;
+  description: string;
+  className?: string;
+  align?: 'left' | 'right';
+}) => (
+  <div
+    className={cn(
+      "flex flex-col gap-3",
+      align === 'right' ? 'items-end' : 'items-start',
+      className
+    )}
+  >
+    <div className="relative w-full aspect-square max-w-[200px] rounded-lg overflow-hidden shadow-md">
+       <Image
+          src={imageSrc}
+          alt={title}
+          fill
+          className="object-cover"
+        />
     </div>
-    <div>
-      <h3 className="font-bold text-base uppercase">{title}</h3>
-      <p className="text-sm text-muted-foreground mt-1">{description}</p>
+    <div className={cn("mt-1", align === 'right' ? 'text-right' : 'text-left')}>
+      <h3 className="font-bold text-sm uppercase">{title}</h3>
+      <p className="text-xs text-muted-foreground mt-1 max-w-[200px]">{description}</p>
     </div>
   </div>
 );
@@ -38,24 +58,24 @@ const FeatureItem = ({ icon: Icon, title, description, className }: { icon: Reac
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
     const features = [
         {
-            icon: ShieldCheck,
-            title: "AN TOÀN",
-            description: "Hệ thống phanh CBS và lốp không săm đảm bảo an toàn tối đa trên mọi hành trình."
+            imageSrc: "https://picsum.photos/seed/shock-absorber/400/400",
+            title: "Giảm xóc lò xo",
+            description: "Hệ thống giảm xóc êm ái, an toàn trên mọi địa hình."
         },
         {
-            icon: Gem,
-            title: "THIẾT KẾ",
-            description: "Kiểu dáng thanh lịch, màu sắc đa dạng và các chi tiết tinh xảo tạo nên một tổng thể hoàn hảo."
+            imageSrc: "https://picsum.photos/seed/e-meter/400/400",
+            title: "Đồng hồ điện tử",
+            description: "Hiển thị đầy đủ thông số, giao diện hiện đại."
         },
         {
-            icon: Droplets,
-            title: "CHỐNG NƯỚC",
-            description: "Động cơ và pin đạt chuẩn chống nước IP67, tự tin di chuyển trong mọi điều kiện thời tiết."
+            imageSrc: "https://picsum.photos/seed/e-motor/400/400",
+            title: "Động cơ mạnh mẽ",
+            description: "Động cơ thế hệ mới, vận hành bền bỉ, chống nước tuyệt đối."
         },
         {
-            icon: Settings2,
-            title: "VẬN HÀNH",
-            description: "Động cơ mạnh mẽ, tiết kiệm năng lượng, mang lại trải nghiệm lái êm ái và linh hoạt."
+            imageSrc: "https://picsum.photos/seed/e-brake/400/400",
+            title: "Phanh cơ chống trượt",
+            description: "Hệ thống phanh an toàn, xử lý tình huống bất ngờ hiệu quả."
         },
     ];
 
@@ -63,12 +83,12 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
         <section className="py-20 bg-gray-50 dark:bg-black">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                    <div className="space-y-12">
-                        <FeatureItem {...features[0]} className="lg:justify-end lg:text-right"/>
-                        <FeatureItem {...features[1]} className="lg:justify-end lg:text-right"/>
+                    <div className="space-y-10 flex flex-col items-center sm:items-start">
+                        <FeatureItem {...features[0]} align="right"/>
+                        <FeatureItem {...features[1]} align="right"/>
                     </div>
                     
-                    <div className="relative aspect-square max-w-md mx-auto lg:max-w-none">
+                    <div className="relative aspect-square max-w-md mx-auto lg:max-w-none order-first lg:order-none">
                          {scooter.coverImage && (
                             <Image
                                 src={scooter.coverImage}
@@ -79,9 +99,9 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
                         )}
                     </div>
                     
-                    <div className="space-y-12">
-                        <FeatureItem {...features[2]} />
-                        <FeatureItem {...features[3]} />
+                    <div className="space-y-10 flex flex-col items-center sm:items-end">
+                        <FeatureItem {...features[2]} align="left" />
+                        <FeatureItem {...features[3]} align="left" />
                     </div>
                 </div>
             </div>
