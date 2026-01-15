@@ -1,10 +1,8 @@
-
 'use client';
 
-import { useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useState, useMemo } from 'react';
+import { useSearchParams, notFound } from 'next/navigation';
 import Image from 'next/image';
-import { scooters } from '@/lib/data';
 import type { Scooter, ScooterColor } from '@/lib/types';
 import { Step1_VehicleSelection } from '@/components/booking/Step1_VehicleSelection';
 import { Step2_CustomerInfo } from '@/components/booking/Step2_CustomerInfo';
@@ -14,21 +12,41 @@ import { cn } from '@/lib/utils';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Button }from '@/components/ui/button';
 import { PanelLeftOpen, ShoppingCart } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
 function ScooterSelector({
+  scooters,
   currentModel,
   onSelectModel,
+  isLoading,
 }: {
-  currentModel: Scooter;
+  scooters: Scooter[];
+  currentModel?: Scooter;
   onSelectModel: (scooter: Scooter) => void;
+  isLoading: boolean;
 }) {
+  if (isLoading) {
+    return (
+      <div className="w-full h-full bg-white dark:bg-black shadow-md p-4 flex flex-col space-y-4 overflow-y-auto">
+        <h3 className="font-bold text-lg">Chọn Model</h3>
+        {Array.from({ length: 5 }).map((_, i) => (
+          <div key={i} className="flex items-center gap-4">
+            <Skeleton className="w-20 h-20" />
+            <Skeleton className="h-6 w-full" />
+          </div>
+        ))}
+      </div>
+    );
+  }
+
   return (
     <div className="w-full h-full bg-white dark:bg-black shadow-md p-4 flex flex-col space-y-4 overflow-y-auto">
       <h3 className="font-bold text-lg">Chọn Model</h3>
       {scooters.map((scooter) => {
         const image = scooter.coverImage;
-        const isSelected = scooter.id === currentModel.id;
+        const isSelected = scooter.id === currentModel?.id;
         return (
           <button
             key={scooter.id}
@@ -67,14 +85,46 @@ function ScooterSelector({
 
 export default function BookingPage() {
   const searchParams = useSearchParams();
-  const initialModelSlug = searchParams.get('model') || scooters[0].slug;
-  const initialModel =
-    scooters.find((s) => s.slug === initialModelSlug) || scooters[0];
+  const initialModelSlug = searchParams.get('model');
+  
+  const firestore = useFirestore();
+  const productsCollectionRef = useMemoFirebase(() => collection(firestore, 'products'), [firestore]);
+  const productsQuery = useMemoFirebase(() => query(productsCollectionRef, orderBy('name')), [productsCollectionRef]);
+  const { data: allScooters, isLoading: isLoadingScooters } = useCollection<Scooter>(productsQuery);
+
+  const initialModel = useMemo(() => {
+    if (!allScooters) return undefined;
+    return initialModelSlug 
+      ? allScooters.find((s) => s.slug === initialModelSlug) 
+      : allScooters[0];
+  }, [allScooters, initialModelSlug]);
 
   const [currentStep, setCurrentStep] = useState(1);
-  const [selectedModel, setSelectedModel] = useState<Scooter>(initialModel);
-  const [selectedColor, setSelectedColor] = useState<ScooterColor>(initialModel.colors?.[0] ?? { name: 'Default', hex: '#000000'});
+  const [selectedModel, setSelectedModel] = useState<Scooter | undefined>(initialModel);
+  const [selectedColor, setSelectedColor] = useState<ScooterColor | undefined>(initialModel?.colors?.[0]);
   const [customerInfo, setCustomerInfo] = useState(null);
+
+  // Effect to update selected model when initialModel is resolved
+  useMemo(() => {
+    if (initialModel && !selectedModel) {
+      setSelectedModel(initialModel);
+      setSelectedColor(initialModel.colors?.[0]);
+    }
+  }, [initialModel, selectedModel]);
+
+
+  if (isLoadingScooters) {
+      return (
+        <div className="min-h-screen flex items-center justify-center">
+            <Skeleton className="h-[80vh] w-[90vw]" />
+        </div>
+      )
+  }
+
+  if (!selectedModel) {
+      // This could happen if the slug is invalid or data is not found
+      return <div className="min-h-screen flex items-center justify-center"><p>Không tìm thấy sản phẩm</p></div>
+  }
 
   const mainImage = selectedModel.coverImage;
 
@@ -93,10 +143,11 @@ export default function BookingPage() {
 
   const handleSelectModel = (scooter: Scooter) => {
     setSelectedModel(scooter);
-    setSelectedColor(scooter.colors?.[0] ?? { name: 'Default', hex: '#000000' });
+    setSelectedColor(scooter.colors?.[0]);
   };
-
+  
   const renderStepContent = () => {
+    if (!selectedModel || !selectedColor) return null;
     switch (currentStep) {
       case 1:
         return (
@@ -142,8 +193,10 @@ export default function BookingPage() {
       {/* Desktop Scooter Selector */}
       <div className="hidden lg:block lg:w-64 h-auto flex-shrink-0">
         <ScooterSelector
+          scooters={allScooters || []}
           currentModel={selectedModel}
           onSelectModel={handleSelectModel}
+          isLoading={isLoadingScooters}
         />
       </div>
 
@@ -159,7 +212,7 @@ export default function BookingPage() {
             {mainImage && (
             <Image
                 src={mainImage}
-                alt={`${selectedModel.name} in ${selectedColor.name}`}
+                alt={`${selectedModel.name}${selectedColor ? ` in ${selectedColor.name}`:''}`}
                 width={1000}
                 height={1000}
                 priority
@@ -191,7 +244,12 @@ export default function BookingPage() {
                 <Button variant="outline"><PanelLeftOpen className="mr-2"/> Model</Button>
             </SheetTrigger>
             <SheetContent side="left" className="w-[300px] p-0">
-                <ScooterSelector currentModel={selectedModel} onSelectModel={handleSelectModel} />
+                <ScooterSelector 
+                    scooters={allScooters || []}
+                    currentModel={selectedModel} 
+                    onSelectModel={handleSelectModel}
+                    isLoading={isLoadingScooters}
+                />
             </SheetContent>
         </Sheet>
         <Sheet>

@@ -286,22 +286,19 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
   
   const { data: scooterData, isLoading } = useCollection<Scooter>(productQuery);
 
+  const scooter = scooterData?.[0];
+
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
-  const scooter = scooterData?.[0];
-
   useEffect(() => {
-    if (scooter) {
-      // Set initial color and image only once when scooter data is loaded
-      if (!selectedColor) {
-        const initialColor = scooter.colors?.[0];
-        if (initialColor) {
-          setSelectedColor(initialColor);
-          setSelectedImage(initialColor.imageUrl || scooter.coverImage || null);
-        } else {
-           setSelectedImage(scooter.coverImage || null);
-        }
+    if (scooter && !selectedColor) {
+      const initialColor = scooter.colors?.[0];
+      if (initialColor) {
+        setSelectedColor(initialColor);
+        setSelectedImage(initialColor.imageUrl || scooter.coverImage || null);
+      } else {
+        setSelectedImage(scooter.coverImage || null);
       }
     }
   }, [scooter, selectedColor]);
@@ -309,11 +306,10 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
-    // Use the color's specific image if available, otherwise fall back to the main cover image.
     setSelectedImage(color.imageUrl || scooter?.coverImage || null);
   };
 
-  if (isLoading || scooterData === null) {
+  if (isLoading || !scooterData) {
       return <DetailPageLoading />;
   }
 

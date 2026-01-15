@@ -31,9 +31,12 @@ import { Calendar } from '@/components/ui/calendar';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
-import { scooters } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+import type { Scooter } from '@/lib/types';
+
 
 const formSchema = z.object({
   fullName: z.string().min(2, {
@@ -53,6 +56,11 @@ const formSchema = z.object({
 
 export default function TestDrivePage() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const productsCollectionRef = useMemoFirebase(() => collection(firestore, 'products'), [firestore]);
+  const productsQuery = useMemoFirebase(() => query(productsCollectionRef, orderBy('name')), [productsCollectionRef]);
+  const { data: scooters, isLoading: isLoadingScooters } = useCollection<Scooter>(productsQuery);
+
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -68,7 +76,7 @@ export default function TestDrivePage() {
     toast({
       title: 'Lịch Lái Thử Đã Được Hẹn!',
       description: `Chúng tôi đã nhận được yêu cầu lái thử xe ${
-        scooters.find((v) => v.id === values.vehicle)?.name
+        scooters?.find((v) => v.id === values.vehicle)?.name
       } vào ngày ${format(values.date, 'PPP')}. Chúng tôi sẽ liên hệ lại sớm.`,
     });
     form.reset();
@@ -143,14 +151,15 @@ export default function TestDrivePage() {
                       <Select
                         onValueChange={field.onChange}
                         defaultValue={field.value}
+                        disabled={isLoadingScooters}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Chọn một mẫu xe" />
+                            <SelectValue placeholder={isLoadingScooters ? "Đang tải..." : "Chọn một mẫu xe"} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          {scooters.map((vehicle) => (
+                          {scooters?.map((vehicle) => (
                             <SelectItem key={vehicle.id} value={vehicle.id}>
                               {vehicle.name}
                             </SelectItem>
