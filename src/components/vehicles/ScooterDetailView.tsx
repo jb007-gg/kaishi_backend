@@ -335,7 +335,7 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
             className="text-center mb-12"
           >
               <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
-              <h1 className="text-8xl font-bold text-gray-700 dark:text-gray-400 mt-2">{name}</h1>
+              <h1 className="font-headline text-[190px] font-bold text-[#7A99AC] mt-2">{name}</h1>
           </motion.div>
             
           <div className="relative z-10 grid grid-cols-12 items-center w-full">
@@ -391,8 +391,8 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
                                 className="object-contain"
                             />
                         ) : (
-                            <div className="w-full h-full bg-gray-200/50 dark:bg-gray-800/50 flex items-center justify-center rounded-lg">
-                                <p className="text-muted-foreground italic">Ảnh cho màu này đang được cập nhật</p>
+                            <div className="w-full h-full flex items-center justify-center rounded-lg">
+                                <p className="text-muted-foreground italic">Chọn một màu để xem ảnh</p>
                             </div>
                         )}
                     </motion.div>
