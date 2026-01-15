@@ -1,3 +1,4 @@
+
 'use client';
 
 import { ScooterProductCard } from './ScooterProductCard';
@@ -5,7 +6,7 @@ import { scooters } from '@/lib/data';
 
 
 export function BestSellerSection() {
-    const bestSellers = scooters.slice(0, 3); // Lấy 3 sản phẩm đầu tiên làm bán chạy
+    const bestSellers = scooters; // Hiển thị tất cả sản phẩm
 
     return (
         <section className="py-16 bg-transparent" data-ai-hint="best seller section">
@@ -18,7 +19,7 @@ export function BestSellerSection() {
                 </div>
 
                 {/* Product Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
                     {bestSellers.map((scooter) => (
                         <ScooterProductCard key={scooter.id} scooter={scooter} />
                     ))}
