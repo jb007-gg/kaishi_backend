@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -84,9 +83,9 @@ export function PromotionalPopup({ isOpen, onOpenChange, scooters }: Promotional
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
         <DialogContent className="max-w-4xl p-0 border-0">
-           <DialogHeader className="sr-only">
-            <DialogTitle>Nhận ưu đãi Kaishi</DialogTitle>
-            <DialogDescription>
+           <DialogHeader>
+            <DialogTitle className="sr-only">Nhận ưu đãi Kaishi</DialogTitle>
+            <DialogDescription className="sr-only">
               Để lại thông tin để nhận báo giá và khuyến mãi mới nhất từ Kaishi Việt Nhật.
             </DialogDescription>
           </DialogHeader>
@@ -164,7 +163,7 @@ export function PromotionalPopup({ isOpen, onOpenChange, scooters }: Promotional
                     <div>
                         <div className="relative aspect-[4/3] w-full rounded-lg overflow-hidden">
                              <Image
-                                src="/images/home/nang-tho.jpg"
+                                src="/banner/banner 2.jpg"
                                 alt="Kaishi Promotion"
                                 fill
                                 className="object-cover"
