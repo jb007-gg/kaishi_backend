@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
-import { notFound, useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import type { Scooter, DetailedSpecs, ScooterColor, ProductFeature } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -11,8 +11,8 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { scooters } from '@/lib/data';
-import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
-import { doc } from 'firebase/firestore';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, where, limit } from 'firebase/firestore';
 import dynamic from 'next/dynamic';
 
 const ConsultationForm = dynamic(
@@ -36,12 +36,13 @@ const FeatureItem = ({
             align === 'right' ? 'items-end' : 'items-start'
         )}
         >
-        <div className="relative w-full aspect-square max-w-[200px] rounded-lg overflow-hidden shadow-md">
+        <div className="relative w-full aspect-[4/3] max-w-[200px] rounded-lg overflow-hidden shadow-md">
             <Image
                 src={feature.imageUrl}
                 alt={feature.title || 'Feature image'}
                 fill
                 className="object-cover"
+                data-ai-hint="scooter part"
             />
         </div>
         <div className={cn("mt-1", align === 'right' ? 'text-right' : 'text-left')}>
@@ -208,22 +209,22 @@ const ProductCertificatesSection = ({ images }: { images?: string[] }) => {
 
 function DetailPageLoading() {
     return (
-        <div className="bg-gray-50 dark:bg-gray-900/50">
+        <div className="bg-gray-50 dark:bg-black">
             <div className="container mx-auto px-4 py-16 relative">
                  <div className="relative flex flex-col items-center justify-center">
-                    <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none">
-                       <Skeleton className="h-[20vw] w-4/5" />
+                    <div className="absolute inset-x-0 top-0 flex items-center justify-center z-0 pointer-events-none mt-12">
+                       <Skeleton className="h-[80px] w-4/5" />
                     </div>
                      <div className="relative z-10 grid grid-cols-12 items-center w-full mt-10">
-                        <div className="col-span-2 text-left space-y-8">
+                        <div className="col-span-12 md:col-span-2 text-left space-y-8">
                            <Skeleton className="h-16 w-32" />
                            <Skeleton className="h-16 w-32" />
                            <Skeleton className="h-16 w-32" />
                         </div>
-                        <div className="col-span-8">
-                            <Skeleton className="w-full aspect-square" />
+                        <div className="col-span-12 md:col-span-8">
+                            <Skeleton className="w-full aspect-[4/3]" />
                         </div>
-                         <div className="col-span-2 flex flex-col items-end gap-6">
+                         <div className="col-span-12 md:col-span-2 flex flex-col items-end gap-6">
                            <Skeleton className="h-16 w-32" />
                            <Skeleton className="h-12 w-48" />
                         </div>
@@ -273,14 +274,16 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
 };
 
 
-export function ScooterDetailView({ productId }: { productId: string }) {
+export function ScooterDetailView({ productSlug }: { productSlug: string }) {
   const firestore = useFirestore();
-  const productRef = useMemoFirebase(
-    () => (firestore ? doc(firestore, 'products', productId) : null),
-    [firestore, productId]
+  const productsCollectionRef = useMemoFirebase(() => collection(firestore, 'products'), [firestore]);
+  const productQuery = useMemoFirebase(
+    () => productsCollectionRef && query(productsCollectionRef, where('slug', '==', productSlug), limit(1)),
+    [productsCollectionRef, productSlug]
   );
   
-  const { data: scooter, isLoading } = useDoc<Scooter>(productRef);
+  const { data: scooterData, isLoading } = useCollection<Scooter>(productQuery);
+  const scooter = scooterData?.[0];
 
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
@@ -313,7 +316,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
       return <DetailPageLoading />;
   }
 
-  if (!scooter) {
+  if (!isLoading && !scooter) {
     return notFound();
   }
 
