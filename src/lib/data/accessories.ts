@@ -129,12 +129,6 @@ export const ALL_ACCESSORIES: Accessory[] = [
         category: 'Phụ tùng'
     },
     {
-        id: 'matkinhdonghonhuaopdausaunhuaopdautruocxegogo',
-        name: 'Bộ ốp nhựa & mặt kính đồng hồ Gogo',
-        imageUrl: '/images/pk/matkinhdonghonhuaopdausaunhuaopdautruocxegogo.webp',
-        category: 'Dàn áo'
-    },
-    {
         id: 'matnaduoixes2',
         name: 'Mặt nạ dưới xe S2',
         imageUrl: '/images/pk/matnaduoixes2.webp',
