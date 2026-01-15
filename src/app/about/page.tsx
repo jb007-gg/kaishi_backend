@@ -207,7 +207,7 @@ export default function AboutPage() {
           </p>
 
           <div className="grid md:grid-cols-3 gap-8 mb-12">
-            <StatCard value="20.000 m²" label="Diện tích nhà máy" index={0} />
+            <StatCard value="6000 m²" label="Diện tích nhà máy" index={0} />
             <StatCard value="100.000+" label="Xe xuất xưởng/năm" index={1} />
             <StatCard value="95%" label="Tỷ lệ tự động hóa" index={2} />
           </div>
