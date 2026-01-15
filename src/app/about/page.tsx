@@ -79,41 +79,23 @@ export default function AboutPage() {
 
   return (
     <div className="bg-background text-foreground">
-      {/* 1. Hero Section */}
-      <motion.section
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 1 }}
-        className="relative h-[60vh] flex items-center justify-center text-center text-white"
-      >
-        <Image
-          src="https://picsum.photos/seed/future-city/1920/1080"
-          alt="Futuristic City"
-          fill
-          className="object-cover"
-          priority
-          data-ai-hint="futuristic city"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/30" />
-        <div className="relative z-10 p-4">
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-4xl md:text-6xl font-extrabold tracking-tight"
-          >
-            KHỞI NGUỒN TƯƠNG LAI XANH
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-4 text-lg md:text-xl max-w-3xl mx-auto"
-          >
-            Hành trình mang công nghệ Nhật Bản đến với người Việt.
-          </motion.p>
+      {/* 1. Intro Video Section */}
+       <section className="bg-black">
+        <div className="container mx-auto px-0 md:px-4">
+          <div className="aspect-video relative w-full">
+              <iframe 
+                  width="100%" 
+                  height="100%" 
+                  src="https://www.youtube.com/embed/logYLcsfWs0" 
+                  title="YouTube video player" 
+                  frameBorder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                  allowFullScreen
+                  className="absolute top-0 left-0 w-full h-full"
+              ></iframe>
+          </div>
         </div>
-      </motion.section>
+      </section>
 
       {/* 2. Introduction */}
       <section className="py-20">
@@ -158,26 +140,6 @@ export default function AboutPage() {
               data-ai-hint="team meeting"
             />
           </motion.div>
-        </div>
-      </section>
-
-      {/* Intro Video Section */}
-      <section className="py-16 md:py-20 bg-gray-50 dark:bg-gray-900/50">
-        <div className="container mx-auto px-4">
-          <div className="max-w-4xl mx-auto">
-            <div className="aspect-video relative rounded-lg shadow-2xl overflow-hidden">
-                <iframe 
-                    width="100%" 
-                    height="100%" 
-                    src="https://www.youtube.com/embed/logYLcsfWs0" 
-                    title="YouTube video player" 
-                    frameBorder="0" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-                    allowFullScreen
-                    className="absolute top-0 left-0 w-full h-full"
-                ></iframe>
-            </div>
-          </div>
         </div>
       </section>
 
