@@ -20,7 +20,12 @@ import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { AccessorySection } from '@/components/vehicles/AccessorySection';
-import { LeadGenPopup } from '@/components/promotional/LeadGenPopup';
+import dynamic from 'next/dynamic';
+
+const LeadGenPopup = dynamic(
+  () => import('@/components/promotional/LeadGenPopup').then(mod => mod.LeadGenPopup),
+  { ssr: false }
+);
 
 
 const heroSlides = [
