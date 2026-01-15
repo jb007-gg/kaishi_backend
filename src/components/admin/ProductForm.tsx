@@ -411,12 +411,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {galleryFields.map((field, index) => (
-                                <div key={field.id} className="relative aspect-square">
-                                    <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
-                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
-                                        <X className="h-4 w-4" />
-                                    </Button>
-                                </div>
+                                field.value && (
+                                    <div key={field.id} className="relative aspect-square">
+                                        <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />
+                                        <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
+                                            <X className="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                )
                             ))}
                         </div>
                     </CardContent>
@@ -433,12 +435,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <Input id="certificate-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleCertificateImagesUpload} />
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
                             {certificateFields.map((field, index) => (
-                                <div key={field.id} className="relative aspect-square">
-                                    <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
-                                    <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
-                                        <X className="h-4 w-4" />
-                                    </Button>
-                                </div>
+                                field.value && (
+                                    <div key={field.id} className="relative aspect-square">
+                                        <Image src={field.value} alt={`Certificate image ${index + 1}`} fill className="rounded-md object-cover" />
+                                        <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeCertificate(index)}>
+                                            <X className="h-4 w-4" />
+                                        </Button>
+                                    </div>
+                                )
                             ))}
                         </div>
                     </CardContent>
