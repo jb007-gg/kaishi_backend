@@ -206,7 +206,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     if (!file) return;
 
     const slug = productId || slugify(form.getValues('name'));
-    if (!slug) {
+    if (!slug && !productId) {
         toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
         return;
     }
@@ -224,7 +224,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     if (files.length === 0) return;
 
     const slug = productId || slugify(form.getValues('name'));
-    if (!slug) {
+    if (!slug && !productId) {
         toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
         return;
     }
@@ -243,15 +243,9 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const files = Array.from(e.target.files || []);
     if (files.length === 0) return;
 
-    const slug = productId || slugify(form.getValues('name'));
-     if (!slug) {
-        toast({ variant: 'destructive', title: 'Lỗi', description: 'Vui lòng nhập tên sản phẩm trước khi tải ảnh lên.' });
-        return;
-    }
-
     try {
         const urls = await Promise.all(
-            files.map(file => uploadFile(file, `products/${slug}/certificates`))
+            files.map(file => uploadFile(file, 'certificates'))
         );
         urls.forEach(url => appendCertificate(url));
     } catch (error) {
