@@ -8,14 +8,18 @@ import type { Scooter, DetailedSpecs, ScooterColor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
-import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
 import { ShieldCheck, Droplets, Gem, Settings2 } from 'lucide-react';
 import { scooters } from '@/lib/data';
 import { useFirestore, useDoc, useMemoFirebase } from '@/firebase';
 import { doc } from 'firebase/firestore';
+import dynamic from 'next/dynamic';
 
+const ConsultationForm = dynamic(
+  () => import('@/components/vehicles/ConsultationForm').then(mod => mod.ConsultationForm),
+  { ssr: false }
+);
 
 const FeatureItem = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string }) => (
   <div className={cn("flex items-start gap-4", className)}>
