@@ -1,6 +1,6 @@
 'use client';
 
-import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike, PauseCircle } from 'lucide-react';
+import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike, PauseCircle, Bolt } from 'lucide-react';
 import Image from 'next/image';
 
 const Section = ({ title, icon: Icon, children }: { title: string, icon: React.ElementType, children: React.ReactNode }) => (
@@ -38,6 +38,40 @@ const ChargingStepCard = ({ number, title, description }: { number: number, titl
         <p className="text-xs text-muted-foreground mt-2">{description}</p>
     </div>
 );
+
+const ChargerInfoCard = ({ title, models, imageUrl }: { title: string, models: string, imageUrl: string }) => (
+  <div className="text-center">
+    <div className="bg-gray-100 dark:bg-gray-800/50 rounded-lg overflow-hidden shadow-sm aspect-square relative">
+      <Image 
+        src={imageUrl}
+        alt={title}
+        fill
+        className="object-contain p-4"
+        data-ai-hint="scooter charger"
+      />
+    </div>
+    <h4 className="mt-4 font-bold text-gray-800 dark:text-gray-200">{title}</h4>
+    <p className="text-sm text-muted-foreground mt-1">{models}</p>
+  </div>
+);
+
+const chargerTypes = [
+  {
+    title: 'SẠC 60V - 20AH',
+    models: 'FushikaS1, GOGO S, DARUMA, KS450 S, GOGOLOKS 1',
+    imageUrl: 'https://picsum.photos/seed/charger-60v/400/400',
+  },
+  {
+    title: 'SẠC 48V - 12AH',
+    models: 'K1, B133',
+    imageUrl: 'https://picsum.photos/seed/charger-48v-12ah/400/400',
+  },
+  {
+    title: 'SẠC 48V - 20AH',
+    models: 'S2, K1, XMAN II',
+    imageUrl: 'https://picsum.photos/seed/charger-48v-20ah/400/400',
+  },
+];
 
 
 export default function UserManualsPage() {
@@ -126,12 +160,12 @@ export default function UserManualsPage() {
                     <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-200">Hướng Dẫn Sạc Điện An Toàn</h2>
                     <p className="mt-2 text-muted-foreground">Thực hiện đúng cách để bảo vệ ắc quy và phòng chống rủi ro.</p>
                 </div>
-                <div className="grid grid-cols-2 gap-0.5 rounded-xl overflow-hidden shadow-lg max-w-2xl mx-auto mb-10">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-0.5 rounded-xl overflow-hidden shadow-lg max-w-2xl mx-auto mb-10">
                     <div className="relative aspect-square">
-                        <Image src="https://picsum.photos/seed/charging-port/600/600" layout="fill" objectFit="cover" alt="Charging scooter" data-ai-hint="scooter charging" />
+                        <Image src="/images/hdsd/Picture6.jpg" layout="fill" objectFit="cover" alt="Charging scooter" data-ai-hint="scooter charging" />
                     </div>
                     <div className="relative aspect-square">
-                        <Image src="https://picsum.photos/seed/plugging-in/600/600" layout="fill" objectFit="cover" alt="Plugging in charger" data-ai-hint="charger plug" />
+                         <Image src="https://picsum.photos/seed/charging-port/600/600" layout="fill" objectFit="cover" alt="Charging port" data-ai-hint="charging port" />
                     </div>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
@@ -159,13 +193,17 @@ export default function UserManualsPage() {
             </div>
 
             <Section title="LƯU Ý KHI NẠP ĐIỆN" icon={BatteryCharging}>
-                <SubSection title="HƯỚNG DẪN CHỌN SẠC ĐÚNG THEO DÒNG XE">
-                    <ul className="list-disc pl-6 space-y-2">
-                        <li><strong>SẠC 60V - 20AH:</strong> FushikaS1, GOGO S, DARUMA, KS450 S, GOGOLOKS 1.</li>
-                        <li><strong>SẠC 48V – 12AH:</strong> K1, B133.</li>
-                        <li><strong>SẠC 48V – 20AH:</strong> S2, K1, XMAN II.</li>
-                    </ul>
-                </SubSection>
+                <div className="p-6 bg-gray-50 dark:bg-gray-900/50 rounded-lg">
+                    <h3 className="flex items-center gap-3 text-xl font-bold mb-6">
+                        <Bolt className="h-6 w-6 text-yellow-500" />
+                        Chọn Sạc Đúng Theo Dòng Xe
+                    </h3>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                        {chargerTypes.map((charger) => (
+                            <ChargerInfoCard key={charger.title} {...charger} />
+                        ))}
+                    </div>
+                </div>
 
                  <SubSection title="LƯU Ý QUAN TRỌNG">
                     <ul className="list-disc pl-6 space-y-2">
