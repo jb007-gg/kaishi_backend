@@ -43,8 +43,12 @@ export function BestSellerSection() {
     const sortedScooters = useMemo(() => {
         if (!allScooters) return [];
         return [...allScooters].sort((a, b) => {
-            const indexA = customOrder.indexOf(a.name);
-            const indexB = customOrder.indexOf(b.name);
+            // Trim whitespace from names for matching
+            const nameA = a.name.trim();
+            const nameB = b.name.trim();
+
+            const indexA = customOrder.indexOf(nameA);
+            const indexB = customOrder.indexOf(nameB);
 
             // If both items are in the custom order list, sort by that order
             if (indexA !== -1 && indexB !== -1) {
@@ -59,7 +63,7 @@ export function BestSellerSection() {
                 return 1;
             }
             // Otherwise, maintain original (alphabetical) order for items not in the list
-            return a.name.localeCompare(b.name);
+            return nameA.localeCompare(nameB);
         });
     }, [allScooters]);
 
