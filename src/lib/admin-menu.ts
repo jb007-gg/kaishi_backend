@@ -49,11 +49,6 @@ export const MENU_ITEMS: MenuItem[] = [
     ],
   },
   {
-    label: 'Khách hàng',
-    icon: Users,
-    path: '/admin/customers',
-  },
-  {
     label: 'Marketing',
     icon: Megaphone,
     path: '/admin/marketing',
