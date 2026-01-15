@@ -301,7 +301,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const file = e.target.files?.[0];
     if (!file) return;
     await handleFileUpload(file, 'gallery', (url) => {
-        appendGallery(url as any);
+        appendGallery(url);
     });
     if (galleryImageInputRef.current) galleryImageInputRef.current.value = '';
   };
@@ -314,7 +314,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
       return;
     }
     await handleFileUpload(file, 'certificates', (url) => {
-        appendCertificate(url as any);
+        appendCertificate(url);
     });
     if (certificateImageInputRef.current) certificateImageInputRef.current.value = '';
   };
