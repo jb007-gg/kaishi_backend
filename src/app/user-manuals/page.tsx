@@ -1,4 +1,3 @@
-
 'use client';
 
 import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike, PauseCircle } from 'lucide-react';
@@ -29,6 +28,17 @@ const OperationGuideItem = ({ icon: Icon, colorClass, text }: { icon: React.Elem
         <p className="text-muted-foreground">{text}</p>
     </li>
 );
+
+const ChargingStepCard = ({ number, title, description }: { number: number, title: string, description: string }) => (
+    <div className="bg-white dark:bg-gray-800/50 rounded-lg p-6 shadow-sm border border-gray-200 dark:border-gray-700/50 text-center">
+        <div className="mx-auto w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900/50 flex items-center justify-center text-primary font-bold text-lg mb-4">
+            {number}
+        </div>
+        <h4 className="font-bold text-gray-800 dark:text-gray-200">{title}</h4>
+        <p className="text-xs text-muted-foreground mt-2">{description}</p>
+    </div>
+);
+
 
 export default function UserManualsPage() {
   return (
@@ -111,17 +121,44 @@ export default function UserManualsPage() {
                 </ol>
             </Section>
 
-            <Section title="HƯỚNG DẪN CÁCH NẠP ĐIỆN" icon={BatteryCharging}>
-                 <div className="relative w-full max-w-sm h-64 mx-auto my-4 bg-muted rounded-lg flex items-center justify-center">
-                    <Image src="https://picsum.photos/seed/charging/400/250" layout="fill" objectFit="contain" alt="Charging port" className="p-4" data-ai-hint="scooter charging" />
-                 </div>
-                 <ol className="list-decimal pl-6 space-y-3">
-                    <li>Kiểm tra các bộ phận sạc. Sạc xe lúc còn 20% pin.</li>
-                    <li>Cắm đúng vị trí, đúng chiều sạc. Đúng điện áp.</li>
-                    <li>Sử dụng đúng loại sạc theo xe của nhà sản xuất.</li>
-                    <li>Cắm sạc vào xe trước, ổ điện sau.</li>
-                </ol>
+            <div className="my-16">
+                <div className="text-center mb-8">
+                    <h2 className="text-3xl font-bold text-gray-800 dark:text-gray-200">Hướng Dẫn Sạc Điện An Toàn</h2>
+                    <p className="mt-2 text-muted-foreground">Thực hiện đúng cách để bảo vệ ắc quy và phòng chống rủi ro.</p>
+                </div>
+                <div className="grid grid-cols-2 gap-0.5 rounded-xl overflow-hidden shadow-lg max-w-2xl mx-auto mb-10">
+                    <div className="relative aspect-square">
+                        <Image src="https://picsum.photos/seed/charging-port/600/600" layout="fill" objectFit="cover" alt="Charging scooter" data-ai-hint="scooter charging" />
+                    </div>
+                    <div className="relative aspect-square">
+                        <Image src="https://picsum.photos/seed/plugging-in/600/600" layout="fill" objectFit="cover" alt="Plugging in charger" data-ai-hint="charger plug" />
+                    </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-5xl mx-auto">
+                    <ChargingStepCard 
+                        number={1} 
+                        title="Kiểm tra bộ sạc" 
+                        description="Đảm bảo bộ sạc không bị hư hỏng, nứt vỡ. Bắt đầu sạc khi pin còn khoảng 20%." 
+                    />
+                    <ChargingStepCard 
+                        number={2} 
+                        title="Cắm sạc đúng cách" 
+                        description="Cắm đầu sạc vào xe trước, sau đó mới cắm phích cắm vào ổ điện." 
+                    />
+                    <ChargingStepCard 
+                        number={3} 
+                        title="Sử dụng đúng loại sạc" 
+                        description="Luôn dùng bộ sạc chính hãng đi kèm theo xe do nhà sản xuất cung cấp." 
+                    />
+                    <ChargingStepCard 
+                        number={4} 
+                        title="Nơi sạc an toàn" 
+                        description="Sạc ở nơi khô ráo, thoáng mát, tránh xa tầm tay trẻ em và các vật liệu dễ cháy." 
+                    />
+                </div>
+            </div>
 
+            <Section title="LƯU Ý KHI NẠP ĐIỆN" icon={BatteryCharging}>
                 <SubSection title="HƯỚNG DẪN CHỌN SẠC ĐÚNG THEO DÒNG XE">
                     <ul className="list-disc pl-6 space-y-2">
                         <li><strong>SẠC 60V - 20AH:</strong> FushikaS1, GOGO S, DARUMA, KS450 S, GOGOLOKS 1.</li>
@@ -130,7 +167,7 @@ export default function UserManualsPage() {
                     </ul>
                 </SubSection>
 
-                 <SubSection title="NHỮNG LƯU Ý KHI NẠP ĐIỆN">
+                 <SubSection title="LƯU Ý QUAN TRỌNG">
                     <ul className="list-disc pl-6 space-y-2">
                         <li>Trong khi nạp điện, cần đặt các bộ phận nạp điện ở nơi an toàn, tránh xa tầm tay trẻ em.</li>
                         <li>Chỉ sử dụng bộ phận nạp điện đi kèm có cùng công suất với loại xe mà bạn đang sử dụng, tương thích với dung lượng của ắc quy trên xe bạn đang dùng.</li>
