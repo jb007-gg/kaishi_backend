@@ -293,17 +293,17 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
 
   useEffect(() => {
     if (scooter) {
-      const initialColor = scooter.colors?.[0];
-      if (initialColor && !selectedColor) {
-        setSelectedColor(initialColor);
-      }
-      
-      const imageToShow = initialColor?.imageUrl || scooter.coverImage || scooter.galleryImages?.[0];
-      if (imageToShow && !selectedImage) {
-          setSelectedImage(imageToShow);
+      if (!selectedColor) {
+        const initialColor = scooter.colors?.[0];
+        if (initialColor) {
+          setSelectedColor(initialColor);
+          setSelectedImage(initialColor.imageUrl || scooter.coverImage || null);
+        } else {
+           setSelectedImage(scooter.coverImage || null);
+        }
       }
     }
-  }, [scooter, selectedColor, selectedImage]);
+  }, [scooter, selectedColor]);
 
 
   const handleColorSelect = (color: ScooterColor) => {
@@ -312,6 +312,8 @@ export function ScooterDetailView({ productSlug }: { productSlug: string }) {
         setSelectedImage(color.imageUrl);
     } else if (scooter?.coverImage) {
         setSelectedImage(scooter.coverImage);
+    } else {
+        setSelectedImage(null);
     }
   };
 

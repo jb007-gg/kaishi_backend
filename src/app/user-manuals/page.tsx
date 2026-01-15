@@ -120,33 +120,33 @@ export default function UserManualsPage() {
                     <p className="mt-2 text-muted-foreground">Các bước để khởi động xe an toàn và đúng cách.</p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    <StartupStepCard icon={KeyRound} title="Khoá nguồn" imageUrl="/images/hdsd/khoa-nguon.jpg">
+                    <StartupStepCard icon={KeyRound} title="Khoá nguồn" imageUrl="/images/hdsd/Picture1.jpg">
                         <ul>
                             <li><strong>Khóa nguồn:</strong> Tắt/mở nguồn điện, xoay sang phải để bật, ngược lại để tắt.</li>
                         </ul>
                     </StartupStepCard>
-                    <StartupStepCard icon={KeyRound} title="Khoá cốp và Khoá cổ" imageUrl="/images/hdsd/khoa-co.jpg">
+                    <StartupStepCard icon={KeyRound} title="Khoá cốp và Khoá cổ" imageUrl="/images/hdsd/Picture10.jpg">
                          <ul>
                             <li><strong>Khóa điện mở cốp:</strong> Xoay sang trái để mở cốp.</li>
                             <li><strong>Khóa cổ:</strong> Ấn và xoay ngược chiều kim đồng hồ.</li>
                         </ul>
                     </StartupStepCard>
-                    <StartupStepCard icon={KeyRound} title="Khóa yên" imageUrl="/images/hdsd/khoa-yen.jpg">
+                    <StartupStepCard icon={KeyRound} title="Khóa yên" imageUrl="/images/hdsd/Picture2.jpg">
                         <ul>
                             <li>Có chức năng đóng/mở yên xe.</li>
                         </ul>
                     </StartupStepCard>
-                    <StartupStepCard icon={Expand} title="Bộ khóa điều khiển điện tử" imageUrl="/images/hdsd/khoa-dien-tu.jpg">
+                    <StartupStepCard icon={Expand} title="Bộ khóa điều khiển điện tử" imageUrl="/images/hdsd/Picture3.jpg">
                         <ul>
                             <li>Sử dụng để điều khiển xe từ xa.</li>
                         </ul>
                     </StartupStepCard>
-                    <StartupStepCard icon={Nfc} title="Khởi động bằng thẻ từ NFC" imageUrl="/images/hdsd/the-tu-nfc.jpg">
+                    <StartupStepCard icon={Nfc} title="Khởi động bằng thẻ từ NFC" imageUrl="/images/hdsd/Picture4.jpg">
                         <ul>
                             <li>Chạm thẻ từ vào điểm nhận tín hiệu để bật/tắt nguồn xe. Lật lại thẻ để tắt.</li>
                         </ul>
                     </StartupStepCard>
-                    <StartupStepCard icon={Users} title="Tư thế & Thao tác" imageUrl="/images/hdsd/tu-the.jpg">
+                    <StartupStepCard icon={Users} title="Tư thế & Thao tác" imageUrl="/images/hdsd/Picture5.jpg">
                         <ul>
                             <li>Ngồi thoải mái, 2 chân chạm đất. Mở nguồn điện, khi đồng hồ sáng, từ từ vặn tay ga để di chuyển.</li>
                         </ul>
