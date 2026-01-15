@@ -185,7 +185,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     name: "colors"
   });
   
-  const { fields: galleryFields, remove: removeGallery } = useFieldArray({
+  const { fields: galleryFields, append: appendGallery, remove: removeGallery } = useFieldArray({
     control: form.control,
     name: "galleryImages"
   });
@@ -301,8 +301,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     const file = e.target.files?.[0];
     if (!file) return;
     await handleFileUpload(file, 'gallery', (url) => {
-        const currentImages = form.getValues('galleryImages') || [];
-        form.setValue('galleryImages', [...currentImages, url], { shouldDirty: true });
+        appendGallery(url);
     });
     if (galleryImageInputRef.current) galleryImageInputRef.current.value = '';
   };
@@ -395,8 +394,6 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         setIsSaving(false);
     }
   }
-
-  const watchedGalleryImages = form.watch('galleryImages');
 
   return (
     <Form {...form}>
@@ -580,17 +577,14 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                             <Upload className="mr-2 h-4 w-4" /> Tải ảnh
                         </Button>
                         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-4">
-                            {galleryFields.map((field, index) => {
-                                const imageUrl = watchedGalleryImages?.[index];
-                                return (
+                            {galleryFields.map((field, index) => (
                                     <div key={field.id} className="relative aspect-square">
-                                        {imageUrl && <Image src={imageUrl} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
+                                        {field.value && <Image src={field.value} alt={`Gallery image ${index + 1}`} fill className="rounded-md object-cover" />}
                                         <Button type="button" variant="destructive" size="icon" className="absolute -top-2 -right-2 h-7 w-7 rounded-full z-10" onClick={() => removeGallery(index)}>
                                             <X className="h-4 w-4" />
                                         </Button>
                                     </div>
-                                );
-                            })}
+                                ))}
                         </div>
                     </CardContent>
                 </Card>
