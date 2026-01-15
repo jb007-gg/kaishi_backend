@@ -1,3 +1,4 @@
+
 'use client';
 
 import Image from 'next/image';
@@ -20,7 +21,7 @@ export function NewsletterSignup() {
     <section className="relative py-20 text-white" data-ai-hint="newsletter signup">
       {/* Background Image */}
       <Image
-        src="/images/newsletter-bg.jpg"
+        src="/images/home/bn.png"
         alt="Close up of an electric scooter"
         fill
         className="object-cover z-[-2]"
