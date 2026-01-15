@@ -19,7 +19,7 @@ const customOrder = [
   'DARUMA',
   'GOGO S',
   'FUSHIKAS1',
-  'GOGOLOKS',
+  'GOGOLOKS  1',
   'KS450 S',
   'Star',
   'S2',

@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -21,6 +22,9 @@ import { Checkbox } from '@/components/ui/checkbox';
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
 } from '@/components/ui/dialog';
 import {
   Form,
@@ -80,6 +84,12 @@ export function PromotionalPopup({ isOpen, onOpenChange, scooters }: Promotional
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
         <DialogContent className="max-w-4xl p-0 border-0">
+           <DialogHeader className="sr-only">
+            <DialogTitle>Nhận ưu đãi Kaishi</DialogTitle>
+            <DialogDescription>
+              Để lại thông tin để nhận báo giá và khuyến mãi mới nhất từ Kaishi Việt Nhật.
+            </DialogDescription>
+          </DialogHeader>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2">
                 {/* Left Side: Form */}
