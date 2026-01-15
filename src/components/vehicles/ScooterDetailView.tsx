@@ -238,7 +238,7 @@ interface ColorSelectorProps {
 const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, onColorSelect }) => {
   return (
     <div className="flex flex-col items-center lg:items-start gap-3">
-      <h3 className="text-sm font-semibold text-muted-foreground">{selectedColor.name}</h3>
+      <h3 className="text-sm font-semibold text-muted-foreground">Chọn màu:</h3>
       <div className="flex justify-center lg:justify-start items-center gap-2">
         {colors.map((color) => (
           <div key={color.name} className="relative p-0.5">
@@ -262,6 +262,7 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
           </div>
         ))}
       </div>
+      <p className="text-sm font-medium mt-2">{selectedColor.name}</p>
     </div>
   );
 };
@@ -280,34 +281,21 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         setSelectedColor(initialColor);
       }
       
-      const firstGalleryImage = scooter.galleryImages?.[0];
-      if (firstGalleryImage && !selectedImage) {
-        setSelectedImage(firstGalleryImage);
+      // Prioritize color-specific image, fallback to cover image, then first gallery image.
+      const imageToShow = initialColor?.imageUrl || scooter.coverImage || scooter.galleryImages?.[0];
+      if (imageToShow && !selectedImage) {
+          setSelectedImage(imageToShow);
       }
     }
   }, [scooter, selectedColor, selectedImage]);
-
-  const gallery = useMemo(() => {
-    if (!scooter) return [];
-    const imageSet = new Set<string>();
-    // Add cover image first if it exists
-    if (scooter.coverImage) {
-        imageSet.add(scooter.coverImage);
-    }
-    (scooter.galleryImages || []).forEach(img => imageSet.add(img));
-    (scooter.colors || []).forEach(color => {
-      if (color.imageUrl) imageSet.add(color.imageUrl)
-    });
-    return Array.from(imageSet);
-  }, [scooter]);
 
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
     if(color.imageUrl) {
         setSelectedImage(color.imageUrl);
-    } else if (gallery.length > 0) {
-        setSelectedImage(gallery[0]);
+    } else if (scooter?.coverImage) {
+        setSelectedImage(scooter.coverImage);
     }
   };
 
@@ -321,74 +309,95 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     <div className="bg-gray-50 dark:bg-black">
       <div className="container mx-auto px-4 py-16 relative">
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="relative flex flex-col items-center justify-center"
-        >
-            <h1 className="absolute -top-4 md:top-0 text-[20vw] md:text-[15vw] lg:text-[18vw] font-black text-gray-800/5 dark:text-gray-200/5 uppercase leading-none select-none tracking-wider z-0">
-                {name}
-            </h1>
+            className="text-center mb-12"
+          >
+              <h2 className="text-2xl font-bold tracking-[0.5em] text-gray-500">KAISHI</h2>
+              <h1 className="text-8xl font-bold text-gray-700 dark:text-gray-400 mt-2">{name}</h1>
+          </motion.div>
             
-             <div className="relative z-10 grid grid-cols-1 items-center w-full mt-10">
-                {/* CENTER IMAGE */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.8 }}
-                    className="col-span-12 lg:col-span-8 lg:col-start-3 flex flex-col items-center"
-                >
-                    <AnimatePresence mode="wait">
-                        <motion.div
-                            key={selectedImage}
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            exit={{ opacity: 0, scale: 0.9 }}
-                            transition={{ duration: 0.3 }}
-                            className="relative w-full max-w-4xl aspect-square"
-                        >
-                            {selectedImage ? (
-                                <Image
-                                    src={selectedImage}
-                                    alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
-                                    fill
-                                    priority
-                                    className="object-contain w-full h-auto z-10"
-                                />
-                            ) : (
-                                <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg z-10">
-                                    <p className="text-muted-foreground">No image</p>
-                                </div>
-                            )}
-                        </motion.div>
-                    </AnimatePresence>
-                    <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl mt-4 z-0" />
-                </motion.div>
+          <div className="relative z-10 grid grid-cols-12 items-center w-full">
+            {/* LEFT SPECS */}
+            <motion.div 
+                initial={{ opacity: 0, x: -50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="col-span-12 md:col-span-2 text-left space-y-8"
+            >
+                {highlights?.maxSpeed && (
+                    <div>
+                        <p className="text-3xl font-light">{highlights.maxSpeed}</p>
+                        <p className="text-sm text-muted-foreground">Tốc độ tối đa</p>
+                    </div>
+                )}
+                {highlights?.range && (
+                     <div>
+                        <p className="text-3xl font-light">{highlights.range}</p>
+                        <p className="text-sm text-muted-foreground">Quãng đường</p>
+                    </div>
+                )}
+                {highlights?.trunkCapacity && (
+                     <div>
+                        <p className="text-3xl font-light">{highlights.trunkCapacity}</p>
+                        <p className="text-sm text-muted-foreground">Độ rộng cốp</p>
+                    </div>
+                )}
+            </motion.div>
 
-                <div className="col-span-12 flex flex-col md:flex-row justify-center items-center gap-8 lg:gap-16 mt-8">
-                     {colors && colors.length > 0 && selectedColor && (
-                      <ColorSelector 
-                        colors={colors}
-                        selectedColor={selectedColor}
-                        onColorSelect={handleColorSelect}
-                      />
-                    )}
-                    <Button size="lg" className="px-8 py-6 text-base" asChild>
-                        <Link href={`/booking?model=${scooter.slug}`}>ĐẶT CỌC NGAY</Link>
-                    </Button>
-                </div>
-                 {/* Gallery Thumbnails */}
-                    {gallery.length > 1 && (
-                      <div className="flex gap-4 mt-12 flex-wrap justify-center">
-                          {gallery.map(imgUrl => (
-                              <button key={imgUrl} onClick={() => setSelectedImage(imgUrl)} className={cn("w-20 h-20 rounded-md overflow-hidden border-2 transition-all p-1 bg-white shadow", selectedImage === imgUrl ? "border-primary" : "border-transparent hover:border-gray-300")}>
-                                  <Image src={imgUrl} alt="gallery thumbnail" width={64} height={64} className="object-contain w-full h-full" />
-                              </button>
-                          ))}
-                      </div>
-                    )}
-            </div>
-        </motion.div>
+            {/* CENTER IMAGE */}
+            <motion.div
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.8 }}
+                className="col-span-12 md:col-span-8 my-8 md:my-0"
+            >
+                <AnimatePresence mode="wait">
+                    <motion.div
+                        key={selectedImage}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.9 }}
+                        transition={{ duration: 0.3 }}
+                        className="relative w-full max-w-4xl mx-auto aspect-[4/3]"
+                    >
+                        {selectedImage ? (
+                            <Image
+                                src={selectedImage}
+                                alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
+                                fill
+                                priority
+                                className="object-contain"
+                            />
+                        ) : (
+                            <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg">
+                                <p className="text-muted-foreground">No image</p>
+                            </div>
+                        )}
+                    </motion.div>
+                </AnimatePresence>
+            </motion.div>
+
+            {/* RIGHT CONTROLS */}
+            <motion.div 
+                initial={{ opacity: 0, x: 50 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 }}
+                className="col-span-12 md:col-span-2 flex flex-col items-center md:items-end gap-6"
+            >
+                {colors && colors.length > 0 && selectedColor && (
+                  <ColorSelector 
+                    colors={colors}
+                    selectedColor={selectedColor}
+                    onColorSelect={handleColorSelect}
+                  />
+                )}
+                <Button size="lg" className="px-6 py-6 text-base w-full max-w-[200px]" asChild>
+                    <Link href="/test-drive">ĐĂNG KÍ TƯ VẤN</Link>
+                </Button>
+            </motion.div>
+        </div>
       </div>
         
         <ProductFeaturesSection />
@@ -402,3 +411,4 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     </div>
   );
 }
+
