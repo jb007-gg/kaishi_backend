@@ -86,7 +86,7 @@ export default function AboutPage() {
               <iframe 
                   width="100%" 
                   height="100%" 
-                  src="https://www.youtube.com/embed/logYLcsfWs0" 
+                  src="https://www.youtube.com/embed/logYLcsfWs0?autoplay=1&mute=1&controls=0&title=0&rel=0" 
                   title="YouTube video player" 
                   frameBorder="0" 
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
