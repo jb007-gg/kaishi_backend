@@ -7,6 +7,7 @@ import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
 import type { Scooter } from '@/lib/types';
 import { Skeleton } from '@/components/ui/skeleton';
+import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 
 const customOrder = [
   'DARUMA',
@@ -95,17 +96,20 @@ export default function EScootersPage() {
 
 
   return (
-    <div className="bg-gray-100 dark:bg-gray-900">
-      <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold">
-            Xe máy điện Kaishi
-          </h1>
-          <div className="mt-4 w-20 h-1 bg-primary mx-auto"></div>
+    <>
+        <div className="bg-gray-100 dark:bg-gray-900">
+        <div className="container mx-auto px-4 py-16">
+            <div className="text-center mb-12">
+            <h1 className="text-4xl md:text-5xl font-bold">
+                Xe máy điện Kaishi
+            </h1>
+            <div className="mt-4 w-20 h-1 bg-primary mx-auto"></div>
+            </div>
+            
+            {renderProductGrid()}
         </div>
-        
-        {renderProductGrid()}
-      </div>
-    </div>
+        </div>
+        <ConsultationForm scooters={sortedScooters} />
+    </>
   );
 }
