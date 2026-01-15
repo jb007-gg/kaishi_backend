@@ -1,3 +1,4 @@
+
 'use client';
 
 import { ScooterProductCard } from './ScooterProductCard';
@@ -13,7 +14,7 @@ export function BestSellerSection() {
                 {/* Section Header */}
                 <div className="text-center mb-8">
                     <h2 className="text-2xl font-bold text-gray-800 dark:text-gray-200 mt-2">
-                        Xe máy điện học sinh
+                        Xe máy điện Kaishi
                     </h2>
                 </div>
 
@@ -27,3 +28,4 @@ export function BestSellerSection() {
         </section>
     );
 }
+
