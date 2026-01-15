@@ -1,5 +1,4 @@
 
-
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
@@ -59,7 +58,7 @@ import {
   X,
 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
-import type { Scooter, ScooterColor } from '@/lib/types';
+import type { Scooter, ScooterColor, ProductFeature } from '@/lib/types';
 
 
 const colorSchema = z.object({
@@ -268,7 +267,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
             files.map(file => uploadFile(file, `products/${slug}/gallery`))
         );
         urls.forEach(url => appendGallery(url));
-    } catch (error) => {
+    } catch (error) {
         toast({ variant: 'destructive', title: 'Tải lên thất bại', description: 'Một hoặc nhiều ảnh đã không tải lên được.' });
     }
   };
@@ -678,3 +677,5 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
+
+    
