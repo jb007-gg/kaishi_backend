@@ -1,123 +1,163 @@
+
 'use client';
 
-import { useMemo } from 'react';
-import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
-import type { Scooter } from '@/lib/types';
-import { Button } from '@/components/ui/button';
+import { FileText, KeyRound, RadioTower, Nfc, PlayCircle, Power, PowerOff, ParkingSquare, Car, BatteryCharging, CheckSquare, AlertTriangle, Bike } from 'lucide-react';
 import Image from 'next/image';
-import { Download, Book, ImageIcon } from 'lucide-react';
-import { Skeleton } from '@/components/ui/skeleton';
+
+const Section = ({ title, icon: Icon, children }: { title: string, icon: React.ElementType, children: React.ReactNode }) => (
+    <div className="mb-12">
+        <h2 className="flex items-center gap-3 text-2xl font-bold mb-6 border-b pb-3">
+            <Icon className="h-7 w-7 text-primary" />
+            {title}
+        </h2>
+        <div className="prose prose-lg dark:prose-invert max-w-none">
+            {children}
+        </div>
+    </div>
+);
+
+const SubSection = ({ title, children }: { title: string, children: React.ReactNode }) => (
+    <div className="mt-8">
+        <h3 className="text-xl font-semibold mb-4">{title}</h3>
+        {children}
+    </div>
+);
 
 export default function UserManualsPage() {
-  const firestore = useFirestore();
-  const productsCollectionRef = useMemoFirebase(
-    () => collection(firestore, 'products'),
-    [firestore]
-  );
-  const productsQuery = useMemoFirebase(
-    () =>
-      productsCollectionRef &&
-      query(productsCollectionRef, orderBy('name', 'asc')),
-    [productsCollectionRef]
-  );
-
-  const { data: scooters, isLoading } = useCollection<Scooter>(productsQuery);
-
-  const customOrder = [
-    'DARUMA',
-    'GOGO S',
-    'FUSHIKAS1',
-    'GOGOLOKS  1',
-    'KS450 S',
-    'Star',
-    'S2',
-    'XMAN II',
-    'K1',
-    'B133',
-  ];
-
-  const sortedScooters = useMemo(() => {
-    if (!scooters) return [];
-    return [...scooters].sort((a, b) => {
-        const nameA = a.name.trim();
-        const nameB = b.name.trim();
-
-        const indexA = customOrder.indexOf(nameA);
-        const indexB = customOrder.indexOf(nameB);
-
-        if (indexA !== -1 && indexB !== -1) {
-            return indexA - indexB;
-        }
-        if (indexA !== -1) {
-            return -1;
-        }
-        if (indexB !== -1) {
-            return 1;
-        }
-        return nameA.localeCompare(nameB);
-    });
-  }, [scooters]);
-
   return (
     <div className="bg-background">
       <div className="container mx-auto px-4 py-16">
-        <div className="text-center mb-12">
-            <Book className="h-16 w-16 text-primary mx-auto mb-4" />
+        <div className="text-center mb-16">
+          <FileText className="h-16 w-16 text-primary mx-auto mb-4" />
           <h1 className="text-4xl md:text-5xl font-bold">
             Hướng dẫn sử dụng
           </h1>
-          <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Tìm và tải xuống hướng dẫn sử dụng chi tiết cho từng dòng xe máy
-            điện Kaishi.
+          <p className="mt-4 text-lg text-muted-foreground max-w-3xl mx-auto">
+            Tìm hiểu cách vận hành và bảo quản xe máy điện Kaishi để đảm bảo an toàn và hiệu suất tối ưu.
           </p>
         </div>
 
-        <div className="max-w-5xl mx-auto">
-          {isLoading && Array.from({ length: 4 }).map((_, i) => (
-             <div key={i} className="flex items-center gap-6 p-4 border-b">
-                <Skeleton className="h-20 w-20 rounded-md" />
-                <div className="flex-grow">
-                    <Skeleton className="h-6 w-1/2" />
-                </div>
-                <Skeleton className="h-10 w-32" />
-            </div>
-          ))}
+        <div className="max-w-4xl mx-auto">
+            <Section title="KHỞI ĐỘNG XE" icon={PlayCircle}>
+                <SubSection title="1. Trên xe trang bị 4 ổ khoá:">
+                    <ul>
+                        <li>
+                            <strong>Khóa nguồn:</strong> có 2 chức năng bao gồm:
+                            <ul className="list-disc pl-6">
+                                <li>Tắt/mở nguồn điện: xoay chìa khóa sang bên phải để bật nguồn. Xoay chìa khóa ngược lại để tắt.</li>
+                                <li>Khóa điện mở cốp: Xoay sang trái để mở cốp.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Khóa cổ:</strong> ấn và xoay ngược chiều kim đồng hồ.</li>
+                        <li><strong>Khóa yên:</strong> Có chức năng đóng mở yên xe.</li>
+                    </ul>
+                </SubSection>
 
-          {!isLoading && sortedScooters?.map((scooter) => (
-            <div
-              key={scooter.id}
-              className="flex flex-col sm:flex-row items-center gap-6 p-4 border-b last:border-b-0"
-            >
-                <div className="relative w-24 h-24 flex-shrink-0 bg-muted rounded-lg flex items-center justify-center">
-                    {scooter.coverImage ? (
-                         <Image
-                            src={scooter.coverImage}
-                            alt={scooter.name}
-                            fill
-                            className="object-contain"
-                            sizes="96px"
-                        />
-                    ): (
-                        <ImageIcon className="h-10 w-10 text-gray-400" />
-                    )}
-                </div>
-              <div className="flex-grow text-center sm:text-left">
-                <h2 className="text-xl font-semibold">{scooter.name}</h2>
-              </div>
-              <Button asChild className="w-full sm:w-auto">
-                <a href="#" download>
-                  <Download className="mr-2 h-4 w-4" />
-                  Tải về (PDF)
-                </a>
-              </Button>
-            </div>
-          ))}
-          {!isLoading && (!scooters || scooters.length === 0) && (
-            <div className="text-center py-16 text-muted-foreground">
-                <p>Chưa có tài liệu hướng dẫn nào.</p>
-            </div>
-          )}
+                <SubSection title="2. Bộ khóa điều khiển điện tử.">
+                    <div className="relative w-full max-w-sm h-64 mx-auto my-4 bg-muted rounded-lg flex items-center justify-center">
+                       <Image src="https://picsum.photos/seed/remote/400/250" layout="fill" objectFit="contain" alt="Remote control" className="p-4" data-ai-hint="scooter remote" />
+                    </div>
+                </SubSection>
+                
+                <SubSection title="3. Sử dụng thẻ từ NFC để khởi động xe.">
+                    <p>Mở khóa 1 chạm. Lật lại thẻ từ NFC để tắt.</p>
+                </SubSection>
+
+                <ul className="mt-6 space-y-2">
+                    <li>Điều chỉnh tư thế ngồi thoải mái nhất, 2 chân chạm đất. Tay trái nắm lấy tay lái bên trái. Tay phải cắm chìa khóa vào ổ công tắc nguồn điện, xoay sang phải theo chiều kim đồng hồ để mở nguồn. Khi đồng hồ điện tử sáng đèn, nghĩa là nguồn đã thông.</li>
+                    <li>Chân trái chạm đất, chân phải để lên bàn đạp, tay phải đồng thời điều chỉnh vặn tay ga từ từ vào trong (ngược kim đồng hồ).</li>
+                </ul>
+            </Section>
+
+            <Section title="CHẠY XE" icon={Car}>
+                <ol className="list-decimal pl-6 space-y-3">
+                    <li>Khi xe vừa khởi động bạn nên tăng tốc của xe chầm chậm, không nên tức thời vặn hết ga để tránh làm hư hỏng nguyên kiện điện và lãng phí điện cũng như đảm bảo sự an toàn.</li>
+                    <li>Trong quá trình sử dụng xe nên cố gắng ít thắng(phanh) xe và ít khởi động xe để tiết kiệm điện.</li>
+                    <li>Không nên chạy xe quá tải trọng cho phép của nhà sản xuất.</li>
+                    <li>Sử dụng đèn, còi báo hiệu để đảm bảo an toàn khi tham gia giao thông.</li>
+                </ol>
+            </Section>
+
+            <Section title="DỪNG XE" icon={ParkingSquare}>
+                 <ol className="list-decimal pl-6 space-y-3">
+                    <li>Khi dừng xe hoặc khi xuống xe để dắt xe thì bạn nên tắt công tắc điện để tránh vô ý vặn tay ga khiến xe đột nhiên khởi động gây nguy hiểm.</li>
+                    <li>Nên khóa cổ xe để đảm bảo an toàn cho xe của bạn.</li>
+                </ol>
+            </Section>
+
+             <Section title="GIỮ GÌN XE HÀNG NGÀY" icon={CheckSquare}>
+                <ol className="list-decimal pl-6 space-y-3">
+                    <li>Kiểm tra các bộ phận chuyển động của xe có bị kẹt không.</li>
+                    <li>Trong quá trình sử dụng xe nên cố gắng ít thắng (phanh) xe và ít khởi động xe để tiết kiệm điện.</li>
+                    <li>Không nên chạy xe quá tải trọng cho phép của nhà sản xuất.</li>
+                </ol>
+            </Section>
+
+            <Section title="HƯỚNG DẪN CÁCH NẠP ĐIỆN" icon={BatteryCharging}>
+                 <div className="relative w-full max-w-sm h-64 mx-auto my-4 bg-muted rounded-lg flex items-center justify-center">
+                    <Image src="https://picsum.photos/seed/charging/400/250" layout="fill" objectFit="contain" alt="Charging port" className="p-4" data-ai-hint="scooter charging" />
+                 </div>
+                 <ol className="list-decimal pl-6 space-y-3">
+                    <li>Kiểm tra các bộ phận sạc. Sạc xe lúc còn 20% pin.</li>
+                    <li>Cắm đúng vị trí, đúng chiều sạc. Đúng điện áp.</li>
+                    <li>Sử dụng đúng loại sạc theo xe của nhà sản xuất.</li>
+                    <li>Cắm sạc vào xe trước, ổ điện sau.</li>
+                </ol>
+
+                <SubSection title="HƯỚNG DẪN CHỌN SẠC ĐÚNG THEO DÒNG XE">
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li><strong>SẠC 60V - 20AH:</strong> FushikaS1, GOGO S, DARUMA, KS450 S, GOGOLOKS 1.</li>
+                        <li><strong>SẠC 48V – 12AH:</strong> K1, B133.</li>
+                        <li><strong>SẠC 48V – 20AH:</strong> S2, K1, XMAN II.</li>
+                    </ul>
+                </SubSection>
+
+                 <SubSection title="NHỮNG LƯU Ý KHI NẠP ĐIỆN">
+                    <ul className="list-disc pl-6 space-y-2">
+                        <li>Trong khi nạp điện, cần đặt các bộ phận nạp điện ở nơi an toàn, tránh xa tầm tay trẻ em.</li>
+                        <li>Chỉ sử dụng bộ phận nạp điện đi kèm có cùng công suất với loại xe mà bạn đang sử dụng, tương thích với dung lượng của ắc quy trên xe bạn đang dùng.</li>
+                        <li>Trong quá trình sử dụng và di chuyển bạn cần để tựa bộ phận nạp điện vào 1 điểm tựa vững chắc, thăng bằng để tránh rơi vỡ hay va chạm móp méo dẫn đến hư hỏng.</li>
+                        <li>Tuyệt đối tránh không cho nước hay bất kỳ dung dịch nào thấm vào trong bộ phận nạp điện. Trong khi nạp điện, tuyệt đối không được bao bọc bộ phận nạp điện bằng bất cứ vật gì.</li>
+                        <li>Cần để bộ phận nạp điện ở nới khô ráo, thoáng mát.</li>
+                        <li>Trong khi nạp điện, nếu phát hiện bộ phận nạp điện có nhiệt độ quá cao hay có mùi lạ thì dừng ngay việc nạp điện & gửi bộ phận nạp điện đến đại lý bảo hành.</li>
+                    </ul>
+                </SubSection>
+            </Section>
+
+            <Section title="CÁCH ĐIỀU KHIỂN XE ĐẠP ĐIỆN" icon={Bike}>
+                 <ul className="list-disc pl-6 space-y-2">
+                    <li><strong>Bánh xe:</strong> Đã được bơm hơi đủ chưa?</li>
+                    <li><strong>Ốc vít:</strong> Đã được siết chặt chưa, có an toàn trên quãng đường bạn di chuyển không?</li>
+                    <li><strong>Lượng điện:</strong> Đã nạp đủ cho quãng đường di chuyển của bạn.</li>
+                    <li><strong>Hệ thống phanh (thắng):</strong> Đã được điều chỉnh thích hợp hay chưa, có an toàn trên quãng đường bạn di chuyển không?</li>
+                    <li><strong>Yên & tay lái:</strong> Đã phù hợp với vóc dáng của bạn chưa, hãy điều chỉnh mức độ cao thấp sao cho phù hợp để tránh căng thẳng khi di chuyển trên quãng đường dài.</li>
+                    <li>Khi kiểm tra nếu phát hiện có điều gì bất thường thì liên hệ ngay với nhà cung cấp hoặc nơi bán xe.</li>
+                </ul>
+            </Section>
+
+             <Section title="KIỂM TRA VÀ BẢO TRÌ XE" icon={CheckSquare}>
+                 <ul className="list-disc pl-6 space-y-2">
+                    <li>Lau chùi và bảo trì xe thường xuyên.</li>
+                    <li><strong>Dây thắng, phanh xe:</strong> Mỗi tháng tra dầu 1 lần.</li>
+                    <li><strong>Trục trước, trục giữa:</strong> Định kỳ 6 tháng thay mỡ bôi trơn 1 lần.</li>
+                    <li><strong>Dây xích:</strong> Định kỳ 1 tháng bôi dầu 1 lần.</li>
+                </ul>
+            </Section>
+
+             <Section title="CHÚ Ý AN TOÀN KHI SỬ DỤNG XE ĐẠP ĐIỆN" icon={AlertTriangle}>
+                 <ol className="list-decimal pl-6 space-y-3">
+                    <li>Không tự ý tháo động cơ xe.</li>
+                    <li>Không ngâm các linh kiện gắn với động cơ và ắc quy vào nước.</li>
+                    <li>Không chạy xe khi vỏ (bao) cách điện bị rách.</li>
+                    <li>Khi dừng xe hoặc không sử dụng xe thì nên khóa điện.</li>
+                    <li>Không tự ý tháo hay sửa chữa ắc quy.</li>
+                    <li>Không thọc tay và ổ cắm điện.</li>
+                    <li>Sạc điện ở những nơi tránh xa tầm tay trẻ em.</li>
+                    <li>Sử dụng ổ cắm điện chuyên dụng với nguồn điện 180 - 240V.</li>
+                    <li>Không để nước rơi vào ắc quy.</li>
+                    <li>Không sạc ở những nơi có độ ẩm cao.</li>
+                </ol>
+            </Section>
         </div>
       </div>
     </div>
