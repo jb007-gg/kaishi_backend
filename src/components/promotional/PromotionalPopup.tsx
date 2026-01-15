@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect } from 'react';
@@ -81,7 +80,8 @@ export function PromotionalPopup({ isOpen, onOpenChange, scooters }: Promotional
   return (
     <Dialog open={isOpen} onOpenChange={onOpenChange}>
         <DialogContent className="max-w-4xl p-0 border-0">
-            <div className="grid grid-cols-1 md:grid-cols-2">
+          <Form {...form}>
+            <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2">
                 {/* Left Side: Form */}
                 <div className="p-8 md:p-10">
                      <div className="mb-6">
@@ -92,8 +92,7 @@ export function PromotionalPopup({ isOpen, onOpenChange, scooters }: Promotional
                           Để lại thông tin để nhận báo giá và khuyến mãi mới nhất.
                         </p>
                     </div>
-                     <Form {...form}>
-                        <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+                     <div className="space-y-4">
                            <FormField control={form.control} name="name" render={({ field }) => (
                               <FormItem>
                                 <FormLabel>Họ và tên *</FormLabel>
@@ -147,8 +146,7 @@ export function PromotionalPopup({ isOpen, onOpenChange, scooters }: Promotional
                                 </div>
                                 </FormItem>
                             )}/>
-                        </form>
-                    </Form>
+                        </div>
                 </div>
 
                 {/* Right Side: Image & CTA */}
@@ -181,11 +179,12 @@ export function PromotionalPopup({ isOpen, onOpenChange, scooters }: Promotional
                             )}/>
                         </div>
                     </div>
-                     <Button onClick={form.handleSubmit(onSubmit)} size="lg" className="w-full mt-6">
+                     <Button type="submit" size="lg" className="w-full mt-6">
                         GỬI YÊU CẦU NGAY
                     </Button>
                 </div>
-            </div>
+            </form>
+          </Form>
         </DialogContent>
     </Dialog>
   );
