@@ -36,7 +36,7 @@ export function ScooterProductCard({ scooter }: ScooterProductCardProps) {
                     </div>
                 </CardContent>
             </Card>
-            <h3 className="mt-4 text-base font-bold text-gray-800 dark:text-gray-200 transition-colors group-hover:text-primary">
+            <h3 className="mt-4 font-roboto text-[22px] font-bold text-gray-800 dark:text-gray-200 transition-colors group-hover:text-primary">
                 {`Xe điện ${scooter.name}`}
             </h3>
         </Link>

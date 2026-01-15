@@ -67,9 +67,9 @@ export default function RootLayout({
         <link rel="preconnect" href="https://storage.googleapis.com" />
         <link rel="dns-prefetch" href="https://gizaoo8ow.tino.page" />
         
-        {/* Google Fonts - Mulish */}
+        {/* Google Fonts */}
         <link
-          href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;500;600;700&family=Roboto:wght@700&display=swap"
           rel="stylesheet"
         />
       </head>
