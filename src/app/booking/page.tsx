@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Image from 'next/image';
 import { scooters } from '@/lib/data';
-import type { Scooter } from '@/lib/types';
+import type { Scooter, ScooterColor } from '@/lib/types';
 import { Step1_VehicleSelection } from '@/components/booking/Step1_VehicleSelection';
 import { Step2_CustomerInfo } from '@/components/booking/Step2_CustomerInfo';
 import { Step3_Payment } from '@/components/booking/Step3_Payment';
@@ -27,7 +27,7 @@ function ScooterSelector({
     <div className="w-full h-full bg-white dark:bg-black shadow-md p-4 flex flex-col space-y-4 overflow-y-auto">
       <h3 className="font-bold text-lg">Chọn Model</h3>
       {scooters.map((scooter) => {
-        const image = scooter.images[0];
+        const image = scooter.coverImage;
         const isSelected = scooter.id === currentModel.id;
         return (
           <button
@@ -41,7 +41,7 @@ function ScooterSelector({
             {image && (
               <div className="w-20 h-20 relative flex-shrink-0">
                 <Image
-                  src={image.url}
+                  src={image}
                   alt={scooter.name}
                   fill
                   sizes="80px"
@@ -73,10 +73,10 @@ export default function BookingPage() {
 
   const [currentStep, setCurrentStep] = useState(1);
   const [selectedModel, setSelectedModel] = useState<Scooter>(initialModel);
-  const [selectedColor, setSelectedColor] = useState(selectedModel.colors[0]);
+  const [selectedColor, setSelectedColor] = useState<ScooterColor>(initialModel.colors?.[0] ?? { name: 'Default', hex: '#000000'});
   const [customerInfo, setCustomerInfo] = useState(null);
 
-  const mainImage = selectedModel.images[0];
+  const mainImage = selectedModel.coverImage;
 
   const handleNextFromStep1 = () => {
     setCurrentStep(2);
@@ -93,7 +93,7 @@ export default function BookingPage() {
 
   const handleSelectModel = (scooter: Scooter) => {
     setSelectedModel(scooter);
-    setSelectedColor(scooter.colors[0]);
+    setSelectedColor(scooter.colors?.[0] ?? { name: 'Default', hex: '#000000' });
   };
 
   const renderStepContent = () => {
@@ -158,7 +158,7 @@ export default function BookingPage() {
         <div className="relative z-10 w-full max-w-sm md:max-w-xl lg:max-w-4xl">
             {mainImage && (
             <Image
-                src={mainImage.url}
+                src={mainImage}
                 alt={`${selectedModel.name} in ${selectedColor.name}`}
                 width={1000}
                 height={1000}
@@ -171,15 +171,15 @@ export default function BookingPage() {
         <div className="relative z-10 grid grid-cols-3 gap-4 md:gap-8 text-center mt-8 md:mt-12 w-full max-w-sm md:max-w-4xl">
             <div className="flex flex-col items-center gap-1">
                 <p className="text-xs md:text-sm text-muted-foreground">Tốc độ tối đa</p>
-                <p className="text-2xl md:text-4xl font-light">{selectedModel.specifications.topSpeed}</p>
+                <p className="text-2xl md:text-4xl font-light">{selectedModel.highlights?.maxSpeed}</p>
             </div>
             <div className="flex flex-col items-center gap-1">
                 <p className="text-xs md:text-sm text-muted-foreground">Quãng đường</p>
-                <p className="text-2xl md:text-4xl font-light">{selectedModel.specifications.range}</p>
+                <p className="text-2xl md:text-4xl font-light">{selectedModel.highlights?.range}</p>
             </div>
             <div className="flex flex-col items-center gap-1">
                 <p className="text-xs md:text-sm text-muted-foreground">Độ rộng cốp</p>
-                <p className="text-2xl md:text-4xl font-light">{selectedModel.specifications.trunkCapacity}</p>
+                <p className="text-2xl md:text-4xl font-light">{selectedModel.highlights?.trunkCapacity}</p>
             </div>
         </div>
       </div>

@@ -36,13 +36,6 @@ export type DetailedSpecs = {
   features?: string;
 };
 
-export type ScooterImage = {
-  id: string;
-  url: string;
-  alt: string;
-  description?: string;
-};
-
 export type ScooterColor = {
   name: string;
   hex: string;
@@ -56,10 +49,8 @@ export type Scooter = {
   description?: string;
   category?: string;
   tags?: string[];
-  showcaseImageId?: string;
   coverImage?: string;
   galleryImages?: string[];
-  images?: ScooterImage[]; // Kept for compatibility with old static data
   highlights?: {
     maxSpeed?: string;
     range?: string;

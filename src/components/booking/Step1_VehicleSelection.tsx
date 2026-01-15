@@ -1,14 +1,14 @@
 
 'use client';
 
-import type { Scooter } from '@/lib/types';
+import type { Scooter, ScooterColor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 
 interface Step1Props {
   selectedModel: Scooter;
-  selectedColor: { name: string; hex: string };
-  setSelectedColor: (color: { name: string; hex: string }) => void;
+  selectedColor: ScooterColor;
+  setSelectedColor: (color: ScooterColor) => void;
   onNext: () => void;
 }
 
@@ -30,7 +30,7 @@ export function Step1_VehicleSelection({
             <h3 className="text-base font-semibold">Chọn màu xe</h3>
           </div>
           <div className="flex flex-wrap gap-4 mt-2">
-            {selectedModel.colors.map((color) => (
+            {selectedModel.colors?.map((color) => (
               <button
                 key={color.name}
                 title={color.name}

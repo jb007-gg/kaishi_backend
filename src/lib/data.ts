@@ -1,5 +1,5 @@
 
-import type { Vehicle, Scooter, DetailedSpecs, ScooterColor } from './types';
+import type { Scooter, DetailedSpecs } from './types';
 
 const zgooSpecs: DetailedSpecs = {
   specColors: 'Đỏ tươi, Đen nhám, Đen bóng, Xanh rêu, Trắng ngọc trai',
