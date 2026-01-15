@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -25,6 +26,8 @@ import {
 } from '@/components/ui/form';
 import { useToast } from '@/hooks/use-toast';
 import type { Scooter } from '@/lib/types';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query } from 'firebase/firestore';
 
 const formSchema = z.object({
   name: z.string().min(2, { message: 'Họ và tên là bắt buộc.' }),
@@ -37,12 +40,12 @@ const formSchema = z.object({
   }),
 });
 
-interface ConsultationFormProps {
-    scooters: Scooter[];
-}
-
-export function ConsultationForm({ scooters }: ConsultationFormProps) {
+export function ConsultationForm() {
   const { toast } = useToast();
+  const firestore = useFirestore();
+  const productsCollectionRef = useMemoFirebase(() => collection(firestore, 'products'), [firestore]);
+  const productsQuery = useMemoFirebase(() => query(productsCollectionRef), [productsCollectionRef]);
+  const { data: scooters } = useCollection<Scooter>(productsQuery);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -156,7 +159,7 @@ export function ConsultationForm({ scooters }: ConsultationFormProps) {
                             </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                                {scooters.map(scooter => (
+                                {scooters?.map(scooter => (
                                     <SelectItem key={scooter.id} value={scooter.name}>
                                         {scooter.name}
                                     </SelectItem>

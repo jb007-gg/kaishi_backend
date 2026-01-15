@@ -366,7 +366,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
 
         {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
         
-        <ConsultationForm />
+        <ConsultationForm scooters={[]} />
 
         <div className="bg-white dark:bg-black">
             <BestSellerSection />

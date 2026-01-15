@@ -27,24 +27,6 @@ const fushikaS1Specs: DetailedSpecs = {
   maxSpeed: '42 km/h',
 };
 
-const felizSpecs: DetailedSpecs = {
-  ...zgooSpecs,
-  rangePerCharge: 'Khoảng 112 km',
-  maxSpeed: '60 km/h',
-};
-
-const dragonflySpecs: DetailedSpecs = {
-    ...zgooSpecs,
-    rangePerCharge: 'Khoảng 90 km',
-    maxSpeed: '75 km/h',
-};
-
-const veroxSpecs: DetailedSpecs = {
-    ...zgooSpecs,
-    rangePerCharge: 'Khoảng 110 km',
-    maxSpeed: '85 km/h',
-};
-
 export const scooters: Scooter[] = [
   {
     id: 'daruma',
@@ -55,13 +37,13 @@ export const scooters: Scooter[] = [
     coverImage: '/images/products/daruma.png',
     galleryImages: ['/images/products/daruma.png'],
     highlights: {
-      topSpeed: '39 km/h',
+      maxSpeed: '39 km/h',
       range: '70 km',
       trunkCapacity: '14 lít',
     },
     colors: [
       { name: 'Đen', hex: '#000000', imageUrl: '/images/products/daruma.png' },
-      { name: 'Trắng', hex: '#FFFFFF', imageUrl: '/images/products/daruma.png' },
+      { name: 'Trắng', hex: '#FFFFFF', imageUrl: '/images/products/daruma-white.png' },
     ],
     detailedSpecs: zgooSpecs,
   },
@@ -74,7 +56,7 @@ export const scooters: Scooter[] = [
     coverImage: '/images/products/gogo-s.png',
     galleryImages: ['/images/products/gogo-s.png'],
     highlights: {
-      topSpeed: '45 km/h',
+      maxSpeed: '45 km/h',
       range: '80 km',
       trunkCapacity: '20 lít',
     },
@@ -101,47 +83,7 @@ export const scooters: Scooter[] = [
     ],
     detailedSpecs: fushikaS1Specs,
   },
-    {
-    id: 'verox-1',
-    slug: 'verox',
-    name: 'Verox',
-    description: 'The Verox model combines a sporty look with cutting edge technology for the ultimate ride.',
-    tags: ['E-Scooter', 'Performance', 'Sport'],
-    coverImage: '/images/product/verox_d.webp',
-    images: [
-      {
-        id: 'e-scooter-verox-front',
-        url: '/images/product/verox_d.webp',
-        alt: 'Front view of Verox',
-        description: 'Công nghệ tiên tiến, trải nghiệm lái đỉnh cao.'
-      },
-      {
-        id: 'e-scooter-verox-side',
-        url: '/images/product/verox_side.webp',
-        alt: 'Side view of Verox',
-        description: 'Thiết kế khí động học tối ưu hiệu suất.'
-      },
-      {
-        id: 'e-scooter-verox-rear',
-        url: '/images/product/verox_rear.webp',
-        alt: 'Rear view of Verox',
-        description: 'An toàn và ổn định trên mọi cung đường.'
-      }
-    ],
-    highlights: {
-      topSpeed: '85 km/h',
-      range: '110 km/1 lần sạc',
-      trunkCapacity: '20 lít',
-    },
-    colors: [
-      { name: 'Viper Green', hex: '#56F505' },
-      { name: 'Gunmetal Gray', hex: '#53565A' },
-      { name: 'Electric Yellow', hex: '#FFD700' },
-      { name: 'Pure Black', hex: '#000000' },
-    ],
-    detailedSpecs: veroxSpecs,
-  },
-   {
+  {
     id: 'k-one-x',
     slug: 'k-one-x',
     name: 'K-ONE-X',
