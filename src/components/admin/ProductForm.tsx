@@ -203,36 +203,46 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     }
   };
   
-  const uploadFile = (file: File, path: string): Promise<string> => {
-    return new Promise((resolve, reject) => {
-        const { storage } = initializeFirebase();
-        const fileId = `${uuidv4()}-${file.name}`;
-        const fullPath = `${path}/${fileId}`;
-        const fileRef = storageRef(storage, fullPath);
-        const uploadTask = uploadBytesResumable(fileRef, file);
+const uploadFile = (file: File, path: string): Promise<string> => {
+  return new Promise((resolve, reject) => {
+    const { storage } = initializeFirebase();
+    const fileId = `${uuidv4()}-${file.name}`;
+    const fullPath = `${path}/${fileId}`;
+    const fileRef = storageRef(storage, fullPath);
+    const uploadTask = uploadBytesResumable(fileRef, file);
 
-        uploadTask.on('state_changed',
-            (snapshot) => {
-                const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
-                setUploadProgress(prev => ({ ...prev, [fileId]: progress }));
-            },
-            (error) => {
-                console.error("Upload failed:", error);
-                setUploadProgress(prev => ({ ...prev, [fileId]: -1 }));
-                reject(error);
-            },
-            async () => {
-                const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
-                 setUploadProgress(prev => {
-                    const newProgress = { ...prev };
-                    delete newProgress[fileId];
-                    return newProgress;
-                 });
-                resolve(downloadURL);
-            }
-        );
-    });
-  };
+    const cleanup = () => {
+      setUploadProgress(prev => {
+        const newProgress = { ...prev };
+        delete newProgress[fileId];
+        return newProgress;
+      });
+    };
+
+    uploadTask.on('state_changed',
+      (snapshot) => {
+        const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+        setUploadProgress(prev => ({ ...prev, [fileId]: progress }));
+      },
+      (error) => {
+        console.error("Upload failed:", error);
+        cleanup();
+        reject(error);
+      },
+      async () => {
+        try {
+          const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+          cleanup();
+          resolve(downloadURL);
+        } catch (error) {
+          console.error("Failed to get download URL:", error);
+          cleanup();
+          reject(error);
+        }
+      }
+    );
+  });
+};
 
   const handleCoverImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -677,5 +687,7 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
     </Form>
   );
 }
+
+    
 
     
