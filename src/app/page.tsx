@@ -1,4 +1,3 @@
-
 'use client';
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
@@ -19,7 +18,7 @@ import { ArrowRight, ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
-import { WhyChooseUsSection } from '@/components/layout/WhyChooseUsSection';
+import { AccessorySection } from '@/components/vehicles/AccessorySection';
 
 
 const heroSlides = [
@@ -156,7 +155,7 @@ export default function Home() {
       {/* Best Seller Section */}
       <BestSellerSection />
 
-      <WhyChooseUsSection />
+      <AccessorySection />
 
     </div>
   );
