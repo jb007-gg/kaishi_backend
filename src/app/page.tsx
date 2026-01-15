@@ -20,6 +20,7 @@ import { motion } from 'framer-motion';
 import Autoplay from "embla-carousel-autoplay";
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { AccessorySection } from '@/components/vehicles/AccessorySection';
+import { WhyChooseUsSection } from '@/components/layout/WhyChooseUsSection';
 import dynamic from 'next/dynamic';
 
 const LeadGenPopup = dynamic(
@@ -164,6 +165,8 @@ export default function Home() {
       <BestSellerSection />
 
       <AccessorySection />
+
+      <WhyChooseUsSection />
 
     </div>
   );
