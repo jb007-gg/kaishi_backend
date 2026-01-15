@@ -2,11 +2,29 @@
 'use client';
 
 import { ScooterProductCard } from './ScooterProductCard';
-import { scooters } from '@/lib/data';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+import type { Scooter } from '@/lib/types';
+import { Skeleton } from '@/components/ui/skeleton';
 
 
 export function BestSellerSection() {
-    const bestSellers = scooters; // Hiển thị tất cả sản phẩm
+    const firestore = useFirestore();
+  
+    const productsCollectionRef = useMemoFirebase(
+      () => collection(firestore, 'products'),
+      [firestore]
+    );
+    const productsQuery = useMemoFirebase(
+      () => productsCollectionRef && query(productsCollectionRef, orderBy('name', 'asc')),
+      [productsCollectionRef]
+    );
+
+    const {
+        data: allScooters,
+        isLoading,
+        error,
+    } = useCollection<Scooter>(productsQuery);
 
     return (
         <section className="py-16 bg-transparent" data-ai-hint="best seller section">
@@ -20,12 +38,25 @@ export function BestSellerSection() {
 
                 {/* Product Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {bestSellers.map((scooter) => (
+                    {isLoading && (
+                        Array.from({ length: 3 }).map((_, i) => (
+                            <div key={`skel-${i}`} className="text-center">
+                                <Skeleton className="bg-white dark:bg-black rounded-lg shadow-md aspect-[1/1]" />
+                                <Skeleton className="h-6 w-3/4 mx-auto mt-4" />
+                            </div>
+                        ))
+                    )}
+                    {!isLoading && allScooters && allScooters.map((scooter) => (
                         <ScooterProductCard key={scooter.id} scooter={scooter} />
                     ))}
                 </div>
+                 {!isLoading && (!allScooters || allScooters.length === 0) && (
+                    <p className="text-muted-foreground text-center col-span-full">Chưa có sản phẩm nào.</p>
+                )}
+                 {error && (
+                    <p className="text-red-500 text-center col-span-full">Lỗi khi tải sản phẩm.</p>
+                )}
             </div>
         </section>
     );
 }
-
