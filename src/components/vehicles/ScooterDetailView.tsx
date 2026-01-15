@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -67,6 +68,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
   
   const leftFeatures = scooter.productFeatures.slice(0, 2);
   const rightFeatures = scooter.productFeatures.slice(2, 4);
+  const centralImage = scooter.galleryImages?.[0] || scooter.coverImage;
 
   return (
     <section className="py-20 bg-gray-50 dark:bg-black">
@@ -79,9 +81,9 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
           </div>
           
           <div className="relative aspect-square max-w-lg mx-auto lg:max-w-none order-first lg:order-none">
-            {scooter.coverImage && (
+            {centralImage && (
               <Image
-                src={scooter.coverImage}
+                src={centralImage}
                 alt={scooter.name}
                 fill
                 className="object-contain"
