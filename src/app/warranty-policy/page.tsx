@@ -15,14 +15,16 @@ const PolicySection = ({
   icon: Icon,
   title,
   children,
+  iconColorClass = 'text-primary'
 }: {
   icon: React.ElementType;
   title: string;
   children: React.ReactNode;
+  iconColorClass?: string;
 }) => (
   <div className="p-6 md:p-8 bg-background rounded-lg shadow-md">
-    <h2 className="text-xl font-bold flex items-center gap-3 mb-6 border-b pb-4">
-      <Icon className="h-6 w-6 text-primary" />
+    <h2 className={`text-xl font-bold flex items-center gap-3 mb-6 border-b pb-4`}>
+      <Icon className={`h-6 w-6 ${iconColorClass}`} />
       {title}
     </h2>
     <div className="pt-4 text-base">{children}</div>
@@ -36,6 +38,12 @@ const NoteItem = ({ number, children }: { number: number, children: React.ReactN
         </div>
         <p className="text-sm text-green-800 dark:text-green-200 mt-1">{children}</p>
     </div>
+);
+
+const ExceptionItem = ({ children }: { children: React.ReactNode }) => (
+  <div className="bg-red-50 dark:bg-red-900/10 border-l-4 border-red-500 text-red-900 dark:text-red-200 p-4 rounded-r-md text-sm">
+    {children}
+  </div>
 );
 
 
@@ -114,34 +122,40 @@ export default function WarrantyPolicyPage() {
                 </div>
             </PolicySection>
 
-            <PolicySection icon={XCircle} title="III. Các trường hợp không được bảo hành">
-                <div className="space-y-8 pt-4 text-base">
-                    <div>
-                        <h3 className="font-semibold mb-2">Miễn trừ trách nhiệm chung:</h3>
-                        <ul className="list-disc list-inside space-y-2 text-muted-foreground">
-                            <li>Không có Sổ Bảo Hành đúng quy định, số khung, số động cơ, mã số linh kiện không hợp lệ (tem, Sổ Bảo Hành bị tẩy xóa, linh kiện có dấu hiệu bị tháo dỡ, sửa chữa không do thợ kỹ thuật của KAISHI VIỆT NHẬT thực hiện).</li>
-                            <li>Hư hỏng do tự tháo lắp, thay đổi thiết kế kỹ thuật xe không thông qua tư vấn của thợ kỹ thuật KAISHI VIỆT NHẬT. Sử dụng những linh kiện không đạt tiêu chuẩn kỹ thuật của KAISHI VIỆT NHẬT.</li>
-                            <li>Hư hỏng do tai nạn, vận hành trong điều kiện thời tiết khắc nghiệt đặc biệt bởi ngập úng, mưa bão, thủy triều nhưng không kịp thời mang xe đi sửa chữa, bảo dưỡng dẫn đên những hư hỏng nghiêm trọng hơn.</li>
-                            <li>Các phụ tùng, linh kiện hao mòn tự nhiên: Cầu chì, hộp cầu chì, bóng đèn, má phanh, dây phanh, bàn đạp, lốp, đai ốc, còi và công tắc còi, dây điện, phích cắm, sơn mạ và vỏ nhựa.</li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h3 className="font-semibold mb-2">Các trường hợp cụ thể:</h3>
-                        <ol className="list-decimal list-inside space-y-4 text-muted-foreground">
-                            <li><strong>Động Cơ:</strong>
-                                <ul className="list-disc list-inside pl-4 mt-2 space-y-1 text-sm">
-                                    <li>Nước vào Động cơ do sử dụng, bảo quản trong các điều kiện không bình thường (vận hành xe trong tình trạng ngập úng, rửa xe không đúng cách) mà không mang xe đi kiểm tra, bảo dưỡng kịp thời.</li>
-                                    <li>Không kiểm tra, thay thế phớt động cơ xe định kỳ hàng năm.</li>
-                                    <li>Có các dấu hiệu bị va đập, tự ý can thiệp không do thợ kỹ thuật của KAISHI VIỆT NHẬT thực hiện.</li>
-                                    <li>Cháy dây, om dây động cơ do hư hỏng cảm biến bởi lọt nước, hơi ẩm lâu ngày (đã có dấu hiện gỉ sét).</li>
-                                </ul>
-                            </li>
-                            <li><strong>Bộ IC – ECU:</strong> Bị ngập nước, tự ý tháo dỡ, sửa chữa, cắt nối dây, không còn thời gian bảo hành, không có tem bảo hành, sử dụng sai nguồn điện, không có mã linh kiện theo quy định.</li>
-                            <li><strong>Bộ nạp điện - sạc:</strong> Bị va đập, nước vào, móp méo, sai điện áp, sử dụng không đúng mục đích, chập cháy do nguồn điện, không còn đủ các điều kiện bảo hành khác.</li>
-                        </ol>
+             <PolicySection icon={AlertTriangle} title="III. Các trường hợp không được bảo hành" iconColorClass="text-red-500">
+                <div className="space-y-6">
+                    <div className="space-y-4">
+                        <ExceptionItem>Không có Sổ Bảo Hành đúng quy định, số khung, số động cơ, mã số linh kiện không hợp lệ (tem, Sổ Bảo Hành bị tẩy xóa, linh kiện có dấu hiệu bị tháo dỡ, sửa chữa không do thợ kỹ thuật của KAISHI VIỆT NHẬT thực hiện).</ExceptionItem>
+                        <ExceptionItem>Hư hỏng do tự tháo lắp, thay đổi thiết kế kỹ thuật xe không thông qua tư vấn của thợ kỹ thuật KAISHI VIỆT NHẬT. Sử dụng những linh kiện không đạt tiêu chuẩn kỹ thuật của KAISHI VIỆT NHẬT.</ExceptionItem>
+                        <ExceptionItem>Hư hỏng do tai nạn, vận hành trong điều kiện thời tiết khắc nghiệt đặc biệt bởi ngập úng, mưa bão, thủy triều nhưng không kịp thời mang xe đi sửa chữa, bảo dưỡng dẫn đên những hư hỏng nghiêm trọng hơn.</ExceptionItem>
+                        <ExceptionItem>Các phụ tùng, linh kiện hao mòn tự nhiên: Cầu chì, hộp cầu chì, bóng đèn, má phanh, dây phanh, bàn đạp, lốp, đai ốc, còi và công tắc còi, dây điện, phích cắm, sơn mạ và vỏ nhựa.</ExceptionItem>
                     </div>
                     
+                    <div className="bg-red-50 dark:bg-red-900/10 p-4 rounded-lg text-sm">
+                        <h4 className="font-bold mb-2">1. Động Cơ:</h4>
+                        <p className="mb-2">Nước vào Động cơ do sử dụng, bảo quản trong các điều kiện không bình thường như:</p>
+                        <ul className="list-disc list-inside space-y-2 text-muted-foreground">
+                            <li>Vận hành xe trong tình trạng ngập úng, bão lụt, nước thủy triều... nhưng không mang xe đi kiểm tra, bảo dưỡng kịp thời dẫn tới các hư hỏng.</li>
+                            <li>Không kiểm tra, thay thế phớt động cơ xe định kỳ hàng năm.</li>
+                            <li>Rửa xe không đúng cách dẫn tới nước lọt vào động cơ (áp suất nước từ máy rửa xe rất cao, nước có thể thẩm thấu qua các gioăng, phớt bảo vệ cụm động cơ, bộ điều khiển (IC), cụm đồng hồ, bộ đổi nguồn...dẫn làm hỏng linh kiện điện tử bên trong các phụ tùng.</li>
+                            <li>Có các dấu hiệu bị va đập, tự ý can thiệp không do thợ kỹ thuật của KAISHI VIỆT NHẬT thực hiện.</li>
+                            <li>
+                                Các trường hợp đứt dây nguồn động cơ do có các tác động từ bên ngoài:
+                                <ul className="list-disc list-inside pl-6 mt-1">
+                                    <li>Cháy dây, om dây động cơ</li>
+                                    <li>Do hư hỏng bộ cảm biến bên trong động cơ bởi lọt nước, hơi ẩm lâu ngày (đã có dấu hiệu gỉ sét)</li>
+                                    <li>Không được kiểm tra, thay thế phớt động cơ theo thời gian hướng dẫn và quy định.</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <h4 className="font-bold mt-4 mb-2">2. Bộ IC – ECU:</h4>
+                        <p className="text-muted-foreground">Bị ngập nước, tự ý tháo dỡ, sửa chữa, cắt nối dây, không còn thời gian bảo hành, không có tem bảo hành, sử dụng sai nguồn điện, không có mã linh kiện theo quy định.</p>
+
+                        <h4 className="font-bold mt-4 mb-2">3. Bộ nạp điện - sạc:</h4>
+                        <p className="text-muted-foreground">Bị va đập, nước vào, móp méo, sai điện áp, sử dụng không đúng mục đích, chập cháy do nguồn điện, không còn đủ các điều kiện bảo hành khác.</p>
+                    </div>
+
                     <div className="bg-blue-100 dark:bg-blue-900/30 border-l-4 border-blue-500 p-4 rounded-r-lg flex items-start gap-4">
                         <AlertTriangle className="h-6 w-6 text-blue-500 mt-1 flex-shrink-0" />
                         <div>
@@ -153,6 +167,7 @@ export default function WarrantyPolicyPage() {
                     </div>
                 </div>
             </PolicySection>
+
         </div>
 
         <div className="mt-12 text-center text-sm text-muted-foreground">
@@ -163,3 +178,5 @@ export default function WarrantyPolicyPage() {
     </div>
   );
 }
+
+    
