@@ -21,43 +21,48 @@ const ConsultationForm = dynamic(
 );
 
 const FeatureItem = ({
-  imageSrc,
-  title,
-  className,
+  feature,
   align = 'left',
 }: {
-  imageSrc: string;
-  title: string;
-  className?: string;
+  feature?: ProductFeature;
   align?: 'left' | 'right';
-}) => (
-  <div
-    className={cn(
-      "flex flex-col gap-3",
-      align === 'right' ? 'items-end' : 'items-start',
-      className
-    )}
-  >
-    <div className="relative w-full aspect-square max-w-[200px] rounded-lg overflow-hidden shadow-md">
-       <Image
-          src={imageSrc}
-          alt={title}
-          fill
-          className="object-cover"
-        />
-    </div>
-    <div className={cn("mt-1", align === 'right' ? 'text-right' : 'text-left')}>
-      <h3 className="font-bold text-sm uppercase">{title}</h3>
-    </div>
-  </div>
-);
+}) => {
+    if (!feature || !feature.imageUrl) return null;
+    
+    return (
+        <div
+        className={cn(
+            "flex flex-col gap-3",
+            align === 'right' ? 'items-end' : 'items-start'
+        )}
+        >
+        <div className="relative w-full aspect-square max-w-[200px] rounded-lg overflow-hidden shadow-md">
+            <Image
+                src={feature.imageUrl}
+                alt={feature.title || 'Feature image'}
+                fill
+                className="object-cover"
+            />
+        </div>
+        <div className={cn("mt-1", align === 'right' ? 'text-right' : 'text-left')}>
+            {feature.title && <h3 className="font-bold text-sm uppercase">{feature.title}</h3>}
+            {feature.description && <p className="text-xs text-muted-foreground mt-1">{feature.description}</p>}
+        </div>
+        </div>
+    );
+};
 
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
-  if (!scooter.productFeatures || scooter.productFeatures.length < 4) {
-    return null;
+  if (!scooter.productFeatures || scooter.productFeatures.length < 4 || scooter.productFeatures.every(f => !f.imageUrl)) {
+    return (
+        <section className="py-20 bg-gray-50 dark:bg-black">
+             <div className="container mx-auto px-4 text-center">
+                <p className="text-muted-foreground italic">Thông tin đang được cập nhật...</p>
+             </div>
+        </section>
+    );
   }
   
-  // Assuming the order is fixed: 0, 1 for left; 2, 3 for right.
   const leftFeatures = scooter.productFeatures.slice(0, 2);
   const rightFeatures = scooter.productFeatures.slice(2, 4);
 
@@ -67,7 +72,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
           <div className="space-y-10 flex flex-col items-center sm:items-start">
             {leftFeatures.map((feature, index) => (
-              feature.imageUrl && <FeatureItem key={index} imageSrc={feature.imageUrl} title={feature.title} align="left" />
+              <FeatureItem key={index} feature={feature} align="left" />
             ))}
           </div>
           
@@ -84,7 +89,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
           
           <div className="space-y-10 flex flex-col items-center sm:items-end">
              {rightFeatures.map((feature, index) => (
-              feature.imageUrl && <FeatureItem key={index} imageSrc={feature.imageUrl} title={feature.title} align="right" />
+              <FeatureItem key={index} feature={feature} align="right" />
             ))}
           </div>
         </div>
@@ -104,23 +109,30 @@ const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
 };
 
 const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
-  if (!specs) return null;
-
-  const allSpecs = [
-    { label: 'Khối lượng', value: specs.weight },
-    { label: 'Kích thước tổng thể', value: specs.dimensions },
-    { label: 'Chiều dài cơ sở', value: specs.wheelbase },
-    { label: 'Lốp', value: specs.tires },
-    { label: 'Động cơ', value: specs.motor },
-    { label: 'Hệ thống phanh', value: specs.brakes },
-    { label: 'Đồng hồ', value: specs.display },
-    { label: 'Tốc độ tối đa', value: specs.maxSpeed },
-    { label: 'Sạc', value: specs.charger },
-    { label: 'Ắc qui', value: specs.battery },
-  ].filter(spec => spec.value);
+  const allSpecs = useMemo(() => {
+      if (!specs) return [];
+      return [
+        { label: 'Khối lượng', value: specs.weight },
+        { label: 'Kích thước tổng thể', value: specs.dimensions },
+        { label: 'Chiều dài cơ sở', value: specs.wheelbase },
+        { label: 'Lốp', value: specs.tires },
+        { label: 'Động cơ', value: specs.motor },
+        { label: 'Hệ thống phanh', value: specs.brakes },
+        { label: 'Đồng hồ', value: specs.display },
+        { label: 'Tốc độ tối đa', value: specs.maxSpeed },
+        { label: 'Sạc', value: specs.charger },
+        { label: 'Ắc qui', value: specs.battery },
+      ].filter(spec => spec.value && spec.value.trim() !== '');
+  }, [specs]);
 
   if (allSpecs.length === 0) {
-    return null;
+    return (
+        <section className="py-20 bg-gray-50 dark:bg-black">
+             <div className="container mx-auto px-4 text-center">
+                <p className="text-muted-foreground italic">Thông số kỹ thuật đang được cập nhật...</p>
+             </div>
+        </section>
+    );
   }
   
   const half = Math.ceil(allSpecs.length / 2);
@@ -154,7 +166,15 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
 }
 
 const ProductCertificatesSection = ({ images }: { images?: string[] }) => {
-  if (!images || images.length === 0) return null;
+  if (!images || images.length === 0) {
+    return (
+        <section className="py-20 bg-background">
+             <div className="container mx-auto px-4 text-center">
+                <p className="text-muted-foreground italic">Thông tin chứng chỉ đang được cập nhật...</p>
+             </div>
+        </section>
+    );
+  };
 
   return (
     <section className="py-20 bg-background">
@@ -396,7 +416,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         
         <ProductFeaturesSection scooter={scooter} />
 
-        {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
+        <ProductSpecsSection specs={scooter.detailedSpecs} />
         
         <ProductCertificatesSection images={scooter.certificateImages} />
         
