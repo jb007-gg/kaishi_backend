@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import type { Scooter, DetailedSpecs, ScooterColor } from '@/lib/types';
@@ -11,9 +12,8 @@ import { ConsultationForm } from '@/components/vehicles/ConsultationForm';
 import { BestSellerSection } from '@/components/vehicles/BestSellerSection';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Skeleton } from '@/components/ui/skeleton';
-import { ShieldCheck, Droplets, Gem, Settings2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ShieldCheck, Droplets, Gem, Settings2 } from 'lucide-react';
 import { scooters } from '@/lib/data';
-
 
 const FeatureItem = ({ icon: Icon, title, description, className }: { icon: React.ElementType, title: string, description: string, className?: string }) => (
   <div className={cn("flex items-start gap-4", className)}>
@@ -180,19 +180,11 @@ interface ColorSelectorProps {
 
 const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, onColorSelect }) => {
   return (
-    <div className="flex flex-col items-center lg:items-start gap-4">
-      <div className="w-full flex justify-between items-center px-1">
-        <Button variant="ghost" size="icon" className="h-6 w-6 text-blue-300">
-          <ChevronLeft />
-        </Button>
-        <h3 className="text-sm font-semibold text-muted-foreground">{selectedColor.name}</h3>
-        <Button variant="ghost" size="icon" className="h-6 w-6 text-blue-300">
-          <ChevronRight />
-        </Button>
-      </div>
+    <div className="flex flex-col items-center lg:items-start gap-3">
+      <h3 className="text-sm font-semibold text-muted-foreground">{selectedColor.name}</h3>
       <div className="flex justify-center lg:justify-start items-center gap-2">
         {colors.map((color) => (
-          <div key={color.name} className="relative p-1">
+          <div key={color.name} className="relative p-0.5">
              {selectedColor.name === color.name && (
               <motion.div
                 layoutId="activeColorRing"
@@ -206,7 +198,6 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
                 className={cn(
                     'relative h-8 w-8 rounded-full transition-all duration-200 focus:outline-none',
                     'shadow-[inset_0_2px_4px_rgba(0,0,0,0.25),_0_2px_4px_rgba(0,0,0,0.2)]',
-                    'bg-gradient-to-br from-white/30 via-transparent to-black/20'
                 )}
                 style={{ backgroundColor: color.hex }}
                 aria-label={`Select ${color.name} color`}
@@ -222,7 +213,7 @@ const ColorSelector: React.FC<ColorSelectorProps> = ({ colors, selectedColor, on
 export function ScooterDetailView({ productId }: { productId: string }) {
   const [scooter, setScooter] = useState<Scooter | null>(null);
   const [selectedColor, setSelectedColor] = useState<ScooterColor | null>(null);
-  const [currentImage, setCurrentImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -234,15 +225,12 @@ export function ScooterDetailView({ productId }: { productId: string }) {
       const initialColor = foundScooter.colors?.[0];
       if (initialColor) {
         setSelectedColor(initialColor);
-        setCurrentImage(initialColor.imageUrl ?? foundScooter.coverImage ?? null);
-      } else if (foundScooter.coverImage) {
-        setCurrentImage(foundScooter.coverImage);
       }
+      setSelectedImage(foundScooter.galleryImages?.[0] ?? foundScooter.coverImage ?? null);
     } else {
       setScooter(null);
     }
     
-    // Simulate loading delay
     const timer = setTimeout(() => {
         setIsLoading(false);
         if (!foundScooter) {
@@ -253,10 +241,24 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     return () => clearTimeout(timer);
   }, [productId]);
 
+  const gallery = useMemo(() => {
+    if (!scooter) return [];
+    const images = new Set<string>(scooter.galleryImages || []);
+    if (scooter.coverImage) {
+      images.add(scooter.coverImage);
+    }
+    scooter.colors?.forEach(color => {
+      if (color.imageUrl) images.add(color.imageUrl);
+    });
+    return Array.from(images);
+  }, [scooter]);
+
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
-    setCurrentImage(color.imageUrl ?? scooter?.coverImage ?? null);
+    if(color.imageUrl) {
+        setSelectedImage(color.imageUrl);
+    }
   };
 
   if (isLoading) {
@@ -264,7 +266,6 @@ export function ScooterDetailView({ productId }: { productId: string }) {
   }
 
   if (!scooter) {
-    // This will be caught by the notFound() in useEffect, but as a fallback
     return notFound();
   }
 
@@ -320,30 +321,38 @@ export function ScooterDetailView({ productId }: { productId: string }) {
                 >
                     <AnimatePresence mode="wait">
                         <motion.div
-                            key={currentImage}
+                            key={selectedImage}
                             initial={{ opacity: 0, scale: 0.9 }}
                             animate={{ opacity: 1, scale: 1 }}
                             exit={{ opacity: 0, scale: 0.9 }}
                             transition={{ duration: 0.3 }}
-                            className="relative w-full"
+                            className="relative w-full aspect-square"
                         >
-                            {currentImage ? (
+                            {selectedImage ? (
                                 <Image
-                                    src={currentImage}
+                                    src={selectedImage}
                                     alt={`${name}${selectedColor ? ` in ${selectedColor.name}` : ''}`}
-                                    width={1000}
-                                    height={1000}
+                                    fill
                                     priority
                                     className="object-contain w-full h-auto z-10"
                                 />
                             ) : (
-                                <div className="w-full h-auto aspect-square bg-gray-200 flex items-center justify-center rounded-lg z-10">
+                                <div className="w-full h-full bg-gray-200 flex items-center justify-center rounded-lg z-10">
                                     <p className="text-muted-foreground">No image</p>
                                 </div>
                             )}
                         </motion.div>
                     </AnimatePresence>
-                     <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl -mt-8 z-0" />
+                    <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl mt-4 z-0" />
+                    
+                    {/* Gallery Thumbnails */}
+                    <div className="flex gap-4 mt-8 flex-wrap justify-center">
+                        {gallery.map(imgUrl => (
+                            <button key={imgUrl} onClick={() => setSelectedImage(imgUrl)} className={cn("w-16 h-16 rounded-md overflow-hidden border-2 transition-all", selectedImage === imgUrl ? "border-primary" : "border-transparent hover:border-gray-300")}>
+                                <Image src={imgUrl} alt="gallery thumbnail" width={64} height={64} className="object-cover w-full h-full" />
+                            </button>
+                        ))}
+                    </div>
                 </motion.div>
 
                 {/* RIGHT INTERACTION */}
