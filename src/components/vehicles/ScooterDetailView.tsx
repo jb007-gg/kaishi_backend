@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
@@ -26,7 +25,7 @@ const FeatureItem = ({
   feature?: ProductFeature;
   align?: 'left' | 'right';
 }) => {
-    if (!feature || (!feature.imageUrl && !feature.title && !feature.description)) return null;
+    if (!feature || (!feature.imageUrl && !feature.title)) return null;
     
     return (
         <div
@@ -36,32 +35,31 @@ const FeatureItem = ({
         )}
         >
         {feature.imageUrl && (
-            <div className="relative w-full aspect-[4/3] max-w-[200px] rounded-lg overflow-hidden shadow-md">
+            <div className="relative w-full aspect-square max-w-[200px] rounded-lg overflow-hidden shadow-md">
                 <Image
                     src={feature.imageUrl}
                     alt={feature.title || 'Feature image'}
                     fill
-                    className="object-cover"
+                    className="object-contain p-2 bg-white"
                     data-ai-hint="scooter part"
                 />
             </div>
         )}
         <div className="mt-1">
-            {feature.title && <h3 className="font-bold text-sm uppercase">{feature.title}</h3>}
-            {feature.description && <p className="text-xs text-muted-foreground mt-1">{feature.description}</p>}
+            {feature.title && <h3 className="font-semibold text-sm text-center w-full">{feature.title}</h3>}
         </div>
         </div>
     );
 };
 
 const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
-  const hasFeatures = scooter.productFeatures && scooter.productFeatures.length > 0 && scooter.productFeatures.some(f => f.imageUrl || f.title || f.description);
+  const hasFeatures = scooter.productFeatures && scooter.productFeatures.length > 0 && scooter.productFeatures.some(f => f.imageUrl || f.title);
 
   if (!hasFeatures) {
     return (
         <section className="py-20 bg-gray-50 dark:bg-black">
              <div className="container mx-auto px-4 text-center">
-                <p className="text-muted-foreground italic">ảnh trang chi tiết hiển thị ở đây</p>
+                <p className="text-muted-foreground italic">Thông tin đang được cập nhật...</p>
              </div>
         </section>
     );
@@ -80,7 +78,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
             ))}
           </div>
           
-          <div className="relative aspect-square max-w-md mx-auto lg:max-w-none order-first lg:order-none">
+          <div className="relative aspect-square max-w-lg mx-auto lg:max-w-none order-first lg:order-none">
             {scooter.coverImage && (
               <Image
                 src={scooter.coverImage}
@@ -101,6 +99,7 @@ const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
     </section>
   );
 };
+
 
 const SpecRow = ({ label, value }: { label: string; value?: string; }) => {
   if (!value) return null;
