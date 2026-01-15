@@ -1,3 +1,4 @@
+
 'use client';
 
 import { Button } from '@/components/ui/button';
@@ -27,21 +28,21 @@ const features = [
 
 export function WhyChooseUsSection() {
   return (
-    <section className="relative py-20 bg-gray-50">
+    <section className="relative py-20 bg-gray-50 dark:bg-gray-900/50">
       {/* Background Pattern */}
       <div
-        className="absolute inset-0 bg-repeat z-0"
+        className="absolute inset-0 bg-repeat z-0 opacity-5 dark:opacity-20"
         style={{ backgroundImage: "url('/images/map-pattern.png')" }}
       ></div>
       {/* White Overlay */}
-      <div className="absolute inset-0 bg-white/90 z-10"></div>
+      <div className="absolute inset-0 bg-gray-50/90 dark:bg-gray-900/90 z-10"></div>
       
       {/* Content */}
       <div className="container mx-auto px-4 relative z-20">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold">
-            <span className="text-black">Vì Sao Nên </span>
-            <span className="text-[#D0021B]">Chọn Chúng Tôi?</span>
+          <h2 className="text-4xl font-bold text-foreground">
+            Vì Sao Nên{' '}
+            <span className="text-primary">Chọn Chúng Tôi?</span>
           </h2>
         </div>
 
@@ -49,10 +50,10 @@ export function WhyChooseUsSection() {
           {features.map((feature, index) => (
             <div key={index} className="text-center flex flex-col items-center">
               <div className="mb-4">
-                <feature.icon className="h-16 w-16 text-[#D0021B]" strokeWidth={1} />
+                <feature.icon className="h-16 w-16 text-primary" strokeWidth={1} />
               </div>
-              <h3 className="text-lg font-bold uppercase mb-3">{feature.title}</h3>
-              <p className="text-sm text-gray-600">{feature.description}</p>
+              <h3 className="text-lg font-bold uppercase mb-3 text-foreground">{feature.title}</h3>
+              <p className="text-sm text-muted-foreground">{feature.description}</p>
             </div>
           ))}
         </div>
@@ -60,7 +61,8 @@ export function WhyChooseUsSection() {
         <div className="text-center mt-16">
           <Button 
             asChild
-            className="bg-[#D0021B] text-white rounded-full px-8 py-6 text-base font-bold hover:bg-[#a70014]"
+            size="lg"
+            className="rounded-full px-8 py-6 text-base font-bold"
           >
             <Link href="/about">Về chúng tôi</Link>
           </Button>
