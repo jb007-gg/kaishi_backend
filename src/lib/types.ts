@@ -19,21 +19,16 @@ export type Vehicle = {
 };
 
 export type DetailedSpecs = {
-  specColors?: string;
   weight?: string;
   dimensions?: string;
-  groundClearance?: string;
-  seatHeight?: string;
-  rimSize?: string;
+  wheelbase?: string;
   tires?: string;
-  rangePerCharge?: string;
   motor?: string;
-  controller?: string;
   brakes?: string;
   display?: string;
   maxSpeed?: string;
   charger?: string;
-  features?: string;
+  battery?: string;
 };
 
 export type ScooterColor = {

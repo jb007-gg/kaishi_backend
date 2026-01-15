@@ -3,7 +3,7 @@
 
 import { useState, useEffect, useMemo } from 'react';
 import Image from 'next/image';
-import { notFound } from 'next/navigation';
+import { notFound, useParams } from 'next/navigation';
 import type { Scooter, DetailedSpecs, ScooterColor } from '@/lib/types';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -97,21 +97,16 @@ const ProductSpecsSection = ({ specs }: { specs?: DetailedSpecs }) => {
   if (!specs) return null;
 
   const allSpecs = [
-    { label: 'Màu sắc', value: specs.specColors },
-    { label: 'Khối lượng (kg)', value: specs.weight },
-    { label: 'Kích thước DxRxC (mm)', value: specs.dimensions },
-    { label: 'Khoảng sáng gầm (mm)', value: specs.groundClearance },
-    { label: 'Độ cao yên (mm)', value: specs.seatHeight },
-    { label: 'Kích thước vành', value: specs.rimSize },
+    { label: 'Khối lượng', value: specs.weight },
+    { label: 'Kích thước tổng thể', value: specs.dimensions },
+    { label: 'Chiều dài cơ sở', value: specs.wheelbase },
     { label: 'Lốp', value: specs.tires },
-    { label: 'Quãng đường đi được/1 lần sạc (km)', value: specs.rangePerCharge },
     { label: 'Động cơ', value: specs.motor },
-    { label: 'Bộ điều khiển', value: specs.controller },
-    { label: 'Phanh', value: specs.brakes },
+    { label: 'Hệ thống phanh', value: specs.brakes },
     { label: 'Đồng hồ', value: specs.display },
-    { label: 'Vận tốc tối đa (km/h)', value: specs.maxSpeed },
-    { label: 'Loại sạc', value: specs.charger },
-    { label: 'Tiện ích, tính năng đặc biệt', value: specs.features },
+    { label: 'Tốc độ tối đa', value: specs.maxSpeed },
+    { label: 'Sạc', value: specs.charger },
+    { label: 'Ắc qui', value: specs.battery },
   ].filter(spec => spec.value);
 
   if (allSpecs.length === 0) {
@@ -226,36 +221,41 @@ export function ScooterDetailView({ productId }: { productId: string }) {
       if (initialColor) {
         setSelectedColor(initialColor);
       }
+      // Use the first gallery image as the initial selected image
       setSelectedImage(foundScooter.galleryImages?.[0] ?? foundScooter.coverImage ?? null);
     } else {
       setScooter(null);
     }
     
+    // Simulate loading time
     const timer = setTimeout(() => {
         setIsLoading(false);
         if (!foundScooter) {
             notFound();
         }
-    }, 200);
+    }, 200); // Reduced delay
 
     return () => clearTimeout(timer);
   }, [productId]);
+  
 
   const gallery = useMemo(() => {
     if (!scooter) return [];
-    const images = new Set<string>(scooter.galleryImages || []);
-    if (scooter.coverImage) {
-      images.add(scooter.coverImage);
-    }
+    // Start with gallery images, then add color-specific images
+    const imageSet = new Set(scooter.galleryImages || []);
     scooter.colors?.forEach(color => {
-      if (color.imageUrl) images.add(color.imageUrl);
+      if (color.imageUrl) {
+        imageSet.add(color.imageUrl);
+      }
     });
-    return Array.from(images);
+    return Array.from(imageSet);
   }, [scooter]);
 
 
   const handleColorSelect = (color: ScooterColor) => {
     setSelectedColor(color);
+    // If the color has a specific image, switch to it.
+    // Otherwise, keep the currently selected gallery image.
     if(color.imageUrl) {
         setSelectedImage(color.imageUrl);
     }
@@ -266,6 +266,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
   }
 
   if (!scooter) {
+    // This will be caught by the useEffect logic, but as a fallback
     return notFound();
   }
 
@@ -346,13 +347,15 @@ export function ScooterDetailView({ productId }: { productId: string }) {
                     <div className="w-3/4 h-8 bg-black/20 rounded-full blur-2xl mt-4 z-0" />
                     
                     {/* Gallery Thumbnails */}
-                    <div className="flex gap-4 mt-8 flex-wrap justify-center">
-                        {gallery.map(imgUrl => (
-                            <button key={imgUrl} onClick={() => setSelectedImage(imgUrl)} className={cn("w-16 h-16 rounded-md overflow-hidden border-2 transition-all", selectedImage === imgUrl ? "border-primary" : "border-transparent hover:border-gray-300")}>
-                                <Image src={imgUrl} alt="gallery thumbnail" width={64} height={64} className="object-cover w-full h-full" />
-                            </button>
-                        ))}
-                    </div>
+                    {gallery.length > 1 && (
+                      <div className="flex gap-4 mt-8 flex-wrap justify-center">
+                          {gallery.map(imgUrl => (
+                              <button key={imgUrl} onClick={() => setSelectedImage(imgUrl)} className={cn("w-16 h-16 rounded-md overflow-hidden border-2 transition-all", selectedImage === imgUrl ? "border-primary" : "border-transparent hover:border-gray-300")}>
+                                  <Image src={imgUrl} alt="gallery thumbnail" width={64} height={64} className="object-cover w-full h-full" />
+                              </button>
+                          ))}
+                      </div>
+                    )}
                 </motion.div>
 
                 {/* RIGHT INTERACTION */}
@@ -381,7 +384,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
 
         {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
         
-        <ConsultationForm scooters={[scooter]} />
+        <ConsultationForm scooters={scooters} />
 
         <div className="bg-white dark:bg-black">
             <BestSellerSection />

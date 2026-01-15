@@ -66,7 +66,7 @@ const formSchema = z.object({
   category: z.string().default('scooter'),
   coverImage: z.string().optional(),
   galleryImages: z.array(z.string()).default([]),
-  colors: z.array(z.object({ name: z.string(), hex: z.string() })).default([]),
+  colors: z.array(z.object({ name: z.string(), hex: z.string(), imageUrl: z.string().optional() })).default([]),
   description: z.string().optional(),
   highlights: z.object({
     maxSpeed: z.string().optional(),
@@ -74,21 +74,16 @@ const formSchema = z.object({
     trunkCapacity: z.string().optional(),
   }),
   detailedSpecs: z.object({
-      specColors: z.string().optional(),
-      weight: z.string().optional(),
-      dimensions: z.string().optional(),
-      groundClearance: z.string().optional(),
-      seatHeight: z.string().optional(),
-      rimSize: z.string().optional(),
-      tires: z.string().optional(),
-      rangePerCharge: z.string().optional(),
-      motor: z.string().optional(),
-      controller: z.string().optional(),
-      brakes: z.string().optional(),
-      display: z.string().optional(),
-      maxSpeed: z.string().optional(),
-      charger: z.string().optional(),
-      features: z.string().optional(),
+    weight: z.string().optional(),
+    dimensions: z.string().optional(),
+    wheelbase: z.string().optional(),
+    tires: z.string().optional(),
+    motor: z.string().optional(),
+    brakes: z.string().optional(),
+    display: z.string().optional(),
+    maxSpeed: z.string().optional(),
+    charger: z.string().optional(),
+    battery: z.string().optional(),
   }).optional(),
 });
 
@@ -137,21 +132,16 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
         trunkCapacity: '',
       },
       detailedSpecs: {
-        specColors: '',
         weight: '',
         dimensions: '',
-        groundClearance: '',
-        seatHeight: '',
-        rimSize: '',
+        wheelbase: '',
         tires: '',
-        rangePerCharge: '',
         motor: '',
-        controller: '',
         brakes: '',
         display: '',
         maxSpeed: '',
         charger: '',
-        features: '',
+        battery: '',
       },
     },
   });
@@ -377,21 +367,16 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                  <Card>
                     <CardHeader><CardTitle>Thông số kỹ thuật chi tiết</CardTitle></CardHeader>
                     <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
-                        <FormField name="detailedSpecs.specColors" render={({ field }) => (<FormItem><FormLabel>Màu sắc</FormLabel><FormControl><Input placeholder="VD: Đỏ, Xanh, Trắng" {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
                         <FormField name="detailedSpecs.weight" render={({ field }) => (<FormItem><FormLabel>Khối lượng (kg)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.dimensions" render={({ field }) => (<FormItem><FormLabel>Kích thước DxRxC (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.groundClearance" render={({ field }) => (<FormItem><FormLabel>Khoảng sáng gầm (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.seatHeight" render={({ field }) => (<FormItem><FormLabel>Độ cao yên (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.rimSize" render={({ field }) => (<FormItem><FormLabel>Kích thước vành</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.dimensions" render={({ field }) => (<FormItem><FormLabel>Kích thước tổng thể (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.wheelbase" render={({ field }) => (<FormItem><FormLabel>Chiều dài cơ sở (mm)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
                         <FormField name="detailedSpecs.tires" render={({ field }) => (<FormItem><FormLabel>Lốp</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.rangePerCharge" render={({ field }) => (<FormItem><FormLabel>Quãng đường đi được/1 lần sạc (km)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
                         <FormField name="detailedSpecs.motor" render={({ field }) => (<FormItem><FormLabel>Động cơ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.controller" render={({ field }) => (<FormItem><FormLabel>Bộ điều khiển</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.brakes" render={({ field }) => (<FormItem><FormLabel>Phanh</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.brakes" render={({ field }) => (<FormItem><FormLabel>Hệ thống phanh</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
                         <FormField name="detailedSpecs.display" render={({ field }) => (<FormItem><FormLabel>Đồng hồ</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.maxSpeed" render={({ field }) => (<FormItem><FormLabel>Vận tốc tối đa (km/h)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.charger" render={({ field }) => (<FormItem><FormLabel>Loại sạc</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
-                        <FormField name="detailedSpecs.features" render={({ field }) => (<FormItem className="md:col-span-2"><FormLabel>Tiện ích, tính năng đặc biệt</FormLabel><FormControl><Textarea rows={4} {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.maxSpeed" render={({ field }) => (<FormItem><FormLabel>Tốc độ tối đa (km/h)</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.charger" render={({ field }) => (<FormItem><FormLabel>Sạc</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
+                        <FormField name="detailedSpecs.battery" render={({ field }) => (<FormItem><FormLabel>Ắc qui</FormLabel><FormControl><Input {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
                     </CardContent>
                 </Card>
                  <Card>
@@ -407,45 +392,44 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
           
           <TabsContent value="media">
              <Card>
-                <CardHeader><CardTitle>Hình ảnh</CardTitle></CardHeader>
-                <CardContent className="space-y-8">
-                    <div>
-                        <FormLabel>Ảnh bìa</FormLabel>
-                         <label htmlFor="cover-image-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
-                            <div className="space-y-1 text-center">
-                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-muted-foreground">Bấm để tải lên</p>
-                            </div>
-                         </label>
-                         <Input id="cover-image-upload" type="file" accept="image/*" className="hidden" onChange={handleCoverImageUpload} />
-                         <CoverImagePreview />
-                    </div>
-                     <div>
-                        <FormLabel>Ảnh trang chi tiết</FormLabel>
-                         <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
-                             <div className="space-y-1 text-center">
-                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
-                            </div>
-                         </label>
-                         <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
-                         <GalleryImagePreviews />
-                    </div>
-                     {Object.keys(uploadProgress).length > 0 && (
-                        <div className="space-y-2">
-                             <p className="text-sm font-medium">Đang tải lên...</p>
-                             {Object.entries(uploadProgress).map(([id, progress]) => (
-                                <Progress key={id} value={progress} className="w-full" />
-                             ))}
+                <CardHeader><CardTitle>Ảnh bìa</CardTitle><CardDescription>Dành cho hình ảnh đại diện, hiển thị ở các trang danh sách.</CardDescription></CardHeader>
+                <CardContent>
+                     <label htmlFor="cover-image-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
+                        <div className="space-y-1 text-center">
+                            <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                            <p className="text-sm text-muted-foreground">Bấm để tải lên</p>
                         </div>
-                     )}
+                     </label>
+                     <Input id="cover-image-upload" type="file" accept="image/*" className="hidden" onChange={handleCoverImageUpload} />
+                     <CoverImagePreview />
                 </CardContent>
              </Card>
+             <Card className="mt-6">
+                <CardHeader><CardTitle>Ảnh trang chi tiết</CardTitle><CardDescription>Dành cho các hình ảnh sẽ được hiển thị trên trang chi tiết sản phẩm.</CardDescription></CardHeader>
+                <CardContent>
+                     <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
+                         <div className="space-y-1 text-center">
+                            <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                            <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
+                        </div>
+                     </label>
+                     <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
+                     <GalleryImagePreviews />
+                </CardContent>
+             </Card>
+             {Object.keys(uploadProgress).length > 0 && (
+                <Card className="mt-6">
+                    <CardHeader><CardTitle>Đang tải lên...</CardTitle></CardHeader>
+                    <CardContent className="space-y-2">
+                         {Object.entries(uploadProgress).map(([id, progress]) => (
+                            <Progress key={id} value={progress} className="w-full" />
+                         ))}
+                    </CardContent>
+                </Card>
+             )}
           </TabsContent>
         </Tabs>
       </form>
     </Form>
   );
 }
-
-    

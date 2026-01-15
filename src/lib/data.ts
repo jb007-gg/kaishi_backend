@@ -2,27 +2,28 @@
 import type { Scooter, DetailedSpecs } from './types';
 
 const zgooSpecs: DetailedSpecs = {
-  specColors: 'Đỏ tươi, Đen nhám, Đen bóng, Xanh rêu, Trắng ngọc trai',
+  weight: '75',
+  dimensions: '1720 x 700 x 1050',
+  wheelbase: '1250',
+  tires: '10 x 3.0',
   motor: 'Inhub',
   brakes: 'Phanh Cơ / Cơ',
-  dimensions: '1720 x 700 x 1050 mm',
-  groundClearance: '137 mm',
-  tires: '10 x 3.0',
-  rangePerCharge: 'Khoảng 70 km',
+  display: 'LCD',
   maxSpeed: '39 km/h',
-  weight: '10 +/- 1 kg'
+  charger: '60V-20Ah',
+  battery: '5 bình 60V-20Ah'
 };
 
 const gogoSSpecs: DetailedSpecs = {
   ...zgooSpecs,
-  specColors: 'Xanh cửu long, Xanh rêu, Đỏ mận, Đen bóng, Trắng ngọc trai',
+  weight: '90',
   rangePerCharge: 'Khoảng 80 km',
   maxSpeed: '45 km/h',
 };
 
 const fushikaS1Specs: DetailedSpecs = {
   ...zgooSpecs,
-  specColors: 'Đen, Xám, Trắng, Đỏ, Xanh',
+  weight: '85',
   rangePerCharge: 'Khoảng 75 km',
   maxSpeed: '42 km/h',
 };
@@ -171,6 +172,6 @@ export const scooters: Scooter[] = [
     galleryImages: ['/images/products/s-five.png'],
     highlights: { maxSpeed: '55 km/h', range: '90 km', trunkCapacity: '22 lít' },
     colors: [{ name: 'Đen Mờ', hex: '#2C2C2C', imageUrl: '/images/products/s-five.png' }],
-    detailedSpecs: { ...gogoSSpecs, maxSpeed: '55 km/h', rangePerCharge: '90 km' },
+    detailedSpecs: { ...gogoSSpecs, maxSpeed: '55 km/h', battery: 'Lithium-ion' },
   },
 ];
