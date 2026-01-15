@@ -28,7 +28,7 @@ import { usePathname } from 'next/navigation';
 const navLinks = [
   { href: '/about', label: 'Giới thiệu' },
   { href: '/e-scooters', label: 'Xe máy điện' },
-  { href: '#', label: 'Phụ kiện' },
+  { href: '/accessories', label: 'Phụ kiện' },
   {
     label: 'Dịch Vụ Bảo Hành & Hướng Dẫn Sử Dụng',
     children: [
