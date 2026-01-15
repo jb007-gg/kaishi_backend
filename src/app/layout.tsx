@@ -8,12 +8,16 @@ import { FirebaseClientProvider } from '@/firebase';
 import { usePathname } from 'next/navigation';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { ChatbotWidget } from '@/components/layout/ChatbotWidget';
 import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import dynamic from 'next/dynamic';
 
 const NewsletterSignup = dynamic(
   () => import('@/components/layout/NewsletterSignup').then(mod => mod.NewsletterSignup),
+  { ssr: false }
+);
+
+const ChatbotWidget = dynamic(
+  () => import('@/components/layout/ChatbotWidget').then(mod => mod.ChatbotWidget),
   { ssr: false }
 );
 
