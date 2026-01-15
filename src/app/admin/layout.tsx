@@ -2,7 +2,7 @@
 
 import { useUser } from '@/firebase';
 import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import AdminLayout from '@/components/admin/AdminLayout';
 import { Loader2 } from 'lucide-react';
 
@@ -13,6 +13,7 @@ export default function ProtectedAdminLayout({
 }) {
   const { user, loading: isUserLoading } = useUser();
   const router = useRouter();
+  const [isClientReady, setIsClientReady] = useState(false);
 
   const isAdmin = user && user.email === 'admin@kaishi.vn';
 
@@ -31,12 +32,16 @@ export default function ProtectedAdminLayout({
         // If there is no user at all, redirect to the main login page.
         router.replace('/login');
       }
+    } else {
+      // If the user is an admin, mark the client as ready to render the admin layout.
+      setIsClientReady(true);
     }
     // This effect should run whenever the loading state, user, or admin status changes.
   }, [user, isUserLoading, isAdmin, router]);
 
-  // 1. While authentication is in progress, show a loading spinner.
-  if (isUserLoading) {
+  // While waiting for auth or if the user is not an authorized admin yet, show a loading spinner.
+  // This ensures the initial client render matches the server render.
+  if (!isClientReady || !isAdmin) {
     return (
       <div className="flex items-center justify-center h-screen bg-slate-50">
         <Loader2 className="h-8 w-8 animate-spin text-primary" />
@@ -44,16 +49,6 @@ export default function ProtectedAdminLayout({
     );
   }
 
-  // 2. If the user is authenticated and is an admin, render the admin layout.
-  if (isAdmin) {
-    return <AdminLayout>{children}</AdminLayout>;
-  }
-
-  // 3. In all other cases (e.g., a non-admin user before the redirect effect runs),
-  // show the loading spinner to prevent flashing unauthorized content.
-  return (
-    <div className="flex items-center justify-center h-screen bg-slate-50">
-      <Loader2 className="h-8 w-8 animate-spin text-primary" />
-    </div>
-  );
+  // Once ready and confirmed as admin, render the admin layout.
+  return <AdminLayout>{children}</AdminLayout>;
 }
