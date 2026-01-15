@@ -331,100 +331,50 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
             </div>
         </div>
 
-        <Tabs defaultValue="general" className="w-full">
+        <Tabs defaultValue="info" className="w-full">
           <TabsList>
-            <TabsTrigger value="general">Thông tin chung</TabsTrigger>
-            <TabsTrigger value="media">Media</TabsTrigger>
-            <TabsTrigger value="highlights">Tiêu điểm</TabsTrigger>
-            <TabsTrigger value="specs">Thông số KT</TabsTrigger>
-            <TabsTrigger value="description">Mô tả</TabsTrigger>
+            <TabsTrigger value="info">Thông tin Sản phẩm</TabsTrigger>
+            <TabsTrigger value="media">Quản lý Ảnh</TabsTrigger>
           </TabsList>
           
-          {/* General Info Tab */}
-          <TabsContent value="general">
-             <Card>
-                <CardHeader><CardTitle>Thông tin chung</CardTitle></CardHeader>
-                <CardContent className="space-y-6">
-                    <FormField name="name" render={({ field }) => (
-                        <FormItem><FormLabel>Tên sản phẩm</FormLabel><FormControl><Input {...field} onChange={handleTitleChange} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <FormField name="slug" render={({ field }) => (
-                            <FormItem><FormLabel>Slug (URL)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
-                        )} />
-                         <FormField name="category" render={({ field }) => (
-                            <FormItem><FormLabel>Phân loại</FormLabel>
-                                <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                    <FormControl><SelectTrigger><SelectValue placeholder="Chọn phân loại" /></SelectTrigger></FormControl>
-                                    <SelectContent><SelectItem value="scooter">Xe máy điện</SelectItem><SelectItem value="accessory">Phụ kiện</SelectItem></SelectContent>
-                                </Select>
-                            <FormMessage /></FormItem>
-                         )} />
-                     </div>
-                </CardContent>
-             </Card>
-          </TabsContent>
-          
-          {/* Media Tab */}
-          <TabsContent value="media">
-             <Card>
-                <CardHeader><CardTitle>Hình ảnh & Video</CardTitle></CardHeader>
-                <CardContent className="space-y-6">
-                    <div>
-                        <FormLabel>Ảnh bìa</FormLabel>
-                         <label htmlFor="cover-image-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-blue-500">
-                            <div className="space-y-1 text-center">
-                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-gray-600">Bấm để tải lên</p>
-                            </div>
-                         </label>
-                         <Input id="cover-image-upload" type="file" accept="image/*" className="hidden" onChange={handleCoverImageUpload} />
-                         <CoverImagePreview />
-                    </div>
-                     <div>
-                        <FormLabel>Thư viện ảnh</FormLabel>
-                         <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-blue-500">
-                             <div className="space-y-1 text-center">
-                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
-                                <p className="text-sm text-gray-600">Bấm để tải lên nhiều ảnh</p>
-                            </div>
-                         </label>
-                         <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
-                         <GalleryImagePreviews />
-                    </div>
-                     {Object.keys(uploadProgress).length > 0 && (
-                        <div className="space-y-2">
-                             <p className="text-sm font-medium">Đang tải lên...</p>
-                             {Object.entries(uploadProgress).map(([id, progress]) => (
-                                <Progress key={id} value={progress} className="w-full" />
-                             ))}
-                        </div>
-                     )}
-                </CardContent>
-             </Card>
-          </TabsContent>
-          
-          {/* Highlights Tab */}
-          <TabsContent value="highlights">
-             <Card>
-                <CardHeader><CardTitle>Thông số nổi bật</CardTitle></CardHeader>
-                <CardContent className="space-y-6">
-                     <FormField name="highlights.maxSpeed" render={({ field }) => (
-                        <FormItem><FormLabel>Tốc độ tối đa</FormLabel><FormControl><Input placeholder="VD: 39 km/h" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
-                     )} />
-                     <FormField name="highlights.range" render={({ field }) => (
-                        <FormItem><FormLabel>Quãng đường</FormLabel><FormControl><Input placeholder="VD: 70 km" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
-                     )} />
-                     <FormField name="highlights.trunkCapacity" render={({ field }) => (
-                        <FormItem><FormLabel>Độ rộng cốp</FormLabel><FormControl><Input placeholder="VD: 14 lít" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
-                     )} />
-                </CardContent>
-             </Card>
-          </TabsContent>
-
-          {/* Detailed Specs Tab */}
-            <TabsContent value="specs">
+          <TabsContent value="info">
+             <div className="space-y-6">
                 <Card>
+                    <CardHeader><CardTitle>Thông tin chung</CardTitle></CardHeader>
+                    <CardContent className="space-y-6">
+                        <FormField name="name" render={({ field }) => (
+                            <FormItem><FormLabel>Tên sản phẩm</FormLabel><FormControl><Input {...field} onChange={handleTitleChange} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <FormField name="slug" render={({ field }) => (
+                                <FormItem><FormLabel>Slug (URL)</FormLabel><FormControl><Input {...field} /></FormControl><FormMessage /></FormItem>
+                            )} />
+                            <FormField name="category" render={({ field }) => (
+                                <FormItem><FormLabel>Phân loại</FormLabel>
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <FormControl><SelectTrigger><SelectValue placeholder="Chọn phân loại" /></SelectTrigger></FormControl>
+                                        <SelectContent><SelectItem value="scooter">Xe máy điện</SelectItem><SelectItem value="accessory">Phụ kiện</SelectItem></SelectContent>
+                                    </Select>
+                                <FormMessage /></FormItem>
+                            )} />
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader><CardTitle>Thông số nổi bật</CardTitle></CardHeader>
+                    <CardContent className="space-y-6">
+                        <FormField name="highlights.maxSpeed" render={({ field }) => (
+                            <FormItem><FormLabel>Tốc độ tối đa</FormLabel><FormControl><Input placeholder="VD: 39 km/h" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                        <FormField name="highlights.range" render={({ field }) => (
+                            <FormItem><FormLabel>Quãng đường</FormLabel><FormControl><Input placeholder="VD: 70 km" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                        <FormField name="highlights.trunkCapacity" render={({ field }) => (
+                            <FormItem><FormLabel>Độ rộng cốp</FormLabel><FormControl><Input placeholder="VD: 14 lít" {...field} value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                    </CardContent>
+                </Card>
+                 <Card>
                     <CardHeader><CardTitle>Thông số kỹ thuật chi tiết</CardTitle></CardHeader>
                     <CardContent className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
                         <FormField name="detailedSpecs.specColors" render={({ field }) => (<FormItem><FormLabel>Màu sắc</FormLabel><FormControl><Input placeholder="VD: Đỏ, Xanh, Trắng" {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
@@ -444,22 +394,58 @@ export function ProductForm({ initialData, productId }: ProductFormProps) {
                         <FormField name="detailedSpecs.features" render={({ field }) => (<FormItem className="md:col-span-2"><FormLabel>Tiện ích, tính năng đặc biệt</FormLabel><FormControl><Textarea rows={4} {...field} value={field.value ?? ''} /></FormControl></FormItem>)} />
                     </CardContent>
                 </Card>
-            </TabsContent>
-          
-          {/* Description Tab */}
-          <TabsContent value="description">
-            <Card>
-                <CardHeader><CardTitle>Mô tả chi tiết</CardTitle></CardHeader>
-                <CardContent>
-                    <FormField name="description" render={({ field }) => (
-                        <FormItem><FormLabel>Nội dung mô tả</FormLabel><FormControl><Textarea {...field} rows={10} placeholder="Viết mô tả sản phẩm ở đây..." value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
-                    )} />
-                </CardContent>
-            </Card>
+                 <Card>
+                    <CardHeader><CardTitle>Mô tả chi tiết</CardTitle></CardHeader>
+                    <CardContent>
+                        <FormField name="description" render={({ field }) => (
+                            <FormItem><FormLabel>Nội dung mô tả</FormLabel><FormControl><Textarea {...field} rows={10} placeholder="Viết mô tả sản phẩm ở đây..." value={field.value ?? ''} /></FormControl><FormMessage /></FormItem>
+                        )} />
+                    </CardContent>
+                </Card>
+            </div>
           </TabsContent>
-
+          
+          <TabsContent value="media">
+             <Card>
+                <CardHeader><CardTitle>Hình ảnh</CardTitle></CardHeader>
+                <CardContent className="space-y-8">
+                    <div>
+                        <FormLabel>Ảnh bìa</FormLabel>
+                         <label htmlFor="cover-image-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
+                            <div className="space-y-1 text-center">
+                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                                <p className="text-sm text-muted-foreground">Bấm để tải lên</p>
+                            </div>
+                         </label>
+                         <Input id="cover-image-upload" type="file" accept="image/*" className="hidden" onChange={handleCoverImageUpload} />
+                         <CoverImagePreview />
+                    </div>
+                     <div>
+                        <FormLabel>Ảnh trang chi tiết</FormLabel>
+                         <label htmlFor="gallery-images-upload" className="mt-2 flex justify-center w-full rounded-md border-2 border-dashed border-gray-300 px-6 pt-5 pb-6 cursor-pointer hover:border-primary">
+                             <div className="space-y-1 text-center">
+                                <Upload className="mx-auto h-12 w-12 text-gray-400" />
+                                <p className="text-sm text-muted-foreground">Bấm để tải lên nhiều ảnh</p>
+                            </div>
+                         </label>
+                         <Input id="gallery-images-upload" type="file" accept="image/*" multiple className="hidden" onChange={handleGalleryImagesUpload} />
+                         <GalleryImagePreviews />
+                    </div>
+                     {Object.keys(uploadProgress).length > 0 && (
+                        <div className="space-y-2">
+                             <p className="text-sm font-medium">Đang tải lên...</p>
+                             {Object.entries(uploadProgress).map(([id, progress]) => (
+                                <Progress key={id} value={progress} className="w-full" />
+                             ))}
+                        </div>
+                     )}
+                </CardContent>
+             </Card>
+          </TabsContent>
         </Tabs>
       </form>
     </Form>
   );
 }
+
+    
