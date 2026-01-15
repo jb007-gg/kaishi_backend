@@ -35,61 +35,53 @@ const FeatureItem = ({ icon: Icon, title, description, className }: { icon: Reac
   </div>
 );
 
-const ProductFeaturesSection = () => {
+const ProductFeaturesSection = ({ scooter }: { scooter: Scooter }) => {
     const features = [
         {
-            title: 'Giảm xóc lò xo',
-            image: 'https://picsum.photos/seed/shock-absorber/400/300'
+            icon: ShieldCheck,
+            title: "AN TOÀN",
+            description: "Hệ thống phanh CBS và lốp không săm đảm bảo an toàn tối đa trên mọi hành trình."
         },
         {
-            title: 'Đồng hồ điện tử',
-            image: 'https://picsum.photos/seed/dashboard-digital/400/300'
+            icon: Gem,
+            title: "THIẾT KẾ",
+            description: "Kiểu dáng thanh lịch, màu sắc đa dạng và các chi tiết tinh xảo tạo nên một tổng thể hoàn hảo."
         },
         {
-            title: 'Động cơ mạnh mẽ',
-            image: 'https://picsum.photos/seed/scooter-motor/400/300'
+            icon: Droplets,
+            title: "CHỐNG NƯỚC",
+            description: "Động cơ và pin đạt chuẩn chống nước IP67, tự tin di chuyển trong mọi điều kiện thời tiết."
         },
         {
-            title: 'Phanh cơ chống trượt',
-            image: 'https://picsum.photos/seed/scooter-brake/400/300'
-        }
+            icon: Settings2,
+            title: "VẬN HÀNH",
+            description: "Động cơ mạnh mẽ, tiết kiệm năng lượng, mang lại trải nghiệm lái êm ái và linh hoạt."
+        },
     ];
-
-    const mainImage = {
-        src: '/images/products/k-one-x.png', // Placeholder for B133, using k-one-x
-        alt: 'Kaishi B133 Scooter',
-        title: 'B133'
-    };
-
-    const leftFeatures = features.slice(0, 2);
-    const rightFeatures = features.slice(2, 4);
 
     return (
         <section className="py-20 bg-gray-50 dark:bg-black">
             <div className="container mx-auto px-4">
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
-                    {/* Left Features */}
-                    <div className="space-y-8 flex flex-col items-center lg:items-end">
-                        {leftFeatures.map(feature => (
-                            <div key={feature.title} className="text-center w-48">
-                                <div className="bg-white rounded-lg shadow-md p-2 mb-3">
-                                    <Image src={feature.image} alt={feature.title} width={400} height={300} className="rounded-md object-cover aspect-[4/3]" />
-                                </div>
-                                <p className="text-sm font-semibold">{feature.title}</p>
-                            </div>
-                        ))}
+                    <div className="space-y-12">
+                        <FeatureItem {...features[0]} className="lg:justify-end lg:text-right"/>
+                        <FeatureItem {...features[1]} className="lg:justify-end lg:text-right"/>
                     </div>
                     
-                    {/* Right Features */}
-                    <div className="space-y-8 flex flex-col items-center lg:items-start">
-                        {rightFeatures.map(feature => (
-                            <div key={feature.title} className="text-center w-48">
-                                <div className="bg-white rounded-lg shadow-md p-2 mb-3">
-                                    <Image src={feature.image} alt={feature.title} width={400} height={300} className="rounded-md object-cover aspect-[4/3]" />
-                                </div>
-                                <p className="text-sm font-semibold">{feature.title}</p>
-                            </div>
-                        ))}
+                    <div className="relative aspect-square max-w-md mx-auto lg:max-w-none">
+                         {scooter.coverImage && (
+                            <Image
+                                src={scooter.coverImage}
+                                alt={scooter.name}
+                                fill
+                                className="object-contain"
+                            />
+                        )}
+                    </div>
+                    
+                    <div className="space-y-12">
+                        <FeatureItem {...features[2]} />
+                        <FeatureItem {...features[3]} />
                     </div>
                 </div>
             </div>
@@ -389,7 +381,7 @@ export function ScooterDetailView({ productId }: { productId: string }) {
         </div>
       </div>
         
-        <ProductFeaturesSection />
+        <ProductFeaturesSection scooter={scooter} />
 
         {scooter.detailedSpecs && <ProductSpecsSection specs={scooter.detailedSpecs} />}
         
@@ -400,4 +392,3 @@ export function ScooterDetailView({ productId }: { productId: string }) {
     </div>
   );
 }
-
